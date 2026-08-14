@@ -6,6 +6,7 @@ import '../../m3/m3_color_scheme.dart';
 import '../../m3/m3_button_projectors.dart';
 import '../../components/projected_button.dart';
 import '../../core/intents/standard_intents.dart';
+import '../../core/contracts/projection_matrix.dart';
 
 extension M3ColorSchemeExtension on ColorScheme {
   M3ColorScheme toM3Tokens() {
@@ -21,7 +22,7 @@ extension M3ColorSchemeExtension on ColorScheme {
   }
 }
 
-class M3ProjectionMatrix {
+class M3ProjectionMatrix implements ProjectionMatrix<M3ColorScheme, InteractionPhase> {
   final Map<InteractionPhase, SurfaceProjection> _cache;
 
   M3ProjectionMatrix._(this._cache);
@@ -34,6 +35,7 @@ class M3ProjectionMatrix {
     });
   }
 
+  @override
   SurfaceProjection project(M3ColorScheme tokens, InteractionPhase state) {
     return _cache[state]!;
   }
