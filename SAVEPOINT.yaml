@@ -1,7 +1,7 @@
 project: "projected"
 version: "0.1.0"
 status: "COMPLETED"
-current_milestone: 6
+current_milestone: 7
 
 kanban:
   todo: []
@@ -19,6 +19,9 @@ kanban:
       task: "Public Components & Exports"
     - id: M6
       task: "Exhaustive Test Suite"
+    - id: M7
+      task: "Generic State Interfaces (ProjectedStateInterface and ProjectedIntentInterface)"
 
 notes:
   - "Ensured zero dependencies on package:flutter/material.dart."
+  - "Introduced abstract ProjectedStateInterface and ProjectedIntentInterface for generic state machines."
