@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import '../projections/surface_projection.dart';
-import '../state/interaction_phase.dart';
+import '../core/projections/surface_projection.dart';
+import '../core/state/standard_interaction_phase.dart';
 import 'm3_color_scheme.dart';
 import 'm3_elevation.dart';
 

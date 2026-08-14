@@ -4,26 +4,29 @@ import 'package:projected/projected.dart';
 
 void main() {
   Widget buildTestableBoundary({
-    required Widget Function(BuildContext, InteractionPhase) builder,
+    required Widget Function(BuildContext, InteractionPhase, IntentDispatcher<StandardIntent>?) builder,
     VoidCallback? onPressed,
     bool disabled = false,
   }) {
     return Directionality(
       textDirection: TextDirection.ltr,
-      child: InteractiveBoundary(
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        onIntent: disabled ? null : (intent) {
+          if (intent is TapIntent) {
+            onPressed?.call();
+          }
+        },
         builder: builder,
-        onPressed: onPressed,
-        disabled: disabled,
       ),
     );
   }
 
   testWidgets('InteractiveBoundary starts in idle phase', (WidgetTester tester) async {
-    InteractionPhase? currentPhase;
+    ProjectedStateInterface? currentPhase;
 
     await tester.pumpWidget(buildTestableBoundary(
       onPressed: () {},
-      builder: (context, phase) {
+      builder: (context, phase, dispatch) {
         currentPhase = phase;
         return const SizedBox(width: 100, height: 100);
       },
@@ -32,13 +35,13 @@ void main() {
     expect(currentPhase, InteractionPhase.idle);
   });
 
-  testWidgets('InteractiveBoundary is disabled when disabled flag is true', (WidgetTester tester) async {
-    InteractionPhase? currentPhase;
+  testWidgets('InteractiveBoundary is disabled when onIntent is null', (WidgetTester tester) async {
+    ProjectedStateInterface? currentPhase;
 
     await tester.pumpWidget(buildTestableBoundary(
       onPressed: () {},
       disabled: true,
-      builder: (context, phase) {
+      builder: (context, phase, dispatch) {
         currentPhase = phase;
         return const SizedBox(width: 100, height: 100);
       },
@@ -48,11 +51,11 @@ void main() {
   });
 
   testWidgets('InteractiveBoundary transitions to pressed on tap down', (WidgetTester tester) async {
-    InteractionPhase? currentPhase;
+    ProjectedStateInterface? currentPhase;
 
     await tester.pumpWidget(buildTestableBoundary(
       onPressed: () {},
-      builder: (context, phase) {
+      builder: (context, phase, dispatch) {
         currentPhase = phase;
         return const SizedBox(width: 100, height: 100);
       },
