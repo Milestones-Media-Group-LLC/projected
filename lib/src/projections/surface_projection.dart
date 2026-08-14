@@ -1,0 +1,46 @@
+import 'package:flutter/widgets.dart';
+
+@immutable
+class SurfaceProjection {
+  final BoxDecoration? decoration;
+  final TextStyle? textStyle;
+  final Color? contentColor;
+  final EdgeInsetsGeometry? padding;
+  final double scale;
+  final Duration duration;
+  final Curve curve;
+
+  const SurfaceProjection({
+    this.decoration,
+    this.textStyle,
+    this.contentColor,
+    this.padding,
+    this.scale = 1.0,
+    this.duration = const Duration(milliseconds: 200),
+    this.curve = Curves.easeInOutCubic,
+  });
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is SurfaceProjection &&
+        other.decoration == decoration &&
+        other.textStyle == textStyle &&
+        other.contentColor == contentColor &&
+        other.padding == padding &&
+        other.scale == scale &&
+        other.duration == duration &&
+        other.curve == curve;
+  }
+
+  @override
+  int get hashCode => Object.hash(
+        decoration,
+        textStyle,
+        contentColor,
+        padding,
+        scale,
+        duration,
+        curve,
+      );
+}
