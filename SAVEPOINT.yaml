@@ -8,20 +8,24 @@ kanban:
   in_progress: []
   done:
     - id: M1
-      task: "Scaffold, AGENTS.md, and Project Manifest"
+      task: "Generic State & Intent Interfaces"
     - id: M2
-      task: "State & Projection Engine"
+      task: "3-Dimensional PlatformTarget Sealed Hierarchy"
     - id: M3
-      task: "Headless Interaction Primitives"
+      task: "Fluent Projector Extensions & Composable Decorators"
     - id: M4
-      task: "Material 3 Token & Projection Layer"
+      task: "Headless Primitives & Components with Default Types"
+    - id: M4_Addendum
+      task: "High-Density Canvas Painter"
     - id: M5
-      task: "Public Components & Exports"
+      task: "Material Adapter Shield & Matrix Caching"
     - id: M6
-      task: "Exhaustive Test Suite"
+      task: "Isolated Code Generation & CLI Tooling (projected_cli)"
     - id: M7
-      task: "Generic State Interfaces (ProjectedStateInterface and ProjectedIntentInterface)"
+      task: "Verification & Test Suite"
 
 notes:
-  - "Ensured zero dependencies on package:flutter/material.dart."
-  - "Introduced abstract ProjectedStateInterface and ProjectedIntentInterface for generic state machines."
+  - "Ensured zero dependencies on package:flutter/material.dart in core."
+  - "Added robust M3 adapter and projection matrix caching."
+  - "Added projected_cli to parse W3C tokens into Dart code."
+  - "Verified exhaustive pattern matching for PlatformTarget."

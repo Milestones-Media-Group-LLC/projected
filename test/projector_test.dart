@@ -50,12 +50,15 @@ void main() {
     });
 
     test('Disabled phase projection', () {
-      final projection = projectM3Filled(colorScheme, InteractionPhase.disabled);
+      final projection =
+          projectM3Filled(colorScheme, InteractionPhase.disabled);
 
       final decoration = projection.decoration as BoxDecoration;
-      expect(decoration.color, colorScheme.onSurface.withAlpha((255 * 0.12).round()));
+      expect(decoration.color,
+          colorScheme.onSurface.withAlpha((255 * 0.12).round()));
       expect(decoration.boxShadow, isEmpty);
-      expect(projection.contentColor, colorScheme.onSurface.withAlpha((255 * 0.38).round()));
+      expect(projection.contentColor,
+          colorScheme.onSurface.withAlpha((255 * 0.38).round()));
     });
   });
 
