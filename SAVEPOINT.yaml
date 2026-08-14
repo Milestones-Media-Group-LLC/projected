@@ -1,0 +1,24 @@
+project: "projected"
+version: "0.1.0"
+status: "COMPLETED"
+current_milestone: 6
+
+kanban:
+  todo: []
+  in_progress: []
+  done:
+    - id: M1
+      task: "Scaffold, AGENTS.md, and Project Manifest"
+    - id: M2
+      task: "State & Projection Engine"
+    - id: M3
+      task: "Headless Interaction Primitives"
+    - id: M4
+      task: "Material 3 Token & Projection Layer"
+    - id: M5
+      task: "Public Components & Exports"
+    - id: M6
+      task: "Exhaustive Test Suite"
+
+notes:
+  - "Ensured zero dependencies on package:flutter/material.dart."
