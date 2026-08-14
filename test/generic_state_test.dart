@@ -23,7 +23,8 @@ class CustomIntent implements ProjectedIntentInterface {
 }
 
 void main() {
-  testWidgets('ProjectedButton can use custom state and intents', (tester) async {
+  testWidgets('ProjectedButton can use custom state and intents',
+      (tester) async {
     CustomState? lastState;
     ProjectedIntentInterface? lastIntent;
 
@@ -53,7 +54,8 @@ void main() {
     expect(lastState, CustomState.normal);
 
     final gesture = await tester.createGesture(pointer: 1);
-    await gesture.down(tester.getCenter(find.byType(ProjectedButton<int, CustomState, ProjectedIntentInterface>)));
+    await gesture.down(tester.getCenter(find
+        .byType(ProjectedButton<int, CustomState, ProjectedIntentInterface>)));
     await tester.pump();
     await gesture.up();
     await tester.pump();

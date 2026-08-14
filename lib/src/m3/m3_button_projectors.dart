@@ -8,12 +8,16 @@ Color _blend(Color base, Color overlay, double opacity) {
   return Color.alphaBlend(overlay.withAlpha((255 * opacity).round()), base);
 }
 
-SurfaceProjection projectM3Filled(M3ColorScheme colors, InteractionPhase phase) {
+SurfaceProjection projectM3Filled(
+    M3ColorScheme colors, InteractionPhase phase) {
   final baseColor = colors.primary;
   final contentColor = colors.onPrimary;
 
   final (backgroundColor, elevation) = switch (phase) {
-    InteractionPhase.disabled => (colors.onSurface.withAlpha((255 * 0.12).round()), 0.0),
+    InteractionPhase.disabled => (
+        colors.onSurface.withAlpha((255 * 0.12).round()),
+        0.0
+      ),
     InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.08), 1.0),
     InteractionPhase.focused => (_blend(baseColor, contentColor, 0.10), 0.0),
     InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.10), 0.0),
@@ -45,7 +49,10 @@ SurfaceProjection projectM3Tonal(M3ColorScheme colors, InteractionPhase phase) {
   final contentColor = colors.onSecondaryContainer;
 
   final (backgroundColor, elevation) = switch (phase) {
-    InteractionPhase.disabled => (colors.onSurface.withAlpha((255 * 0.12).round()), 0.0),
+    InteractionPhase.disabled => (
+        colors.onSurface.withAlpha((255 * 0.12).round()),
+        0.0
+      ),
     InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.08), 1.0),
     InteractionPhase.focused => (_blend(baseColor, contentColor, 0.10), 0.0),
     InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.10), 0.0),
@@ -72,7 +79,8 @@ SurfaceProjection projectM3Tonal(M3ColorScheme colors, InteractionPhase phase) {
   );
 }
 
-SurfaceProjection projectM3Outlined(M3ColorScheme colors, InteractionPhase phase) {
+SurfaceProjection projectM3Outlined(
+    M3ColorScheme colors, InteractionPhase phase) {
   const baseColor = Color(0x00000000);
   final contentColor = colors.primary;
 

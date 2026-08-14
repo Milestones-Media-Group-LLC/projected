@@ -4,24 +4,29 @@ import 'package:projected/projected.dart';
 
 void main() {
   Widget buildTestableBoundary({
-    required Widget Function(BuildContext, InteractionPhase, IntentDispatcher<StandardIntent>?) builder,
+    required Widget Function(
+            BuildContext, InteractionPhase, IntentDispatcher<StandardIntent>?)
+        builder,
     VoidCallback? onPressed,
     bool disabled = false,
   }) {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: InteractiveBoundary<InteractionPhase, StandardIntent>(
-        onIntent: disabled ? null : (intent) {
-          if (intent is TapIntent) {
-            onPressed?.call();
-          }
-        },
+        onIntent: disabled
+            ? null
+            : (intent) {
+                if (intent is TapIntent) {
+                  onPressed?.call();
+                }
+              },
         builder: builder,
       ),
     );
   }
 
-  testWidgets('InteractiveBoundary starts in idle phase', (WidgetTester tester) async {
+  testWidgets('InteractiveBoundary starts in idle phase',
+      (WidgetTester tester) async {
     ProjectedStateInterface? currentPhase;
 
     await tester.pumpWidget(buildTestableBoundary(
@@ -35,7 +40,8 @@ void main() {
     expect(currentPhase, InteractionPhase.idle);
   });
 
-  testWidgets('InteractiveBoundary is disabled when onIntent is null', (WidgetTester tester) async {
+  testWidgets('InteractiveBoundary is disabled when onIntent is null',
+      (WidgetTester tester) async {
     ProjectedStateInterface? currentPhase;
 
     await tester.pumpWidget(buildTestableBoundary(
@@ -50,7 +56,8 @@ void main() {
     expect(currentPhase, InteractionPhase.disabled);
   });
 
-  testWidgets('InteractiveBoundary transitions to pressed on tap down', (WidgetTester tester) async {
+  testWidgets('InteractiveBoundary transitions to pressed on tap down',
+      (WidgetTester tester) async {
     ProjectedStateInterface? currentPhase;
 
     await tester.pumpWidget(buildTestableBoundary(

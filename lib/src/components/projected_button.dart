@@ -6,8 +6,8 @@ import '../core/projections/projector.dart';
 import '../core/primitives/interactive_boundary.dart';
 import '../core/primitives/projected_surface.dart';
 
-class ProjectedButton<TTokens, TState extends ProjectedStateInterface, TIntent extends ProjectedIntentInterface>
-    extends StatelessWidget {
+class ProjectedButton<TTokens, TState extends ProjectedStateInterface,
+    TIntent extends ProjectedIntentInterface> extends StatelessWidget {
   final Widget child;
   final Widget? icon;
   final TTokens tokens;

@@ -4,13 +4,15 @@ import '../contracts/projected_intent_interface.dart';
 import '../state/standard_interaction_phase.dart';
 import '../intents/standard_intents.dart';
 
-typedef IntentDispatcher<TIntent extends ProjectedIntentInterface> = void Function(TIntent intent);
+typedef IntentDispatcher<TIntent extends ProjectedIntentInterface> = void
+    Function(TIntent intent);
 
-class InteractiveBoundary<TState extends ProjectedStateInterface, TIntent extends ProjectedIntentInterface>
-    extends StatefulWidget {
+class InteractiveBoundary<TState extends ProjectedStateInterface,
+    TIntent extends ProjectedIntentInterface> extends StatefulWidget {
   final TState? explicitState;
   final IntentDispatcher<TIntent>? onIntent;
-  final Widget Function(BuildContext context, TState state, IntentDispatcher<TIntent>? dispatch) builder;
+  final Widget Function(BuildContext context, TState state,
+      IntentDispatcher<TIntent>? dispatch) builder;
 
   const InteractiveBoundary({
     super.key,
@@ -20,10 +22,12 @@ class InteractiveBoundary<TState extends ProjectedStateInterface, TIntent extend
   });
 
   @override
-  State<InteractiveBoundary<TState, TIntent>> createState() => _InteractiveBoundaryState<TState, TIntent>();
+  State<InteractiveBoundary<TState, TIntent>> createState() =>
+      _InteractiveBoundaryState<TState, TIntent>();
 }
 
-class _InteractiveBoundaryState<TState extends ProjectedStateInterface, TIntent extends ProjectedIntentInterface>
+class _InteractiveBoundaryState<TState extends ProjectedStateInterface,
+        TIntent extends ProjectedIntentInterface>
     extends State<InteractiveBoundary<TState, TIntent>> {
   bool _hovered = false;
   bool _focused = false;
@@ -59,9 +63,13 @@ class _InteractiveBoundaryState<TState extends ProjectedStateInterface, TIntent 
       onShowHoverHighlight: (v) => setState(() => _hovered = v),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTapDown: state.isInteractive ? (_) => setState(() => _pressed = true) : null,
-        onTapUp: state.isInteractive ? (_) => setState(() => _pressed = false) : null,
-        onTapCancel: state.isInteractive ? () => setState(() => _pressed = false) : null,
+        onTapDown:
+            state.isInteractive ? (_) => setState(() => _pressed = true) : null,
+        onTapUp: state.isInteractive
+            ? (_) => setState(() => _pressed = false)
+            : null,
+        onTapCancel:
+            state.isInteractive ? () => setState(() => _pressed = false) : null,
         onTap: _handleTap,
         child: widget.builder(context, state, widget.onIntent),
       ),
