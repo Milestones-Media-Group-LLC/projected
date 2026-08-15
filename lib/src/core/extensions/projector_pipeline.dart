@@ -37,8 +37,8 @@ extension ProjectorFluentPipeline<TTokens,
       final dangerColor =
           customDangerColor ?? const Color(0xFFBA1A1A); // M3 error fallback
 
-      BoxDecoration? newDecoration = base.decoration;
-      if (newDecoration != null) {
+      Decoration newDecoration = base.decoration;
+      if (newDecoration is BoxDecoration) {
         if (newDecoration.color != null && newDecoration.color!.a > 0) {
           // It's a filled button, change the fill color
           // A simple approach: replace base color with danger color.
@@ -61,7 +61,7 @@ extension ProjectorFluentPipeline<TTokens,
       }
 
       Color? newContentColor = base.contentColor;
-      if (newDecoration != null &&
+      if (newDecoration is BoxDecoration &&
           newDecoration.color != null &&
           newDecoration.color!.a > 0.5) {
         newContentColor = const Color(0xFFFFFFFF); // On error
@@ -85,10 +85,14 @@ extension ProjectorFluentPipeline<TTokens,
   Projector<TTokens, TState> withRadius(double radius) {
     return (TTokens tokens, TState state) {
       final base = this(tokens, state);
-      return SurfaceProjection(
-        decoration: base.decoration?.copyWith(
+      Decoration newDecoration = base.decoration;
+      if (newDecoration is BoxDecoration) {
+        newDecoration = newDecoration.copyWith(
           borderRadius: BorderRadius.circular(radius),
-        ),
+        );
+      }
+      return SurfaceProjection(
+        decoration: newDecoration,
         textStyle: base.textStyle,
         contentColor: base.contentColor,
         padding: base.padding,

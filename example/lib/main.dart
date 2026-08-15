@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter/material.dart' show MaterialApp;
+import 'package:flutter/material.dart' show MaterialApp, DropdownButton, DropdownMenuItem, Material, MaterialType;
 import 'package:projected/projected.dart';
+import 'package:projected/chronos.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,55 +18,65 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class ScaffoldWidget extends StatelessWidget {
+class ScaffoldWidget extends StatefulWidget {
   const ScaffoldWidget({super.key});
 
   @override
+  State<ScaffoldWidget> createState() => _ScaffoldWidgetState();
+}
+
+class _ScaffoldWidgetState extends State<ScaffoldWidget> {
+  ChronosTheme _currentTheme = ChronosTheme.lcars;
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      color: const Color(0xFFFFFFFF),
-      child: Center(
+    return LcarsScaffold(
+      tokens: _currentTheme.tokens,
+      telemetryHeader: 'SYS.GRID // 04',
+      stardate: '432.8',
+      navigationRail: Column(
+        children: [
+          Material(
+            type: MaterialType.transparency,
+            child: DropdownButton<ChronosTheme>(
+              value: _currentTheme,
+              dropdownColor: _currentTheme.tokens.surface,
+            style: TextStyle(color: _currentTheme.tokens.foreground, fontFamily: 'monospace'),
+            items: ChronosTheme.values.map((theme) {
+              return DropdownMenuItem(
+                value: theme,
+                child: Text(theme.name),
+              );
+            }).toList(),
+              onChanged: (theme) {
+                if (theme != null) {
+                  setState(() {
+                    _currentTheme = theme;
+                  });
+                }
+              },
+            ),
+          ),
+        ],
+      ),
+      body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('Standard Interaction', style: TextStyle(color: Color(0xFF000000), fontSize: 18)),
+            Text('Chronos Standard Interaction', style: TextStyle(color: _currentTheme.tokens.foreground, fontSize: 18, fontFamily: 'monospace')),
             const SizedBox(height: 16),
-            ProjectedButton<M3ColorScheme, InteractionPhase, StandardIntent>(
-              tokens: const M3ColorScheme(surface: Color(0xFFFFFFFF),
-                primary: Color(0xFF6750A4),
-                onPrimary: Color(0xFFFFFFFF),
-                secondaryContainer: Color(0xFFE8DEF8),
-                onSecondaryContainer: Color(0xFF1D192B),
-                onSurface: Color(0xFF1C1B1F),
-                outline: Color(0xFF79747E),
-              ),
-              projector: projectM3Filled,
-              onIntent: (intent) {
-                // print('Intent: \${intent.intentType}');
-              },
-              onTap: () {
-                // print('Tapped Standard');
-              },
-              child: const Text('Standard Button'),
+            ProjectedButton.chronos(
+              tokens: _currentTheme.tokens,
+              onTap: () {},
+              child: const Text('ENGAGE BOOST'),
             ),
             const SizedBox(height: 32),
-            const Text('Custom Interaction', style: TextStyle(color: Color(0xFF000000), fontSize: 18)),
+            Text('Chronos Custom Interaction', style: TextStyle(color: _currentTheme.tokens.foreground, fontSize: 18, fontFamily: 'monospace')),
             const SizedBox(height: 16),
-            ProjectedButton<int, CustomState, ProjectedIntentInterface>(
-              tokens: 42,
-              projector: (tokens, state) {
-                return SurfaceProjection(
-                  decoration: BoxDecoration(
-                    color: state == CustomState.loading ? const Color(0xFFCCCCCC) : const Color(0xFF0000FF),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  contentColor: const Color(0xFFFFFFFF),
-                  textStyle: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 14),
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                );
-              },
-              explicitState: CustomState.loading,
-              child: const Text('Custom Button (Loading)'),
+            ProjectedButton.chronos(
+              tokens: _currentTheme.tokens,
+              explicitState: InteractionPhase.focused,
+              child: const Text('FOCUSED RETICLE'),
             ),
           ],
         ),

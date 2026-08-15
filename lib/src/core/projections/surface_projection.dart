@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 @immutable
 class SurfaceProjection {
-  final BoxDecoration? decoration;
+  final Decoration decoration;
   final TextStyle? textStyle;
   final Color? contentColor;
   final EdgeInsetsGeometry? padding;
@@ -11,7 +11,7 @@ class SurfaceProjection {
   final Curve curve;
 
   const SurfaceProjection({
-    this.decoration,
+    this.decoration = const BoxDecoration(),
     this.textStyle,
     this.contentColor,
     this.padding,
