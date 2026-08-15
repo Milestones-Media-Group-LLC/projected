@@ -41,7 +41,7 @@ class M3ProjectionMatrix implements ProjectionMatrix<M3ColorScheme, InteractionP
   }
 }
 
-class M3Button extends StatelessWidget {
+class M3Button extends StatefulWidget {
   final Widget child;
   final Widget? icon;
   final VoidCallback? onPressed;
@@ -109,22 +109,46 @@ class M3Button extends StatelessWidget {
   }
 
   @override
+  State<M3Button> createState() => _M3ButtonState();
+}
+
+class _M3ButtonState extends State<M3Button> {
+  late M3ProjectionMatrix _matrix;
+  ColorScheme? _lastColorScheme;
+  late M3ColorScheme _tokens;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final colorScheme = Theme.of(context).colorScheme;
+    if (_lastColorScheme != colorScheme) {
+      _lastColorScheme = colorScheme;
+      _tokens = colorScheme.toM3Tokens();
+      _matrix = M3ProjectionMatrix.compute(_tokens, widget._baseProjector);
+    }
+  }
+
+  @override
+  void didUpdateWidget(M3Button oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget._baseProjector != widget._baseProjector) {
+      _matrix = M3ProjectionMatrix.compute(_tokens, widget._baseProjector);
+    }
+  }
+
+  SurfaceProjection _cachedProjector(M3ColorScheme t, InteractionPhase s) =>
+      _matrix.project(t, s);
+
+  @override
   Widget build(BuildContext context) {
-    final tokens = Theme.of(context).colorScheme.toM3Tokens();
-    final matrix = M3ProjectionMatrix.compute(tokens, _baseProjector);
-
-    // Create an O(1) projector using the matrix
-    SurfaceProjection cachedProjector(M3ColorScheme t, InteractionPhase s) =>
-        matrix.project(t, s);
-
     return ProjectedButton<M3ColorScheme, InteractionPhase, StandardIntent>(
-      tokens: tokens,
-      projector: cachedProjector,
-      explicitState: explicitState ??
-          (onPressed == null ? InteractionPhase.disabled : null),
-      onTap: onPressed,
-      icon: icon,
-      child: child,
+      tokens: _tokens,
+      projector: _cachedProjector,
+      explicitState: widget.explicitState ??
+          (widget.onPressed == null ? InteractionPhase.disabled : null),
+      onTap: widget.onPressed,
+      icon: widget.icon,
+      child: widget.child,
     );
   }
 }

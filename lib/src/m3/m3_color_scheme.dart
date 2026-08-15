@@ -19,4 +19,28 @@ class M3ColorScheme {
     required this.surface,
     required this.onSurface,
   });
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is M3ColorScheme &&
+          runtimeType == other.runtimeType &&
+          primary == other.primary &&
+          onPrimary == other.onPrimary &&
+          secondaryContainer == other.secondaryContainer &&
+          onSecondaryContainer == other.onSecondaryContainer &&
+          outline == other.outline &&
+          surface == other.surface &&
+          onSurface == other.onSurface;
+
+  @override
+  int get hashCode => Object.hash(
+        primary,
+        onPrimary,
+        secondaryContainer,
+        onSecondaryContainer,
+        outline,
+        surface,
+        onSurface,
+      );
 }
