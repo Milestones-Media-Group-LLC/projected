@@ -89,5 +89,47 @@ void main() {
       expect(decoration.boxShadow, isNull);
       expect(projection.contentColor, colorScheme.primary);
     });
+
+    test('Hovered phase projection', () {
+      final projection = projectM3Outlined(colorScheme, InteractionPhase.hovered);
+
+      final decoration = projection.decoration as BoxDecoration;
+      expect(decoration.color, isNot(const Color(0x00000000)));
+      expect(decoration.border, isA<Border>());
+      expect((decoration.border as Border).top.color, colorScheme.outline);
+      expect(projection.contentColor, colorScheme.primary);
+    });
+
+    test('Focused phase projection', () {
+      final projection = projectM3Outlined(colorScheme, InteractionPhase.focused);
+
+      final decoration = projection.decoration as BoxDecoration;
+      expect(decoration.color, isNot(const Color(0x00000000)));
+      expect(decoration.border, isA<Border>());
+      expect((decoration.border as Border).top.color, colorScheme.primary);
+      expect(projection.contentColor, colorScheme.primary);
+    });
+
+    test('Pressed phase projection', () {
+      final projection = projectM3Outlined(colorScheme, InteractionPhase.pressed);
+
+      final decoration = projection.decoration as BoxDecoration;
+      expect(decoration.color, isNot(const Color(0x00000000)));
+      expect(decoration.border, isA<Border>());
+      expect((decoration.border as Border).top.color, colorScheme.outline);
+      expect(projection.contentColor, colorScheme.primary);
+    });
+
+    test('Disabled phase projection', () {
+      final projection = projectM3Outlined(colorScheme, InteractionPhase.disabled);
+
+      final decoration = projection.decoration as BoxDecoration;
+      expect(decoration.color, const Color(0x00000000));
+      expect(decoration.border, isA<Border>());
+      expect((decoration.border as Border).top.color,
+          colorScheme.onSurface.withAlpha((255 * 0.12).round()));
+      expect(projection.contentColor,
+          colorScheme.onSurface.withAlpha((255 * 0.38).round()));
+    });
   });
 }
