@@ -6,6 +6,10 @@ import '../core/projections/projector.dart';
 import '../core/primitives/interactive_boundary.dart';
 import '../core/primitives/projected_surface.dart';
 
+import '../theme/chronos/chronos_tokens.dart';
+import '../theme/chronos/chronos_button_projector.dart';
+import '../core/state/standard_interaction_phase.dart';
+
 class ProjectedButton<TTokens, TState extends ProjectedStateInterface,
     TIntent extends ProjectedIntentInterface> extends StatelessWidget {
   final Widget child;
@@ -26,6 +30,28 @@ class ProjectedButton<TTokens, TState extends ProjectedStateInterface,
     this.onIntent,
     this.onTap,
   });
+
+  static ProjectedButton<ChronosTokens, InteractionPhase, StandardIntent> chronos({
+    Key? key,
+    required Widget child,
+    Widget? icon,
+    ChronosTokens tokens = ChronosTokens.lcars,
+    Projector<ChronosTokens, InteractionPhase> projector = projectChronosButton,
+    InteractionPhase? explicitState,
+    IntentDispatcher<StandardIntent>? onIntent,
+    VoidCallback? onTap,
+  }) {
+    return ProjectedButton<ChronosTokens, InteractionPhase, StandardIntent>(
+      key: key,
+      icon: icon,
+      tokens: tokens,
+      projector: projector,
+      explicitState: explicitState,
+      onIntent: onIntent,
+      onTap: onTap,
+      child: child,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

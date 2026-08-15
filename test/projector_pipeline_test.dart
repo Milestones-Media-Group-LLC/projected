@@ -17,7 +17,8 @@ void main() {
     final newProjector = baseProjector.withRadius(8);
     final projection = newProjector(1, InteractionPhase.idle);
 
-    expect(projection.decoration?.borderRadius, BorderRadius.circular(8));
+    final dec = projection.decoration as BoxDecoration;
+    expect(dec.borderRadius, BorderRadius.circular(8));
   });
 
   test('Projector pipeline withScale test', () {

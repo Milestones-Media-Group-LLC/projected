@@ -23,9 +23,12 @@ kanban:
       task: "Isolated Code Generation & CLI Tooling (projected_cli)"
     - id: M7
       task: "Verification & Test Suite"
+    - id: M8_Chronos
+      task: "Chronos Design Language & Pure Projections"
 
 notes:
   - "Ensured zero dependencies on package:flutter/material.dart in core."
   - "Added robust M3 adapter and projection matrix caching."
   - "Added projected_cli to parse W3C tokens into Dart code."
   - "Verified exhaustive pattern matching for PlatformTarget."
+  - "Added Native Chronos design language with multiple presets (LCARS, Tokyo Night, etc) and pure state projectors."
