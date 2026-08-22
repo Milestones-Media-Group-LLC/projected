@@ -23,6 +23,7 @@ class ProjectedSurfacePainter extends CustomPainter {
       // Shadows
       final boxShadows = decoration.boxShadow;
       if (boxShadows != null) {
+        final paint = Paint();
         for (final shadow in boxShadows) {
           final shadowRect =
               rect.shift(shadow.offset).inflate(shadow.spreadRadius);
@@ -33,7 +34,7 @@ class ProjectedSurfacePainter extends CustomPainter {
             shadowPath.addRect(shadowRect);
           }
 
-          final paint = Paint()
+          paint
             ..color = shadow.color
             ..maskFilter = MaskFilter.blur(BlurStyle.normal, shadow.blurSigma);
           canvas.drawPath(shadowPath, paint);
@@ -65,10 +66,11 @@ class ProjectedSurfacePainter extends CustomPainter {
       // Shadows
       final shadows = decoration.shadows;
       if (shadows != null) {
+        final paint = Paint();
         for (final shadow in shadows) {
           final shadowRect = rect.shift(shadow.offset).inflate(shadow.spreadRadius);
           final shadowPath = decoration.shape.getOuterPath(shadowRect);
-          final paint = Paint()
+          paint
             ..color = shadow.color
             ..maskFilter = MaskFilter.blur(BlurStyle.normal, shadow.blurSigma);
           canvas.drawPath(shadowPath, paint);
