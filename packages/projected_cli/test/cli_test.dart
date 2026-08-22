@@ -22,4 +22,17 @@ void main() {
 
     Directory('test_out').deleteSync(recursive: true);
   });
+
+  test('CLI add command prevents path traversal', () async {
+    final result = Process.runSync(
+        'dart', ['bin/projected.dart', 'add', '../button', '-o', 'test_out']);
+    expect(result.stdout, contains('Invalid component name. Path separators and ".." are not allowed.'));
+
+    final file = File('button.dart'); // Would be created in the current directory if vulnerable
+    expect(file.existsSync(), isFalse);
+
+    if (Directory('test_out').existsSync()) {
+      Directory('test_out').deleteSync(recursive: true);
+    }
+  });
 }

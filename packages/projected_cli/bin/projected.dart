@@ -69,6 +69,11 @@ class AddCommand extends Command {
     }
 
     final component = argResults!.rest.first;
+
+    if (component.contains('/') || component.contains(r'\') || component.contains('..')) {
+      throw UsageException('Invalid component name. Path separators and ".." are not allowed.', argParser.usage);
+    }
+
     final outDir = Directory(argResults!['output']);
     if (!outDir.existsSync()) {
       outDir.createSync(recursive: true);
