@@ -115,5 +115,45 @@ void main() {
 
       expect(button.explicitState, InteractionPhase.hovered);
     });
+
+    testWidgets('M3Button cachedProjector returns cached projections', (WidgetTester tester) async {
+      await tester.pumpWidget(
+        buildTestableWidget(
+          M3Button.filled(
+            onPressed: () {},
+            child: const Text('Filled Button'),
+          ),
+        ),
+      );
+
+      // Get the default tokens from the context (via MaterialApp's default theme)
+      final BuildContext context = tester.element(find.byType(M3Button));
+      final defaultTokens = Theme.of(context).colorScheme.toM3Tokens();
+
+      final button = tester.widget<ProjectedButton<M3ColorScheme, InteractionPhase, StandardIntent>>(
+        find.byType(ProjectedButton<M3ColorScheme, InteractionPhase, StandardIntent>),
+      );
+
+      // Verify that the cachedProjector accurately projects the defaultTokens
+      for (final phase in InteractionPhase.values) {
+        final projection = button.projector(defaultTokens, phase);
+        final expected = projectM3Filled(defaultTokens, phase);
+        expect(projection, equals(expected));
+      }
+
+      // Create a dummy token with different colors
+      final dummyTokens = const ColorScheme.dark(
+        primary: Colors.red,
+        onPrimary: Colors.white,
+      ).toM3Tokens();
+
+      // Verify that it is actually caching by checking that it returns the values
+      // based on the context's tokens, not the tokens passed in (as M3ProjectionMatrix ignores them)
+      for (final phase in InteractionPhase.values) {
+        final projection = button.projector(dummyTokens, phase);
+        final expected = projectM3Filled(defaultTokens, phase);
+        expect(projection, equals(expected));
+      }
+    });
   });
 }
