@@ -4,9 +4,22 @@ import 'package:projected/src/core/platform/platform_target.dart';
 
 void main() {
   test('WindowClass.fromWidth categorization', () {
+    // Normal cases
     expect(WindowClass.fromWidth(300), WindowClass.compact);
     expect(WindowClass.fromWidth(700), WindowClass.medium);
     expect(WindowClass.fromWidth(1000), WindowClass.expanded);
+
+    // Edge cases
+    expect(WindowClass.fromWidth(0), WindowClass.compact);
+    expect(WindowClass.fromWidth(-100), WindowClass.compact);
+
+    // Boundary < 600
+    expect(WindowClass.fromWidth(599.9), WindowClass.compact);
+    expect(WindowClass.fromWidth(600), WindowClass.medium);
+
+    // Boundary < 840
+    expect(WindowClass.fromWidth(839.9), WindowClass.medium);
+    expect(WindowClass.fromWidth(840), WindowClass.expanded);
   });
 
   test('PlatformTarget sealed hierarchy exhaustiveness', () {
