@@ -1,7 +1,6 @@
-import 'package:flutter/widgets.dart';
-import 'package:flutter/material.dart' show MaterialApp, DropdownButton, DropdownMenuItem, Material, MaterialType;
-import 'package:projected/projected.dart';
-import 'package:projected/chronos.dart';
+import 'package:flutter/material.dart';
+import 'm3_gallery.dart';
+import 'chronos_gallery.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,86 +12,48 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: ScaffoldWidget(),
+      home: GalleryApp(),
     );
   }
 }
 
-class ScaffoldWidget extends StatefulWidget {
-  const ScaffoldWidget({super.key});
+class GalleryApp extends StatefulWidget {
+  const GalleryApp({super.key});
 
   @override
-  State<ScaffoldWidget> createState() => _ScaffoldWidgetState();
+  State<GalleryApp> createState() => _GalleryAppState();
 }
 
-class _ScaffoldWidgetState extends State<ScaffoldWidget> {
-  ChronosTheme _currentTheme = ChronosTheme.lcars;
+class _GalleryAppState extends State<GalleryApp> {
+  int _currentIndex = 0;
+
+  final List<Widget> _pages = [
+    const M3Gallery(),
+    const ChronosGallery(),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    return LcarsScaffold(
-      tokens: _currentTheme.tokens,
-      telemetryHeader: 'SYS.GRID // 04',
-      stardate: '432.8',
-      navigationRail: Column(
-        children: [
-          Material(
-            type: MaterialType.transparency,
-            child: DropdownButton<ChronosTheme>(
-              value: _currentTheme,
-              dropdownColor: _currentTheme.tokens.surface,
-            style: TextStyle(color: _currentTheme.tokens.foreground, fontFamily: 'monospace'),
-            items: ChronosTheme.values.map((theme) {
-              return DropdownMenuItem(
-                value: theme,
-                child: Text(theme.name),
-              );
-            }).toList(),
-              onChanged: (theme) {
-                if (theme != null) {
-                  setState(() {
-                    _currentTheme = theme;
-                  });
-                }
-              },
-            ),
+    return Scaffold(
+      body: _pages[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.color_lens),
+            label: 'Material 3',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.science),
+            label: 'Chronos',
           ),
         ],
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('Chronos Standard Interaction', style: TextStyle(color: _currentTheme.tokens.foreground, fontSize: 18, fontFamily: 'monospace')),
-            const SizedBox(height: 16),
-            ProjectedButton.chronos(
-              tokens: _currentTheme.tokens,
-              onTap: () {},
-              child: const Text('ENGAGE BOOST'),
-            ),
-            const SizedBox(height: 32),
-            Text('Chronos Custom Interaction', style: TextStyle(color: _currentTheme.tokens.foreground, fontSize: 18, fontFamily: 'monospace')),
-            const SizedBox(height: 16),
-            ProjectedButton.chronos(
-              tokens: _currentTheme.tokens,
-              explicitState: InteractionPhase.focused,
-              child: const Text('FOCUSED RETICLE'),
-            ),
-          ],
-        ),
-      ),
     );
   }
-}
-
-enum CustomState implements ProjectedStateInterface {
-  normal,
-  loading,
-  error;
-
-  @override
-  bool get isInteractive => this == CustomState.normal;
-
-  @override
-  String get stateName => name;
 }

@@ -12,3 +12,4 @@ export 'src/core/projections/projector.dart';
 export 'src/core/projections/surface_projection.dart';
 export 'src/core/state/standard_interaction_phase.dart';
 export 'src/core/intents/standard_intents.dart';
+export 'src/adapters/material/m3_adapter.dart';
