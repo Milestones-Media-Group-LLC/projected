@@ -1,0 +1,64 @@
+name: Auto Rebase Open PRs
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  auto-rebase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Auto Rebase
+        uses: github/script@v6
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner,
+              repo,
+              state: 'open',
+              base: 'main'
+            });
+
+            for (const pr of pulls) {
+              try {
+                await github.rest.pulls.updateBranch({
+                  owner,
+                  repo,
+                  pull_number: pr.number
+                });
+                console.log(`Successfully updated PR #${pr.number}`);
+              } catch (error) {
+                console.log(`Failed to update PR #${pr.number}: ${error.message}`);
+
+                // Fetch recent comments to prevent spam
+                const comments = await github.paginate(github.rest.issues.listComments, {
+                  owner,
+                  repo,
+                  issue_number: pr.number
+                });
+
+                const hasRecentBotComment = comments.some(comment =>
+                  comment.user.type === 'Bot' &&
+                  comment.body.includes('the automatic rebase failed') &&
+                  (new Date() - new Date(comment.created_at)) < (24 * 60 * 60 * 1000) // Within 24 hours
+                );
+
+                if (!hasRecentBotComment) {
+                  const message = `@${pr.user.login} the automatic rebase failed. Please manually resolve conflicts. Error: ${error.message}`;
+                  await github.rest.issues.createComment({
+                    owner,
+                    repo,
+                    issue_number: pr.number,
+                    body: message
+                  });
+                } else {
+                  console.log(`Skipping comment for PR #${pr.number} to prevent spam.`);
+                }
+              }
+            }
