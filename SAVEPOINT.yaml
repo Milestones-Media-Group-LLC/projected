@@ -25,8 +25,11 @@ kanban:
       task: "Verification & Test Suite"
     - id: M8_Chronos
       task: "Chronos Design Language & Pure Projections"
+    - id: M9_Tests
+      task: "Testing coverage for SurfaceProjection"
 
 notes:
+  - "Added test cases for SurfaceProjection core class."
   - "Ensured zero dependencies on package:flutter/material.dart in core."
   - "Added robust M3 adapter and projection matrix caching."
   - "Added projected_cli to parse W3C tokens into Dart code."
