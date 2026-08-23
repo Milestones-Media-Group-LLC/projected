@@ -102,17 +102,16 @@ output: lib/tokens
   }
 }
 
-Future<void> main(List<String> args) async {
+void main(List<String> args) {
   final runner =
       CommandRunner('projected', 'Deterministic state projections CLI tool.')
         ..addCommand(ImportCommand())
         ..addCommand(AddCommand())
         ..addCommand(InitCommand());
 
-  try {
-    await runner.run(args);
-  } on UsageException catch (error) {
+  runner.run(args).catchError((error) {
+    if (error is! UsageException) throw error;
     stdout.writeln(error);
     exit(64); // Exit code 64 indicates a usage error.
-  }
+  });
 }
