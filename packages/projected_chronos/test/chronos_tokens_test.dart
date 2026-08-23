@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:projected/chronos.dart';
+import 'package:projected_chronos/projected_chronos.dart';
 
 void main() {
   group('ChronosTokens Tests', () {
