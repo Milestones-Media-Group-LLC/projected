@@ -1,0 +1,8 @@
+library projected_m3;
+
+export 'src/tokens/m3_color_scheme.dart';
+export 'src/tokens/m3_elevation.dart';
+export 'src/projectors/m3_button_projectors.dart';
+export 'src/cache/m3_projection_matrix.dart';
+export 'src/adapters/m3_adapter.dart';
+export 'src/components/m3_button.dart';
