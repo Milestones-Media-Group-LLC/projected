@@ -6,9 +6,5 @@ publish_to: 'none'
 environment:
   sdk: '>=3.4.0 <4.0.0'
 
-workspace:
-  - packages/projected
-  - packages/projected_chronos
-  - packages/projected_m3
-  - packages/projected_cupertino
-  - packages/projected_cli
+dev_dependencies:
+  melos: ^6.3.0

@@ -8,3 +8,5 @@
 6. **Fluent Decorators:** Use pipeline extensions (e.g., `.asDense()`, `.withRadius()`) to create composable projector variations.
 7. **Native Dart 3 Primitives:** Use native sealed classes, pattern matching, records, and exhaustive switch expressions.
 8. **Isolated Code Generation:** Use `projected_cli` for compiling design tokens into dart models without polluting the core engine with code-generation dependencies.
+
+9. **Monorepo Topology:** The workspace is a monorepo containing `projected` (core engine), `projected_chronos` (flagship design system), `projected_m3` (Material 3 bridge), and `projected_cupertino` (Cupertino bridge).

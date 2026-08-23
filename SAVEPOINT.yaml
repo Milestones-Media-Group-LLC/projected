@@ -1,7 +1,7 @@
 project: "projected"
 version: "0.1.0"
 status: "COMPLETED"
-current_milestone: 7
+current_milestone: 14
 
 kanban:
   todo: []
@@ -25,6 +25,18 @@ kanban:
       task: "Verification & Test Suite"
     - id: M8_Chronos
       task: "Chronos Design Language & Pure Projections"
+    - id: M9
+      task: "Workspace Setup"
+    - id: M10
+      task: "Milestone 1: Pure Core Engine (packages/projected)"
+    - id: M11
+      task: "Milestone 2: Flagship Telemetry Suite (packages/projected_chronos)"
+    - id: M12
+      task: "Milestone 3: Material 3 State Projection Suite (packages/projected_m3)"
+    - id: M13
+      task: "Milestone 4: Cupertino Apple HIG Suite (packages/projected_cupertino)"
+    - id: M14
+      task: "Milestone 5: Verification, Analysis & Test Suite"
 
 notes:
   - "Ensured zero dependencies on package:flutter/material.dart in core."
@@ -32,3 +44,5 @@ notes:
   - "Added projected_cli to parse W3C tokens into Dart code."
   - "Verified exhaustive pattern matching for PlatformTarget."
   - "Added Native Chronos design language with multiple presets (LCARS, Tokyo Night, etc) and pure state projectors."
+  - "Refactored repository into a Melos workspace monorepo."
+  - "InteractiveBoundary converted to a StatelessWidget for improved performance and structure."

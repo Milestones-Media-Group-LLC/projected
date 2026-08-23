@@ -8,9 +8,10 @@ typedef IntentDispatcher<TIntent extends ProjectedIntentInterface> = void
     Function(TIntent intent);
 
 class InteractiveBoundary<TState extends ProjectedStateInterface,
-    TIntent extends ProjectedIntentInterface> extends StatefulWidget {
+    TIntent extends ProjectedIntentInterface> extends StatelessWidget {
   final TState? explicitState;
   final IntentDispatcher<TIntent>? onIntent;
+  final WidgetStatesController? statesController;
   final Widget Function(BuildContext context, TState state,
       IntentDispatcher<TIntent>? dispatch) builder;
 
@@ -18,61 +19,128 @@ class InteractiveBoundary<TState extends ProjectedStateInterface,
     super.key,
     this.explicitState,
     this.onIntent,
+    this.statesController,
     required this.builder,
   });
 
-  @override
-  State<InteractiveBoundary<TState, TIntent>> createState() =>
-      _InteractiveBoundaryState<TState, TIntent>();
-}
-
-class _InteractiveBoundaryState<TState extends ProjectedStateInterface,
-        TIntent extends ProjectedIntentInterface>
-    extends State<InteractiveBoundary<TState, TIntent>> {
-  bool _hovered = false;
-  bool _focused = false;
-  bool _pressed = false;
-
-  InteractionPhase get _derivedPhase {
-    if (widget.onIntent == null) return InteractionPhase.disabled;
-    if (_pressed) return InteractionPhase.pressed;
-    if (_hovered) return InteractionPhase.hovered;
-    if (_focused) return InteractionPhase.focused;
+  InteractionPhase _getDerivedPhase(Set<WidgetState> states) {
+    if (onIntent == null) return InteractionPhase.disabled;
+    if (states.contains(WidgetState.pressed)) return InteractionPhase.pressed;
+    if (states.contains(WidgetState.hovered)) return InteractionPhase.hovered;
+    if (states.contains(WidgetState.focused)) return InteractionPhase.focused;
     return InteractionPhase.idle;
   }
 
-  TState get _activeState {
-    if (widget.explicitState != null) return widget.explicitState!;
-    return _derivedPhase as TState;
-  }
-
-  void _handleTap() {
-    if (!_activeState.isInteractive) return;
+  void _handleTap(TState activeState) {
+    if (!activeState.isInteractive) return;
     if (TapIntent() is TIntent) {
-      widget.onIntent?.call(TapIntent() as TIntent);
+      onIntent?.call(TapIntent() as TIntent);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final state = _activeState;
+    if (explicitState != null) {
+      return builder(context, explicitState!, onIntent);
+    }
 
-    return FocusableActionDetector(
-      enabled: state.isInteractive,
-      onShowFocusHighlight: (v) => setState(() => _focused = v),
-      onShowHoverHighlight: (v) => setState(() => _hovered = v),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTapDown:
-            state.isInteractive ? (_) => setState(() => _pressed = true) : null,
-        onTapUp: state.isInteractive
-            ? (_) => setState(() => _pressed = false)
-            : null,
-        onTapCancel:
-            state.isInteractive ? () => setState(() => _pressed = false) : null,
-        onTap: _handleTap,
-        child: widget.builder(context, state, widget.onIntent),
-      ),
+    return WidgetStatesControllerListener(
+      statesController: statesController,
+      builder: (context, controller) {
+        final derivedPhase = _getDerivedPhase(controller.value);
+        final state = derivedPhase as TState;
+
+        return FocusableActionDetector(
+          enabled: state.isInteractive,
+          onShowFocusHighlight: (v) {
+            controller.update(WidgetState.focused, v);
+          },
+          onShowHoverHighlight: (v) {
+            controller.update(WidgetState.hovered, v);
+          },
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapDown: state.isInteractive
+                ? (_) {
+                    controller.update(WidgetState.pressed, true);
+                  }
+                : null,
+            onTapUp: state.isInteractive
+                ? (_) {
+                    controller.update(WidgetState.pressed, false);
+                  }
+                : null,
+            onTapCancel: state.isInteractive
+                ? () {
+                    controller.update(WidgetState.pressed, false);
+                  }
+                : null,
+            onTap: () => _handleTap(state),
+            child: builder(context, state, onIntent),
+          ),
+        );
+      },
     );
+  }
+}
+
+class WidgetStatesControllerListener extends StatefulWidget {
+  final WidgetStatesController? statesController;
+  final Widget Function(BuildContext context, WidgetStatesController controller) builder;
+
+  const WidgetStatesControllerListener({
+    super.key,
+    this.statesController,
+    required this.builder,
+  });
+
+  @override
+  State<WidgetStatesControllerListener> createState() => _WidgetStatesControllerListenerState();
+}
+
+class _WidgetStatesControllerListenerState extends State<WidgetStatesControllerListener> {
+  late WidgetStatesController _internalController;
+
+  WidgetStatesController get _controller => widget.statesController ?? _internalController;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.statesController == null) {
+      _internalController = WidgetStatesController();
+    }
+    _controller.addListener(_handleStateChange);
+  }
+
+  @override
+  void didUpdateWidget(WidgetStatesControllerListener oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.statesController != oldWidget.statesController) {
+      (oldWidget.statesController ?? _internalController).removeListener(_handleStateChange);
+      if (widget.statesController != null && oldWidget.statesController == null) {
+        _internalController.dispose();
+      } else if (widget.statesController == null && oldWidget.statesController != null) {
+        _internalController = WidgetStatesController();
+      }
+      _controller.addListener(_handleStateChange);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_handleStateChange);
+    if (widget.statesController == null) {
+      _internalController.dispose();
+    }
+    super.dispose();
+  }
+
+  void _handleStateChange() {
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return widget.builder(context, _controller);
   }
 }
