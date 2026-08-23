@@ -10,6 +10,8 @@ import '../theme/chronos/chronos_tokens.dart';
 import '../theme/chronos/chronos_button_projector.dart';
 import '../core/state/standard_interaction_phase.dart';
 
+final _iconThemeCache = <Color?, IconThemeData>{};
+
 class ProjectedButton<TTokens, TState extends ProjectedStateInterface,
     TIntent extends ProjectedIntentInterface> extends StatelessWidget {
   final Widget child;
@@ -72,7 +74,8 @@ class ProjectedButton<TTokens, TState extends ProjectedStateInterface,
             children: [
               if (icon != null) ...[
                 IconTheme(
-                  data: IconThemeData(color: projection.contentColor, size: 18),
+                  data: _iconThemeCache[projection.contentColor] ??=
+                      IconThemeData(color: projection.contentColor, size: 18),
                   child: icon!,
                 ),
                 const SizedBox(width: 8),
