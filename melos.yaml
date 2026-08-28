@@ -2,6 +2,7 @@ name: projected_workspace
 
 packages:
   - packages/*
+  - apps/*
 
 scripts:
   test:

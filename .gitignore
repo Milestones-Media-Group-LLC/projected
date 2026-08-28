@@ -120,11 +120,19 @@ app.*.symbols
 *.iml
 pubspec_overrides.yaml
 
-packages/example/android/
-packages/example/ios/
-packages/example/macos/
-packages/example/linux/
-packages/example/windows/
-packages/example/web/
-packages/example/.dart_tool/
-packages/example/.metadata
+apps/example/android/
+apps/example/ios/
+apps/example/macos/
+apps/example/linux/
+apps/example/windows/
+apps/example/web/
+apps/example/.dart_tool/
+apps/example/.metadata
+apps/example/android/
+apps/example/ios/
+apps/example/macos/
+apps/example/linux/
+apps/example/windows/
+apps/example/web/
+apps/example/.dart_tool/
+apps/example/.metadata

@@ -35,9 +35,9 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   projected_m3:
-    path: ../projected_m3
+    path: ../../packages/projected_m3
   projected:
-    path: ../projected
+    path: ../../packages/projected
 
 dev_dependencies:
   flutter_test:
