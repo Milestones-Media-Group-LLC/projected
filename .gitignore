@@ -119,3 +119,12 @@ app.*.symbols
 !/dev/ci/**/Gemfile.lock.idea/
 *.iml
 pubspec_overrides.yaml
+
+packages/example/android/
+packages/example/ios/
+packages/example/macos/
+packages/example/linux/
+packages/example/windows/
+packages/example/web/
+packages/example/.dart_tool/
+packages/example/.metadata
