@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:projected_m3/projected_m3.dart';
+
+void main() {
+  testWidgets('M3TextField renders and responds to focus', (WidgetTester tester) async {
+    final focusNode = FocusNode();
+    final controller = TextEditingController();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: M3TextField.filled(
+            controller: controller,
+            focusNode: focusNode,
+            placeholder: 'Enter text',
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byType(M3TextField), findsOneWidget);
+    expect(find.text('Enter text'), findsOneWidget);
+
+    // Initial state: not focused
+    expect(focusNode.hasFocus, isFalse);
+
+    // Tap to focus
+    await tester.tap(find.byType(M3TextField));
+    await tester.pumpAndSettle();
+
+    expect(focusNode.hasFocus, isTrue);
+
+    // Enter text
+    await tester.enterText(find.byType(EditableText), 'Hello');
+    await tester.pumpAndSettle();
+
+    expect(controller.text, equals('Hello'));
+    // Placeholder should be gone since there's text
+    expect(find.text('Enter text'), findsNothing);
+  });
+
+  testWidgets('M3TextField outlined renders', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: M3TextField.outlined(
+            placeholder: 'Outlined text',
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byType(M3TextField), findsOneWidget);
+    expect(find.text('Outlined text'), findsOneWidget);
+  });
+
+  testWidgets('M3TextField disabled state', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: M3TextField.filled(
+            placeholder: 'Disabled text',
+            enabled: false,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byType(M3TextField), findsOneWidget);
+    expect(find.text('Disabled text'), findsOneWidget);
+
+    final editableText = tester.widget<EditableText>(find.byType(EditableText));
+    expect(editableText.readOnly, isTrue);
+  });
+}
