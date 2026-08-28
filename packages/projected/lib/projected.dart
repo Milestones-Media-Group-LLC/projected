@@ -10,6 +10,7 @@ export 'src/primitives/projected_surface.dart';
 export 'src/primitives/projected_surface_painter.dart';
 export 'src/projections/projector.dart';
 export 'src/projections/surface_projection.dart';
+export 'src/projections/text_projection.dart';
 export 'src/state/standard_interaction_phase.dart';
 export 'src/intents/standard_intents.dart';
 export 'src/extensions/projector_pipeline.dart';
