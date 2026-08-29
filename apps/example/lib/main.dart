@@ -86,9 +86,65 @@ class GalleryHomePage extends StatelessWidget {
             Text('Switches', style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: 16),
             const _SwitchGallery(),
+            const SizedBox(height: 32),
+            Text('Checkboxes', style: Theme.of(context).textTheme.headlineMedium),
+            const SizedBox(height: 16),
+            const _CheckboxGallery(),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _CheckboxGallery extends StatefulWidget {
+  const _CheckboxGallery();
+
+  @override
+  State<_CheckboxGallery> createState() => _CheckboxGalleryState();
+}
+
+class _CheckboxGalleryState extends State<_CheckboxGallery> {
+  bool _checkbox1 = true;
+  bool _checkbox2 = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            M3Checkbox(
+              value: _checkbox1,
+              onChanged: (value) => setState(() => _checkbox1 = value),
+            ),
+            const SizedBox(width: 16),
+            M3Checkbox(
+              value: _checkbox2,
+              onChanged: (value) => setState(() => _checkbox2 = value),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            const M3Checkbox(
+              value: true,
+              onChanged: null,
+            ),
+            const SizedBox(width: 16),
+            const M3Checkbox(
+              value: false,
+              onChanged: null,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
