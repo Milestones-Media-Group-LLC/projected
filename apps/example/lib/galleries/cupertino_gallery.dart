@@ -22,6 +22,13 @@ class CupertinoGallery extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const _CupertinoButtonGallery(),
+              const SizedBox(height: 32),
+              Text(
+                'Switches',
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+              ),
+              const SizedBox(height: 16),
+              const _CupertinoSwitchGallery(),
             ],
           ),
         ),
@@ -29,6 +36,59 @@ class CupertinoGallery extends StatelessWidget {
     );
   }
 }
+
+class _CupertinoSwitchGallery extends StatefulWidget {
+  const _CupertinoSwitchGallery();
+
+  @override
+  State<_CupertinoSwitchGallery> createState() => _CupertinoSwitchGalleryState();
+}
+
+class _CupertinoSwitchGalleryState extends State<_CupertinoSwitchGallery> {
+  bool _switch1 = true;
+  bool _switch2 = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            CupertinoProjectedSwitch(
+              value: _switch1,
+              onChanged: (value) => setState(() => _switch1 = value),
+            ),
+            const SizedBox(width: 16),
+            CupertinoProjectedSwitch(
+              value: _switch2,
+              onChanged: (value) => setState(() => _switch2 = value),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            const CupertinoProjectedSwitch(
+              value: true,
+              onChanged: null,
+            ),
+            const SizedBox(width: 16),
+            const CupertinoProjectedSwitch(
+              value: false,
+              onChanged: null,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
 
 class _CupertinoButtonGallery extends StatelessWidget {
   const _CupertinoButtonGallery();

@@ -54,6 +54,10 @@ class ChronosGallery extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 32),
+              Text('TOGGLE COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              const SizedBox(height: 16),
+              _ChronosSwitchGallery(tokens: tokens),
+              const SizedBox(height: 32),
               Text('PANEL COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
               const SizedBox(height: 16),
               _ChronosPanelWrap(
@@ -64,6 +68,63 @@ class ChronosGallery extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ChronosSwitchGallery extends StatefulWidget {
+  final ChronosTokens tokens;
+  const _ChronosSwitchGallery({required this.tokens});
+
+  @override
+  State<_ChronosSwitchGallery> createState() => _ChronosSwitchGalleryState();
+}
+
+class _ChronosSwitchGalleryState extends State<_ChronosSwitchGallery> {
+  bool _switch1 = true;
+  bool _switch2 = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('ACTIVE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            ChronosSwitch(
+              value: _switch1,
+              onChanged: (value) => setState(() => _switch1 = value),
+              tokens: widget.tokens,
+            ),
+            const SizedBox(width: 16),
+            ChronosSwitch(
+              value: _switch2,
+              onChanged: (value) => setState(() => _switch2 = value),
+              tokens: widget.tokens,
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        Text('OFFLINE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            ChronosSwitch(
+              value: true,
+              onChanged: null,
+              tokens: widget.tokens,
+            ),
+            const SizedBox(width: 16),
+            ChronosSwitch(
+              value: false,
+              onChanged: null,
+              tokens: widget.tokens,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
