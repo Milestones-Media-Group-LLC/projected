@@ -11,6 +11,10 @@ extension M3ColorSchemeExtension on ColorScheme {
       surface: surface,
       onSurface: onSurface,
       outline: outline,
+      surfaceContainerHighest: surfaceContainerHighest,
+      onSurfaceVariant: onSurfaceVariant,
+      primaryContainer: primaryContainer,
+      onPrimaryContainer: onPrimaryContainer,
     );
   }
 }

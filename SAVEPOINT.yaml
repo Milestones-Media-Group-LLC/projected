@@ -37,8 +37,11 @@ kanban:
       task: "Milestone 4: Cupertino Apple HIG Suite (packages/projected_cupertino)"
     - id: M14
       task: "Milestone 5: Verification, Analysis & Test Suite"
+    - id: M15
+      task: "Milestone 6: Implement M3Switch Component"
 
 notes:
+  - "Implemented M3Switch Component in projected_m3 and integrated into Gallery App."
   - "Ensured zero dependencies on package:flutter/material.dart in core."
   - "Added robust M3 adapter and projection matrix caching."
   - "Added projected_cli to parse W3C tokens into Dart code."

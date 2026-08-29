@@ -82,9 +82,65 @@ class GalleryHomePage extends StatelessWidget {
             Text('Text Fields', style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: 16),
             const _TextFieldGallery(),
+            const SizedBox(height: 32),
+            Text('Switches', style: Theme.of(context).textTheme.headlineMedium),
+            const SizedBox(height: 16),
+            const _SwitchGallery(),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _SwitchGallery extends StatefulWidget {
+  const _SwitchGallery();
+
+  @override
+  State<_SwitchGallery> createState() => _SwitchGalleryState();
+}
+
+class _SwitchGalleryState extends State<_SwitchGallery> {
+  bool _switch1 = true;
+  bool _switch2 = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            M3Switch(
+              value: _switch1,
+              onChanged: (value) => setState(() => _switch1 = value),
+            ),
+            const SizedBox(width: 16),
+            M3Switch(
+              value: _switch2,
+              onChanged: (value) => setState(() => _switch2 = value),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            const M3Switch(
+              value: true,
+              onChanged: null,
+            ),
+            const SizedBox(width: 16),
+            const M3Switch(
+              value: false,
+              onChanged: null,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
