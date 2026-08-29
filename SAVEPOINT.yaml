@@ -1,7 +1,7 @@
 project: "projected"
 version: "0.1.0"
 status: "COMPLETED"
-current_milestone: 14
+current_milestone: 16
 
 kanban:
   todo: []
@@ -39,8 +39,11 @@ kanban:
       task: "Milestone 5: Verification, Analysis & Test Suite"
     - id: M15
       task: "Milestone 6: Implement M3Switch Component"
+    - id: M16
+      task: "Milestone 7: Implement M3Checkbox Component"
 
 notes:
+  - "Implemented M3Checkbox Component in projected_m3 and integrated into Gallery App."
   - "Implemented M3Switch Component in projected_m3 and integrated into Gallery App."
   - "Ensured zero dependencies on package:flutter/material.dart in core."
   - "Added robust M3 adapter and projection matrix caching."
