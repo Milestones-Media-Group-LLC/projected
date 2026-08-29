@@ -58,6 +58,10 @@ class ChronosGallery extends StatelessWidget {
               const SizedBox(height: 16),
               _ChronosSwitchGallery(tokens: tokens),
               const SizedBox(height: 32),
+              Text('RADIO COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              const SizedBox(height: 16),
+              _ChronosRadioGallery(tokens: tokens),
+              const SizedBox(height: 32),
               Text('PANEL COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
               const SizedBox(height: 16),
               _ChronosPanelWrap(
@@ -119,6 +123,66 @@ class _ChronosSwitchGalleryState extends State<_ChronosSwitchGallery> {
             const SizedBox(width: 16),
             ChronosSwitch(
               value: false,
+              onChanged: null,
+              tokens: widget.tokens,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _ChronosRadioGallery extends StatefulWidget {
+  final ChronosTokens tokens;
+  const _ChronosRadioGallery({required this.tokens});
+
+  @override
+  State<_ChronosRadioGallery> createState() => _ChronosRadioGalleryState();
+}
+
+class _ChronosRadioGalleryState extends State<_ChronosRadioGallery> {
+  int _radioValue = 1;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('ACTIVE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            ChronosRadio<int>(
+              value: 1,
+              groupValue: _radioValue,
+              onChanged: (value) => setState(() => _radioValue = value!),
+              tokens: widget.tokens,
+            ),
+            const SizedBox(width: 16),
+            ChronosRadio<int>(
+              value: 2,
+              groupValue: _radioValue,
+              onChanged: (value) => setState(() => _radioValue = value!),
+              tokens: widget.tokens,
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        Text('OFFLINE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            ChronosRadio<int>(
+              value: 1,
+              groupValue: 1,
+              onChanged: null,
+              tokens: widget.tokens,
+            ),
+            const SizedBox(width: 16),
+            ChronosRadio<int>(
+              value: 2,
+              groupValue: 1,
               onChanged: null,
               tokens: widget.tokens,
             ),

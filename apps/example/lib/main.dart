@@ -69,7 +69,7 @@ class _GalleryAppState extends State<GalleryApp> {
         body: IndexedStack(
           index: _currentIndex,
           children: const [
-            MaterialGallery(),
+            SingleChildScrollView(child: MaterialGallery()),
             CupertinoGallery(),
             ChronosGallery(),
           ],

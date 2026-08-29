@@ -29,10 +29,72 @@ class CupertinoGallery extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const _CupertinoSwitchGallery(),
+              const SizedBox(height: 32),
+              Text(
+                'Radios',
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+              ),
+              const SizedBox(height: 16),
+              const _CupertinoRadioGallery(),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class _CupertinoRadioGallery extends StatefulWidget {
+  const _CupertinoRadioGallery();
+
+  @override
+  State<_CupertinoRadioGallery> createState() => _CupertinoRadioGalleryState();
+}
+
+class _CupertinoRadioGalleryState extends State<_CupertinoRadioGallery> {
+  int _radioValue = 1;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            CupertinoProjectedRadio<int>(
+              value: 1,
+              groupValue: _radioValue,
+              onChanged: (value) => setState(() => _radioValue = value!),
+            ),
+            const SizedBox(width: 16),
+            CupertinoProjectedRadio<int>(
+              value: 2,
+              groupValue: _radioValue,
+              onChanged: (value) => setState(() => _radioValue = value!),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            const CupertinoProjectedRadio<int>(
+              value: 1,
+              groupValue: 1,
+              onChanged: null,
+            ),
+            const SizedBox(width: 16),
+            const CupertinoProjectedRadio<int>(
+              value: 2,
+              groupValue: 1,
+              onChanged: null,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
