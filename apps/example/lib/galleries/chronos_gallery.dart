@@ -54,9 +54,17 @@ class ChronosGallery extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 32),
+              Text('TEXT FIELDS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              const SizedBox(height: 16),
+              _ChronosTextFieldGallery(tokens: tokens),
+              const SizedBox(height: 32),
               Text('TOGGLE COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
               const SizedBox(height: 16),
               _ChronosSwitchGallery(tokens: tokens),
+              const SizedBox(height: 32),
+              Text('CHECKBOX COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              const SizedBox(height: 16),
+              _ChronosCheckboxGallery(tokens: tokens),
               const SizedBox(height: 32),
               Text('RADIO COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
               const SizedBox(height: 16),
@@ -72,6 +80,89 @@ class ChronosGallery extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ChronosTextFieldGallery extends StatelessWidget {
+  final ChronosTokens tokens;
+  const _ChronosTextFieldGallery({required this.tokens});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('DEFAULT', style: TextStyle(color: tokens.foregroundMuted, fontSize: 14)),
+        const SizedBox(height: 8),
+        ChronosTextField(
+          placeholder: 'ENTER COMMAND...',
+          tokens: tokens,
+        ),
+        const SizedBox(height: 16),
+        ChronosTextField(
+          placeholder: 'ACCESS DENIED',
+          enabled: false,
+          tokens: tokens,
+        ),
+      ],
+    );
+  }
+}
+
+class _ChronosCheckboxGallery extends StatefulWidget {
+  final ChronosTokens tokens;
+  const _ChronosCheckboxGallery({required this.tokens});
+
+  @override
+  State<_ChronosCheckboxGallery> createState() => _ChronosCheckboxGalleryState();
+}
+
+class _ChronosCheckboxGalleryState extends State<_ChronosCheckboxGallery> {
+  bool _checkbox1 = true;
+  bool _checkbox2 = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('ACTIVE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            ChronosCheckbox(
+              value: _checkbox1,
+              onChanged: (value) => setState(() => _checkbox1 = value),
+              tokens: widget.tokens,
+            ),
+            const SizedBox(width: 16),
+            ChronosCheckbox(
+              value: _checkbox2,
+              onChanged: (value) => setState(() => _checkbox2 = value),
+              tokens: widget.tokens,
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        Text('OFFLINE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            ChronosCheckbox(
+              value: true,
+              onChanged: null,
+              tokens: widget.tokens,
+            ),
+            const SizedBox(width: 16),
+            ChronosCheckbox(
+              value: false,
+              onChanged: null,
+              tokens: widget.tokens,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -8,4 +8,8 @@ export 'src/components/cupertino_projected_button.dart';
 export 'src/components/cupertino_projected_switch.dart';
 export 'src/components/cupertino_projected_surface.dart';
 export 'src/components/cupertino_projected_radio.dart';
+export 'src/components/cupertino_projected_checkbox.dart';
+export 'src/components/cupertino_projected_text_field.dart';
 export 'src/projectors/cupertino_radio_projectors.dart';
+export 'src/projectors/cupertino_checkbox_projectors.dart';
+export 'src/projectors/cupertino_text_field_projectors.dart';
