@@ -8,3 +8,5 @@ export 'src/adapters/m3_adapter.dart';
 export 'src/components/m3_button.dart';
 export 'src/components/m3_text_field.dart';
 export 'src/projectors/m3_text_field_projectors.dart';
+export 'src/components/m3_switch.dart';
+export 'src/projectors/m3_switch_projectors.dart';
