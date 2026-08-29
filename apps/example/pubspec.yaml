@@ -36,6 +36,10 @@ dependencies:
   cupertino_icons: ^1.0.8
   projected_m3:
     path: ../../packages/projected_m3
+  projected_cupertino:
+    path: ../../packages/projected_cupertino
+  projected_chronos:
+    path: ../../packages/projected_chronos
   projected:
     path: ../../packages/projected
 

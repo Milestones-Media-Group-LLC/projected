@@ -1,0 +1,127 @@
+import 'package:flutter/widgets.dart';
+import 'package:projected/projected.dart';
+import 'package:projected_chronos/projected_chronos.dart';
+
+class ChronosGallery extends StatelessWidget {
+  const ChronosGallery({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const tokens = ChronosTokens.lcars;
+
+    return DefaultTextStyle(
+      style: TextStyle(
+        fontFamily: 'Courier',
+        color: tokens.foreground,
+      ),
+      child: LcarsScaffold(
+        telemetryHeader: 'SYS 49204.4 // GAL. CHRONOS',
+        stardate: '89104.3',
+        tokens: tokens,
+        navigationRail: Column(
+          children: [
+            _ChronosButtonWrap(
+              text: 'BUTTONS',
+              onPressed: () {},
+              tokens: tokens,
+            ),
+            const SizedBox(height: 8),
+            _ChronosButtonWrap(
+              text: 'PANELS',
+              tokens: tokens,
+            ),
+          ],
+        ),
+        body: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('BUTTON COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 16,
+                runSpacing: 16,
+                children: [
+                  _ChronosButtonWrap(
+                    text: 'INITIATE',
+                    onPressed: () {},
+                    tokens: tokens,
+                  ),
+                  _ChronosButtonWrap(
+                    text: 'DISABLED',
+                    tokens: tokens,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 32),
+              Text('PANEL COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              const SizedBox(height: 16),
+              _ChronosPanelWrap(
+                tokens: tokens,
+                child: const Text('DIAGNOSTIC READOUT:\n\nALL SYSTEMS NOMINAL.\nWARP CORE AT 94% CAPACITY.'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ChronosButtonWrap extends StatelessWidget {
+  final String text;
+  final VoidCallback? onPressed;
+  final ChronosTokens tokens;
+
+  const _ChronosButtonWrap({
+    required this.text,
+    this.onPressed,
+    required this.tokens,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InteractiveBoundary<InteractionPhase, StandardIntent>(
+      explicitState: onPressed == null ? InteractionPhase.disabled : null,
+      onIntent: (intent) {
+        if (intent is TapIntent) onPressed?.call();
+      },
+      builder: (context, state, dispatch) {
+        final projection = projectChronosButton(tokens, state);
+
+        return ProjectedSurface(
+          projection: projection,
+          child: Text(text, style: projection.textStyle),
+        );
+      },
+    );
+  }
+}
+
+class _ChronosPanelWrap extends StatelessWidget {
+  final Widget child;
+  final ChronosTokens tokens;
+
+  const _ChronosPanelWrap({
+    required this.child,
+    required this.tokens,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return InteractiveBoundary<InteractionPhase, StandardIntent>(
+      explicitState: InteractionPhase.idle, // Panels are generally static
+      builder: (context, state, dispatch) {
+        final projection = projectChronosPanel(tokens, state);
+
+        return ProjectedSurface(
+          projection: projection,
+          child: DefaultTextStyle(
+            style: projection.textStyle ?? const TextStyle(),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+}
