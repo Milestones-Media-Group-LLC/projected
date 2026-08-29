@@ -11,6 +11,13 @@ context_anchors:
     file: "packages/projected/lib/src/primitives/interactive_boundary.dart"
     issue: "Hardcoded dependency on InteractionPhase (a specific state implementation) and unsafe cast (as TState). Violates generic state contract."
 
+  - &adapter_explicit_state_context
+    files:
+      - "packages/projected_m3/lib/src/components/*"
+      - "packages/projected_cupertino/lib/src/components/*"
+      - "packages/projected_chronos/lib/src/components/*"
+    issue: "Inconsistent and hardcoded usage of InteractionPhase for `explicitState` based on checking `onPressed == null` or `onChanged == null` or `!widget.enabled`."
+
 findings:
   - id: F001
     title: "InteractiveBoundary Violates Generic State Contract"
@@ -21,6 +28,15 @@ findings:
       InteractionPhase inside _getDerivedPhase and casts it to TState. If a consumer uses
       a different state enum, this throws a cast exception.
 
+  - id: F002
+    title: "Inconsistent Adapter explicitState Mapping"
+    severity: "Medium"
+    context: *adapter_explicit_state_context
+    details: >
+      Component adapters like M3Button, M3TextField, ChronosSwitch, and CupertinoProjectedSwitch
+      check for null callbacks or enabled flags to manually override the state with
+      `InteractionPhase.disabled`. This couples components to a specific phase and duplicates logic.
+
 tasks:
   - id: T001
     title: "Refactor InteractiveBoundary State Mapping"
@@ -29,12 +45,18 @@ tasks:
     context_ref: *core_principles
     action: >
       Modify InteractiveBoundary to accept a `stateResolver: TState Function(Set<WidgetState> states)`
-      function. Remove the hardcoded `InteractionPhase` logic from `_getDerivedPhase`. Update all usages
-      across adapters (packages/projected_m3, packages/projected_cupertino, packages/projected_chronos)
-      to pass the resolver mapping `WidgetState` to `InteractionPhase`.
+      function. Remove the hardcoded `InteractionPhase` logic from `_getDerivedPhase`.
 
   - id: T002
-    title: "Pre-commit and Test Verification"
+    title: "Refactor Adapter State Resolvers"
     status: "todo"
     dependencies: [T001]
+    action: >
+      Update all usages across adapters (packages/projected_m3, packages/projected_cupertino, packages/projected_chronos)
+      to pass the resolver mapping `WidgetState` to `InteractionPhase`. Centralize disabled state derivation inside the resolver rather than manual `explicitState` assignments.
+
+  - id: T003
+    title: "Pre-commit and Test Verification"
+    status: "todo"
+    dependencies: [T002]
     action: "Run flutter test and flutter analyze across the Melos workspace to ensure the generic refactor breaks no existing components and the tests pass."
