@@ -26,7 +26,7 @@ class ChronosSwitch extends StatelessWidget {
         : projectChronosSwitchThumbUnselected;
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: onChanged == null ? InteractionPhase.disabled : null,
+      stateResolver: (states) => InteractionPhase.resolve(states, disabled: onChanged == null),
       onIntent: (intent) {
         if (intent is TapIntent) onChanged?.call(!value);
       },

@@ -53,8 +53,8 @@ class CupertinoProjectedButton extends StatelessWidget {
     final tokens = CupertinoTheme.of(context).toCupertinoTokens();
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: explicitState ??
-          (onPressed == null ? InteractionPhase.disabled : null),
+      explicitState: explicitState,
+      stateResolver: (states) => InteractionPhase.resolve(states, disabled: onPressed == null),
       onIntent: (intent) {
         if (intent is TapIntent) onPressed?.call();
       },
