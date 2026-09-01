@@ -9,3 +9,5 @@ export 'src/projectors/chronos_switch_projectors.dart';
 export 'src/components/chronos_switch.dart';
 export 'src/scaffolds/lcars_elbow_painter.dart';
 export 'src/scaffolds/lcars_scaffold.dart';
+export 'src/projectors/chronos_slider_projectors.dart';
+export 'src/components/chronos_slider.dart';

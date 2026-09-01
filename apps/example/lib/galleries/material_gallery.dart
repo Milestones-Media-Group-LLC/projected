@@ -26,8 +26,51 @@ class MaterialGallery extends StatelessWidget {
           Text('Checkboxes', style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 16),
           const _CheckboxGallery(),
+          const SizedBox(height: 32),
+          Text('Sliders', style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 16),
+          const _SliderGallery(),
         ],
       ),
+    );
+  }
+}
+
+class _SliderGallery extends StatefulWidget {
+  const _SliderGallery();
+
+  @override
+  State<_SliderGallery> createState() => _SliderGalleryState();
+}
+
+class _SliderGalleryState extends State<_SliderGallery> {
+  double _value1 = 0.5;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        SizedBox(
+          width: 300,
+          child: M3Slider(
+            value: _value1,
+            onChanged: (value) => setState(() => _value1 = value),
+          ),
+        ),
+        const SizedBox(height: 24),
+        const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        const SizedBox(
+          width: 300,
+          child: M3Slider(
+            value: 0.5,
+            onChanged: null,
+          ),
+        ),
+      ],
     );
   }
 }

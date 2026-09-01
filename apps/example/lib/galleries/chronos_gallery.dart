@@ -58,6 +58,10 @@ class ChronosGallery extends StatelessWidget {
               const SizedBox(height: 16),
               _ChronosSwitchGallery(tokens: tokens),
               const SizedBox(height: 32),
+              Text('SLIDER COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              const SizedBox(height: 16),
+              _ChronosSliderGallery(tokens: tokens),
+              const SizedBox(height: 32),
               Text('PANEL COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
               const SizedBox(height: 16),
               _ChronosPanelWrap(
@@ -68,6 +72,48 @@ class ChronosGallery extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ChronosSliderGallery extends StatefulWidget {
+  final ChronosTokens tokens;
+  const _ChronosSliderGallery({required this.tokens});
+
+  @override
+  State<_ChronosSliderGallery> createState() => _ChronosSliderGalleryState();
+}
+
+class _ChronosSliderGalleryState extends State<_ChronosSliderGallery> {
+  double _value = 0.5;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('ACTIVE THRESHOLD', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        const SizedBox(height: 8),
+        SizedBox(
+          width: 300,
+          child: ChronosSlider(
+            value: _value,
+            onChanged: (val) => setState(() => _value = val),
+            tokens: widget.tokens,
+          ),
+        ),
+        const SizedBox(height: 24),
+        Text('OFFLINE SENSOR', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        const SizedBox(height: 8),
+        SizedBox(
+          width: 300,
+          child: ChronosSlider(
+            value: 0.5,
+            onChanged: null,
+            tokens: widget.tokens,
+          ),
+        ),
+      ],
     );
   }
 }

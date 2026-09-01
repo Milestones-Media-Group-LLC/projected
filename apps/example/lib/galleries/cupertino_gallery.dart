@@ -29,10 +29,56 @@ class CupertinoGallery extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const _CupertinoSwitchGallery(),
+              const SizedBox(height: 32),
+              Text(
+                'Sliders',
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+              ),
+              const SizedBox(height: 16),
+              const _CupertinoSliderGallery(),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class _CupertinoSliderGallery extends StatefulWidget {
+  const _CupertinoSliderGallery();
+
+  @override
+  State<_CupertinoSliderGallery> createState() => _CupertinoSliderGalleryState();
+}
+
+class _CupertinoSliderGalleryState extends State<_CupertinoSliderGallery> {
+  double _value1 = 0.5;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        SizedBox(
+          width: 300,
+          child: CupertinoProjectedSlider(
+            value: _value1,
+            onChanged: (value) => setState(() => _value1 = value),
+          ),
+        ),
+        const SizedBox(height: 24),
+        const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        const SizedBox(
+          width: 300,
+          child: CupertinoProjectedSlider(
+            value: 0.5,
+            onChanged: null,
+          ),
+        ),
+      ],
     );
   }
 }
