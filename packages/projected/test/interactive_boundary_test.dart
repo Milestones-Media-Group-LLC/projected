@@ -13,6 +13,7 @@ void main() {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        stateResolver: (states) => InteractionPhase.resolve(states, disabled: disabled),
         onIntent: disabled
             ? null
             : (intent) {
