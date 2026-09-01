@@ -298,7 +298,7 @@ class _ChronosButtonWrap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: onPressed == null ? InteractionPhase.disabled : null,
+      stateResolver: (states) => InteractionPhase.resolve(states, disabled: onPressed == null),
       onIntent: (intent) {
         if (intent is TapIntent) onPressed?.call();
       },
@@ -327,6 +327,7 @@ class _ChronosPanelWrap extends StatelessWidget {
   Widget build(BuildContext context) {
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
       explicitState: InteractionPhase.idle, // Panels are generally static
+      stateResolver: (states) => InteractionPhase.resolve(states),
       builder: (context, state, dispatch) {
         final projection = projectChronosPanel(tokens, state);
 
