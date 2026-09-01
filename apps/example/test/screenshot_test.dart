@@ -1,0 +1,37 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/material.dart';
+import 'package:example/main.dart';
+
+void main() {
+  testWidgets('Generate Gallery Screenshots', (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1200, 1600);
+    tester.view.devicePixelRatio = 1.0;
+
+    await tester.pumpWidget(const GalleryApp());
+    await tester.pumpAndSettle();
+
+    // M3
+    await expectLater(
+      find.byType(GalleryApp),
+      matchesGoldenFile('screenshots/m3_gallery.png'),
+    );
+
+    // Cupertino
+    await tester.tap(find.text('Cupertino'));
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(GalleryApp),
+      matchesGoldenFile('screenshots/cupertino_gallery.png'),
+    );
+
+    // Chronos
+    await tester.tap(find.text('Chronos'));
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(GalleryApp),
+      matchesGoldenFile('screenshots/chronos_gallery.png'),
+    );
+  });
+}

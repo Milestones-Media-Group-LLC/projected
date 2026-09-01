@@ -12,3 +12,5 @@ export 'src/components/m3_switch.dart';
 export 'src/projectors/m3_switch_projectors.dart';
 export 'src/components/m3_checkbox.dart';
 export 'src/projectors/m3_checkbox_projectors.dart';
+export 'src/components/m3_slider.dart';
+export 'src/projectors/m3_slider_projectors.dart';
