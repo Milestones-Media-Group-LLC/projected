@@ -11,6 +11,11 @@ class MaterialGallery extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+
+          Text('Radios', style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 16),
+          const _RadioGallery(),
+          const SizedBox(height: 32),
           Text('Buttons', style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 16),
           const _ButtonGallery(),
@@ -327,6 +332,61 @@ class _GallerySection extends StatelessWidget {
           child,
         ],
       ),
+    );
+  }
+}
+
+class _RadioGallery extends StatefulWidget {
+  const _RadioGallery();
+
+  @override
+  State<_RadioGallery> createState() => _RadioGalleryState();
+}
+
+class _RadioGalleryState extends State<_RadioGallery> {
+  int _radioValue = 1;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            M3Radio<int>(
+              value: 1,
+              groupValue: _radioValue,
+              onChanged: (value) => setState(() => _radioValue = value!),
+            ),
+            const SizedBox(width: 16),
+            M3Radio<int>(
+              value: 2,
+              groupValue: _radioValue,
+              onChanged: (value) => setState(() => _radioValue = value!),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            const M3Radio<int>(
+              value: 1,
+              groupValue: 1,
+              onChanged: null,
+            ),
+            const SizedBox(width: 16),
+            const M3Radio<int>(
+              value: 2,
+              groupValue: 1,
+              onChanged: null,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

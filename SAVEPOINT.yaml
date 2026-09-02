@@ -1,7 +1,7 @@
 project: "projected"
 version: "0.1.0"
 status: "COMPLETED"
-current_milestone: 17
+current_milestone: 18
 
 kanban:
   todo: []
@@ -44,7 +44,11 @@ kanban:
     - id: M17
       task: "Milestone 8: Implement Switch Component for Cupertino and Chronos"
 
+    - id: M18
+      task: "Milestone 9: Implement Radio Component for M3, Cupertino and Chronos"
+
 notes:
+  - "Implemented Radio Component for projected_m3, projected_cupertino and projected_chronos, with integrations into the Gallery App."
   - "Implemented Switch Component for projected_cupertino and projected_chronos, with integrations into the Gallery App."
   - "Implemented M3Checkbox Component in projected_m3 and integrated into Gallery App."
   - "Implemented M3Switch Component in projected_m3 and integrated into Gallery App."
