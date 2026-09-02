@@ -36,6 +36,28 @@ class CupertinoGallery extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const _CupertinoSliderGallery(),
+
+              const SizedBox(height: 32),
+              Text(
+                'Text Fields',
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+              ),
+              const SizedBox(height: 16),
+              const _CupertinoTextFieldGallery(),
+              const SizedBox(height: 32),
+              Text(
+                'Checkboxes',
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+              ),
+              const SizedBox(height: 16),
+              const _CupertinoCheckboxGallery(),
+              const SizedBox(height: 32),
+              Text(
+                'Radios',
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+              ),
+              const SizedBox(height: 16),
+              const _CupertinoRadioGallery(),
             ],
           ),
         ),
@@ -207,6 +229,136 @@ class _CupertinoGallerySection extends StatelessWidget {
           child,
         ],
       ),
+    );
+  }
+}
+
+class _CupertinoTextFieldGallery extends StatelessWidget {
+  const _CupertinoTextFieldGallery();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Default', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        const CupertinoProjectedTextField(
+          placeholder: 'Enter text...',
+        ),
+        const SizedBox(height: 16),
+        const CupertinoProjectedTextField(
+          placeholder: 'Disabled',
+          enabled: false,
+        ),
+      ],
+    );
+  }
+}
+
+class _CupertinoCheckboxGallery extends StatefulWidget {
+  const _CupertinoCheckboxGallery();
+
+  @override
+  State<_CupertinoCheckboxGallery> createState() => _CupertinoCheckboxGalleryState();
+}
+
+class _CupertinoCheckboxGalleryState extends State<_CupertinoCheckboxGallery> {
+  bool _checkbox1 = true;
+  bool _checkbox2 = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            CupertinoProjectedCheckbox(
+              value: _checkbox1,
+              onChanged: (value) => setState(() => _checkbox1 = value),
+            ),
+            const SizedBox(width: 16),
+            CupertinoProjectedCheckbox(
+              value: _checkbox2,
+              onChanged: (value) => setState(() => _checkbox2 = value),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            const CupertinoProjectedCheckbox(
+              value: true,
+              onChanged: null,
+            ),
+            const SizedBox(width: 16),
+            const CupertinoProjectedCheckbox(
+              value: false,
+              onChanged: null,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _CupertinoRadioGallery extends StatefulWidget {
+  const _CupertinoRadioGallery();
+
+  @override
+  State<_CupertinoRadioGallery> createState() => _CupertinoRadioGalleryState();
+}
+
+class _CupertinoRadioGalleryState extends State<_CupertinoRadioGallery> {
+  int _radioValue = 1;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            CupertinoProjectedRadio<int>(
+              value: 1,
+              groupValue: _radioValue,
+              onChanged: (value) => setState(() => _radioValue = value!),
+            ),
+            const SizedBox(width: 16),
+            CupertinoProjectedRadio<int>(
+              value: 2,
+              groupValue: _radioValue,
+              onChanged: (value) => setState(() => _radioValue = value!),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            const CupertinoProjectedRadio<int>(
+              value: 1,
+              groupValue: 1,
+              onChanged: null,
+            ),
+            const SizedBox(width: 16),
+            const CupertinoProjectedRadio<int>(
+              value: 2,
+              groupValue: 1,
+              onChanged: null,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
