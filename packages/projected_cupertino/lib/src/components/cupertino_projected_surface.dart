@@ -22,7 +22,6 @@ class CupertinoProjectedSurface extends StatelessWidget {
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
       explicitState: explicitState ?? InteractionPhase.idle,
-      stateResolver: (states) => InteractionPhase.resolve(states),
       builder: (context, state, dispatch) {
         final projection = projector(tokens, state);
 

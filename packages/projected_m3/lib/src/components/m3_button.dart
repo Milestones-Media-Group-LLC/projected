@@ -117,9 +117,8 @@ class M3Button extends StatelessWidget {
         matrix.project(t, s);
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: explicitState,
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onPressed == null),
+      explicitState: explicitState ??
+          (onPressed == null ? InteractionPhase.disabled : null),
       onIntent: (intent) {
         if (intent is TapIntent) onPressed?.call();
       },

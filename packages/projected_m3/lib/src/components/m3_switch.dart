@@ -31,7 +31,7 @@ class M3Switch extends StatelessWidget {
     SurfaceProjection cachedThumbProjector(M3ColorScheme t, InteractionPhase s) => thumbMatrix.project(t, s);
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) => InteractionPhase.resolve(states, disabled: onChanged == null),
+      explicitState: onChanged == null ? InteractionPhase.disabled : null,
       onIntent: (intent) {
         if (intent is TapIntent) onChanged?.call(!value);
       },

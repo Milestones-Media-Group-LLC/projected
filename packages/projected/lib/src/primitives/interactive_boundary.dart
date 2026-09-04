@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import '../contracts/projected_state_interface.dart';
 import '../contracts/projected_intent_interface.dart';
+import '../state/standard_interaction_phase.dart';
 import '../intents/standard_intents.dart';
 
 typedef IntentDispatcher<TIntent extends ProjectedIntentInterface> = void
@@ -11,7 +12,6 @@ class InteractiveBoundary<TState extends ProjectedStateInterface,
   final TState? explicitState;
   final IntentDispatcher<TIntent>? onIntent;
   final WidgetStatesController? statesController;
-  final TState Function(Set<WidgetState> states) stateResolver;
   final Widget Function(BuildContext context, TState state,
       IntentDispatcher<TIntent>? dispatch) builder;
 
@@ -20,9 +20,16 @@ class InteractiveBoundary<TState extends ProjectedStateInterface,
     this.explicitState,
     this.onIntent,
     this.statesController,
-    required this.stateResolver,
     required this.builder,
   });
+
+  InteractionPhase _getDerivedPhase(Set<WidgetState> states) {
+    if (onIntent == null) return InteractionPhase.disabled;
+    if (states.contains(WidgetState.pressed)) return InteractionPhase.pressed;
+    if (states.contains(WidgetState.hovered)) return InteractionPhase.hovered;
+    if (states.contains(WidgetState.focused)) return InteractionPhase.focused;
+    return InteractionPhase.idle;
+  }
 
   void _handleTap(TState activeState) {
     if (!activeState.isInteractive) return;
@@ -40,7 +47,8 @@ class InteractiveBoundary<TState extends ProjectedStateInterface,
     return WidgetStatesControllerListener(
       statesController: statesController,
       builder: (context, controller) {
-        final state = stateResolver(controller.value);
+        final derivedPhase = _getDerivedPhase(controller.value);
+        final state = derivedPhase as TState;
 
         return FocusableActionDetector(
           enabled: state.isInteractive,

@@ -143,8 +143,8 @@ class _M3TextFieldState extends State<M3TextField> {
         matrix.project(t, s);
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
+      explicitState: !widget.enabled ? InteractionPhase.disabled : null,
       statesController: _statesController,
-      stateResolver: (states) => InteractionPhase.resolve(states, disabled: !widget.enabled),
       builder: (context, state, dispatch) {
         final projection = cachedProjector(tokens, state);
 

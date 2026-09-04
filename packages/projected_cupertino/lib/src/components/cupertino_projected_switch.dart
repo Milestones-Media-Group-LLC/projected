@@ -22,7 +22,7 @@ class CupertinoProjectedSwitch extends StatelessWidget {
         : projectCupertinoSwitchTrackUnselected;
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) => InteractionPhase.resolve(states, disabled: onChanged == null),
+      explicitState: onChanged == null ? InteractionPhase.disabled : null,
       onIntent: (intent) {
         if (intent is TapIntent) onChanged?.call(!value);
       },
