@@ -93,6 +93,7 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
   Widget build(BuildContext context) {
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
       explicitState: !widget.enabled ? InteractionPhase.disabled : null,
+      onIntent: widget.enabled ? (intent) {} : null,
       statesController: _statesController,
       builder: (context, state, dispatch) {
         final projection = projectChronosTextField(widget.tokens, state);

@@ -93,6 +93,7 @@ class _CupertinoProjectedTextFieldState extends State<CupertinoProjectedTextFiel
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
       explicitState: !widget.enabled ? InteractionPhase.disabled : null,
+      onIntent: widget.enabled ? (intent) {} : null,
       statesController: _statesController,
       builder: (context, state, dispatch) {
         final projection = projectCupertinoTextField(tokens, state);
