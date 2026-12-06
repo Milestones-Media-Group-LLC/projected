@@ -29,6 +29,9 @@ jobs:
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GHCR_TOKEN || secrets.GITHUB_TOKEN }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Enforce Two-Trunk PR Promotion Policy
         run: mmg-pr-policy --event-path "$GITHUB_EVENT_PATH"
