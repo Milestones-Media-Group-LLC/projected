@@ -11,31 +11,9 @@ concurrency:
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
   notify:
-    name: Dispatch subrepo-updated to monorepo
-    runs-on: ubuntu-latest
-    steps:
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Mint monorepo dispatch token
-        id: sync_token
-        uses: Milestones-Media-Group-LLC/gitops/actions/mint-sync-token@integration
-        with:
-          monorepo_sync_app_id: ${{ secrets.MONOREPO_SYNC_APP_ID }}
-          monorepo_sync_app_private_key: ${{ secrets.MONOREPO_SYNC_APP_PRIVATE_KEY }}
-          monorepo_sync_token: ${{ secrets.MONOREPO_SYNC_TOKEN }}
-          github_token: ""
-          owner: ${{ github.repository_owner }}
-          repositories: monorepo
-
-      - name: Dispatch subrepo-updated event
-        uses: Milestones-Media-Group-LLC/gitops/actions/notify-monorepo@integration
-        with:
-          target_monorepo: "Milestones-Media-Group-LLC/monorepo"
-          dispatch_token: ${{ steps.sync_token.outputs.token }}
-          allow_missing_creds: "true"
+    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-notify-monorepo.yml@integration
+    secrets: inherit
