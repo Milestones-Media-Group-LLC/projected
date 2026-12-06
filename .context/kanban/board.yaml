@@ -1,0 +1,123 @@
+version: 1
+board_id: projected
+last_updated: "2026-12-06"
+states:
+  - BACKLOG
+  - READY
+  - IN_PROGRESS
+  - REVIEW
+  - DONE
+  - BLOCKED
+wip_limits:
+  IN_PROGRESS: 3
+tasks:
+  - id: PROJ-000
+    title: Establish core headless state projection engine, M3/Cupertino/Chronos suites, CLI, and gallery (Milestones M1–M18)
+    status: DONE
+    owner: jlambright
+    depends_on: []
+    scope:
+      - packages/projected/lib/projected.dart
+      - packages/projected_m3/lib/projected_m3.dart
+      - packages/projected_cupertino/lib/projected_cupertino.dart
+      - packages/projected_chronos/lib/projected_chronos.dart
+      - packages/projected_cli/bin/projected.dart
+      - apps/example/lib/main.dart
+    acceptance_criteria:
+      - Generic `ProjectedStateInterface` and `ProjectedIntentInterface` contracts with `InteractiveBoundary` and `ProjectedSurface`
+      - Three-axis sealed `PlatformTarget` hierarchy and fluent `Projector` pipeline decorators
+      - Material 3 (`projected_m3`), Cupertino (`projected_cupertino`), and Chronos (`projected_chronos`) component parity with example gallery
+      - W3C design token compiler CLI (`projected_cli`)
+    verification:
+      - working_directory: "."
+        command: "git log -n 1 --oneline 0a454cb"
+        result: "pass (historical baseline M1–M18 merged through PR #41)"
+    blockers: []
+
+  - id: PROJ-001
+    title: Modernize projected to MMG Pub Workspaces, Melos 8, Dart ^3.9.0, canonical .context/, GitOps CI/CD, and F002/CLI/gesture fixes
+    status: REVIEW
+    owner: primary_agent
+    depends_on:
+      - PROJ-000
+    scope:
+      - pubspec.yaml
+      - analysis_options.yaml
+      - Taskfile.yml
+      - VERSION
+      - CHANGELOG.md
+      - .gitignore
+      - tool/lint_invariants.dart
+      - packages/projected/pubspec.yaml
+      - packages/projected/lib/projected.dart
+      - packages/projected/lib/src/platform/platform_target.dart
+      - packages/projected/test/generic_state_test.dart
+      - packages/projected_m3/pubspec.yaml
+      - packages/projected_m3/lib/projected_m3.dart
+      - packages/projected_m3/lib/src/tokens/m3_color_scheme.dart
+      - packages/projected_m3/lib/src/components/m3_checkbox.dart
+      - packages/projected_m3/lib/src/components/m3_radio.dart
+      - packages/projected_m3/lib/src/components/m3_switch.dart
+      - packages/projected_m3/lib/src/components/m3_text_field.dart
+      - packages/projected_m3/test/m3_button_projectors_test.dart
+      - packages/projected_m3/test/m3_button_test.dart
+      - packages/projected_m3/test/m3_controls_test.dart
+      - packages/projected_m3/test/m3_elevation_test.dart
+      - packages/projected_cupertino/pubspec.yaml
+      - packages/projected_cupertino/lib/projected_cupertino.dart
+      - packages/projected_cupertino/lib/src/tokens/cupertino_tokens.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_checkbox.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_radio.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_switch.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_text_field.dart
+      - packages/projected_cupertino/test/cupertino_controls_test.dart
+      - packages/projected_chronos/pubspec.yaml
+      - packages/projected_chronos/lib/projected_chronos.dart
+      - packages/projected_chronos/lib/src/components/chronos_checkbox.dart
+      - packages/projected_chronos/lib/src/components/chronos_radio.dart
+      - packages/projected_chronos/lib/src/components/chronos_switch.dart
+      - packages/projected_chronos/lib/src/components/chronos_text_field.dart
+      - packages/projected_chronos/test/chronos_controls_test.dart
+      - packages/projected_chronos/test/chronos_panel_projector_test.dart
+      - packages/projected_cli/pubspec.yaml
+      - packages/projected_cli/analysis_options.yaml
+      - packages/projected_cli/bin/projected.dart
+      - packages/projected_cli/lib/src/generator/token_emitter.dart
+      - packages/projected_cli/lib/src/generator/token_parser.dart
+      - packages/projected_cli/test/cli_test.dart
+      - apps/example/pubspec.yaml
+      - apps/example/analysis_options.yaml
+      - apps/example/test/screenshot_test.dart
+      - .context/index.md
+      - .context/graph/knowledge_graph.yaml
+      - .context/contracts/registry.yaml
+      - .context/kanban/board.yaml
+      - AGENTS.md
+      - GEMINI.md
+      - CLAUDE.md
+      - .junie/guidelines.md
+      - README.md
+      - .github/workflows/ci.yml
+      - .github/workflows/pr-policy.yml
+      - .github/workflows/merge-queue.yml
+      - .github/workflows/notify-monorepo.yml
+      - .github/workflows/rc-autotag.yml
+      - .github/rulesets/integration.json
+      - .github/rulesets/main.json
+    acceptance_criteria:
+      - "Dart Pub Workspaces (`resolution: workspace`), Melos 8 (`^8.0.0`), Dart `^3.9.0`, `flutter_lints: ^6.0.0`, `dart_style: ^3.0.0`, and strict analyzer settings pass with zero issues"
+      - "Legacy root `lib/`, `test/`, `.idea/`, `SAVEPOINT.yaml`, `audit_plan.yaml`, and `melos.yaml` removed after migrating unique tests into `packages/*/test/`"
+      - "Audit finding F002, double-`GestureDetector` bug, and `projected_cli` bugs resolved with automated widget/CLI test coverage"
+      - "Canonical `.context/`, thin root agent shims, `VERSION` (`0.1.0`), `Taskfile.yml`, `tool/lint_invariants.dart`, and `gitops` CI/CD workflows pass locally and on live PR CI"
+    verification:
+      - working_directory: "."
+        command: "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants && dart run melos run test"
+        result: "pass (0 analyzer issues; 101 files formatted; INV-01..INV-05 pass; 8/8 projected_cli, 1/1 example, 17/17 projected, 10/10 projected_chronos, 10/10 projected_cupertino, 38/38 projected_m3)"
+      - working_directory: "apps/example"
+        command: "flutter build web"
+        result: "pass (Built build/web; Wasm dry run succeeded)"
+      - working_directory: "."
+        command: "verify_context.py --root . && release_tagger.py verify-versions --root . && git diff --check"
+        result: "pass (3 YAML + 15 Markdown validated; all 8 manifests aligned at 0.1.0; whitespace clean)"
+    blockers: []
+    next_action: "Review and merge modernization PR into integration; switch default branch and apply .github/rulesets via gitops."
