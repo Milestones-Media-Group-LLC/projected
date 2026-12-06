@@ -1,19 +1,35 @@
-name: "PR Branch Promotion Policy Guard"
+name: PR Branch Promotion Policy Guard
 
 on:
   pull_request:
-    types: [opened, edited, reopened, synchronize, ready_for_review]
-    branches: [integration, main]
+    branches:
+      - integration
+      - main
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+      - ready_for_review
 
 concurrency:
-  group: pr-policy-${{ github.event.pull_request.number }}
+  group: pr-policy-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
-  packages: read
 
 jobs:
-  pr-policy:
-    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-pr-policy.yml@integration
-    secrets: inherit
+  enforce-branch-policy:
+    name: Validate PR Promotion Source
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Enforce Two-Trunk PR Promotion Policy
+        uses: Milestones-Media-Group-LLC/gitops/actions/pr-policy@integration
+        with:
+          event_path: ${{ github.event_path }}
