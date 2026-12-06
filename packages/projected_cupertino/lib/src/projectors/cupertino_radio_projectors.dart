@@ -3,18 +3,16 @@ import 'package:projected/projected.dart';
 import '../tokens/cupertino_tokens.dart';
 
 SurfaceProjection projectCupertinoRadioSelected(
-    CupertinoTokens tokens, InteractionPhase phase) {
-
+  CupertinoTokens tokens,
+  InteractionPhase phase,
+) {
   final color = switch (phase) {
     InteractionPhase.disabled => tokens.primary.withAlpha((255 * 0.38).round()),
     _ => tokens.primary,
   };
 
   return SurfaceProjection(
-    decoration: BoxDecoration(
-      color: color,
-      shape: BoxShape.circle,
-    ),
+    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
     contentColor: const Color(0xFFFFFFFF),
     padding: EdgeInsets.zero,
     scale: phase == InteractionPhase.pressed ? 0.9 : 1.0,
@@ -23,10 +21,13 @@ SurfaceProjection projectCupertinoRadioSelected(
 }
 
 SurfaceProjection projectCupertinoRadioUnselected(
-    CupertinoTokens tokens, InteractionPhase phase) {
-
+  CupertinoTokens tokens,
+  InteractionPhase phase,
+) {
   final borderColor = switch (phase) {
-    InteractionPhase.disabled => const Color(0xFFE9E9EA).withAlpha((255 * 0.38).round()),
+    InteractionPhase.disabled => const Color(
+      0xFFE9E9EA,
+    ).withAlpha((255 * 0.38).round()),
     _ => const Color(0xFFC7C7CC), // iOS unselected gray
   };
 

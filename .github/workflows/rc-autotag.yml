@@ -1,0 +1,46 @@
+name: Auto-Tag Release Candidates on Main
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  autotag-rc:
+    name: Derive and Apply RC Tag
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with full history and tags
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compute and push next RC tag
+        uses: Milestones-Media-Group-LLC/gitops/actions/rc-autotag@integration
+        with:
+          root: "."
+          mode: "version-file"
+          sha: ${{ github.event.workflow_run.head_sha || github.sha }}
+          push_tag: "true"
+          verify_main_tip: "true"

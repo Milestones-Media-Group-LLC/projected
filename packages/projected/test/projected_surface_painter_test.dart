@@ -126,9 +126,7 @@ void main() {
     test('draws borders', () {
       final canvas = FakeCanvas();
       final border = Border.all(color: const Color(0xFF0000FF), width: 2.0);
-      final decoration = BoxDecoration(
-        border: border,
-      );
+      final decoration = BoxDecoration(border: border);
       final painter = ProjectedSurfacePainter(
         SurfaceProjection(decoration: decoration),
       );
@@ -146,17 +144,23 @@ void main() {
 
     test('shouldRepaint returns true for different projection', () {
       final painter1 = ProjectedSurfacePainter(
-        const SurfaceProjection(decoration: BoxDecoration(color: Color(0xFFFF0000))),
+        const SurfaceProjection(
+          decoration: BoxDecoration(color: Color(0xFFFF0000)),
+        ),
       );
       final painter2 = ProjectedSurfacePainter(
-        const SurfaceProjection(decoration: BoxDecoration(color: Color(0xFF00FF00))),
+        const SurfaceProjection(
+          decoration: BoxDecoration(color: Color(0xFF00FF00)),
+        ),
       );
 
       expect(painter2.shouldRepaint(painter1), isTrue);
     });
 
     test('shouldRepaint returns false for same projection', () {
-      const projection = SurfaceProjection(decoration: BoxDecoration(color: Color(0xFFFF0000)));
+      const projection = SurfaceProjection(
+        decoration: BoxDecoration(color: Color(0xFFFF0000)),
+      );
       final painter1 = ProjectedSurfacePainter(projection);
       final painter2 = ProjectedSurfacePainter(projection);
 

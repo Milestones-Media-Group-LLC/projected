@@ -31,12 +31,6 @@ class TextProjection {
   }
 
   @override
-  int get hashCode => Object.hash(
-        style,
-        textAlign,
-        maxLines,
-        overflow,
-        duration,
-        curve,
-      );
+  int get hashCode =>
+      Object.hash(style, textAlign, maxLines, overflow, duration, curve);
 }

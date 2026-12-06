@@ -30,7 +30,8 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
   FocusNode? _internalFocusNode;
   final WidgetStatesController _statesController = WidgetStatesController();
 
-  TextEditingController get _effectiveController => widget.controller ?? _internalController!;
+  TextEditingController get _effectiveController =>
+      widget.controller ?? _internalController!;
   FocusNode get _effectiveFocusNode => widget.focusNode ?? _internalFocusNode!;
 
   @override
@@ -61,14 +62,18 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
   void didUpdateWidget(ChronosTextField oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.controller != oldWidget.controller) {
-      (oldWidget.controller ?? _internalController)?.removeListener(_handleTextChange);
+      (oldWidget.controller ?? _internalController)?.removeListener(
+        _handleTextChange,
+      );
       if (widget.controller == null) {
         _internalController ??= TextEditingController();
       }
       _effectiveController.addListener(_handleTextChange);
     }
     if (widget.focusNode != oldWidget.focusNode) {
-      (oldWidget.focusNode ?? _internalFocusNode)?.removeListener(_handleFocusChange);
+      (oldWidget.focusNode ?? _internalFocusNode)?.removeListener(
+        _handleFocusChange,
+      );
       if (widget.focusNode == null) {
         _internalFocusNode ??= FocusNode();
       }
@@ -92,9 +97,16 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
   @override
   Widget build(BuildContext context) {
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: !widget.enabled ? InteractionPhase.disabled : null,
-      stateResolver: (states) => InteractionPhase.resolve(states),
+      stateResolver: (states) =>
+          InteractionPhase.resolve(states, disabled: !widget.enabled),
       statesController: _statesController,
+      onIntent: (intent) {
+        if (intent is TapIntent &&
+            widget.enabled &&
+            !_effectiveFocusNode.hasFocus) {
+          _effectiveFocusNode.requestFocus();
+        }
+      },
       builder: (context, state, dispatch) {
         final projection = projectChronosTextField(widget.tokens, state);
 
@@ -123,20 +135,7 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
           );
         }
 
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.enabled
-              ? () {
-                  if (!_effectiveFocusNode.hasFocus) {
-                    _effectiveFocusNode.requestFocus();
-                  }
-                }
-              : null,
-          child: ProjectedSurface(
-            projection: projection,
-            child: input,
-          ),
-        );
+        return ProjectedSurface(projection: projection, child: input);
       },
     );
   }

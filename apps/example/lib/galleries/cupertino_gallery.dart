@@ -18,21 +18,27 @@ class CupertinoGallery extends StatelessWidget {
             children: [
               Text(
                 'Buttons',
-                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(
+                  context,
+                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoButtonGallery(),
               const SizedBox(height: 32),
               Text(
                 'Switches',
-                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(
+                  context,
+                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoSwitchGallery(),
               const SizedBox(height: 32),
               Text(
                 'Sliders',
-                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(
+                  context,
+                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoSliderGallery(),
@@ -40,21 +46,27 @@ class CupertinoGallery extends StatelessWidget {
               const SizedBox(height: 32),
               Text(
                 'Text Fields',
-                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(
+                  context,
+                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoTextFieldGallery(),
               const SizedBox(height: 32),
               Text(
                 'Checkboxes',
-                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(
+                  context,
+                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoCheckboxGallery(),
               const SizedBox(height: 32),
               Text(
                 'Radios',
-                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(
+                  context,
+                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoRadioGallery(),
@@ -70,7 +82,8 @@ class _CupertinoSliderGallery extends StatefulWidget {
   const _CupertinoSliderGallery();
 
   @override
-  State<_CupertinoSliderGallery> createState() => _CupertinoSliderGalleryState();
+  State<_CupertinoSliderGallery> createState() =>
+      _CupertinoSliderGalleryState();
 }
 
 class _CupertinoSliderGalleryState extends State<_CupertinoSliderGallery> {
@@ -95,10 +108,7 @@ class _CupertinoSliderGalleryState extends State<_CupertinoSliderGallery> {
         const SizedBox(height: 8),
         const SizedBox(
           width: 300,
-          child: CupertinoProjectedSlider(
-            value: 0.5,
-            onChanged: null,
-          ),
+          child: CupertinoProjectedSlider(value: 0.5, onChanged: null),
         ),
       ],
     );
@@ -109,7 +119,8 @@ class _CupertinoSwitchGallery extends StatefulWidget {
   const _CupertinoSwitchGallery();
 
   @override
-  State<_CupertinoSwitchGallery> createState() => _CupertinoSwitchGalleryState();
+  State<_CupertinoSwitchGallery> createState() =>
+      _CupertinoSwitchGalleryState();
 }
 
 class _CupertinoSwitchGalleryState extends State<_CupertinoSwitchGallery> {
@@ -139,24 +150,17 @@ class _CupertinoSwitchGalleryState extends State<_CupertinoSwitchGallery> {
         const SizedBox(height: 24),
         const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Row(
+        const Row(
           children: [
-            const CupertinoProjectedSwitch(
-              value: true,
-              onChanged: null,
-            ),
-            const SizedBox(width: 16),
-            const CupertinoProjectedSwitch(
-              value: false,
-              onChanged: null,
-            ),
+            CupertinoProjectedSwitch(value: true, onChanged: null),
+            SizedBox(width: 16),
+            CupertinoProjectedSwitch(value: false, onChanged: null),
           ],
         ),
       ],
     );
   }
 }
-
 
 class _CupertinoButtonGallery extends StatelessWidget {
   const _CupertinoButtonGallery();
@@ -176,9 +180,7 @@ class _CupertinoButtonGallery extends StatelessWidget {
                 child: const Text('Enabled'),
               ),
               const SizedBox(height: 8),
-              CupertinoProjectedButton.filled(
-                child: const Text('Disabled'),
-              ),
+              CupertinoProjectedButton.filled(child: const Text('Disabled')),
             ],
           ),
         ),
@@ -191,9 +193,7 @@ class _CupertinoButtonGallery extends StatelessWidget {
                 child: const Text('Enabled'),
               ),
               const SizedBox(height: 8),
-              CupertinoProjectedButton.tinted(
-                child: const Text('Disabled'),
-              ),
+              CupertinoProjectedButton.tinted(child: const Text('Disabled')),
             ],
           ),
         ),
@@ -206,10 +206,7 @@ class _CupertinoGallerySection extends StatelessWidget {
   final String title;
   final Widget child;
 
-  const _CupertinoGallerySection({
-    required this.title,
-    required this.child,
-  });
+  const _CupertinoGallerySection({required this.title, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -238,19 +235,14 @@ class _CupertinoTextFieldGallery extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Default', style: TextStyle(fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        const CupertinoProjectedTextField(
-          placeholder: 'Enter text...',
-        ),
-        const SizedBox(height: 16),
-        const CupertinoProjectedTextField(
-          placeholder: 'Disabled',
-          enabled: false,
-        ),
+        Text('Default', style: TextStyle(fontWeight: FontWeight.bold)),
+        SizedBox(height: 8),
+        CupertinoProjectedTextField(placeholder: 'Enter text...'),
+        SizedBox(height: 16),
+        CupertinoProjectedTextField(placeholder: 'Disabled', enabled: false),
       ],
     );
   }
@@ -260,7 +252,8 @@ class _CupertinoCheckboxGallery extends StatefulWidget {
   const _CupertinoCheckboxGallery();
 
   @override
-  State<_CupertinoCheckboxGallery> createState() => _CupertinoCheckboxGalleryState();
+  State<_CupertinoCheckboxGallery> createState() =>
+      _CupertinoCheckboxGalleryState();
 }
 
 class _CupertinoCheckboxGalleryState extends State<_CupertinoCheckboxGallery> {
@@ -290,17 +283,11 @@ class _CupertinoCheckboxGalleryState extends State<_CupertinoCheckboxGallery> {
         const SizedBox(height: 24),
         const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Row(
+        const Row(
           children: [
-            const CupertinoProjectedCheckbox(
-              value: true,
-              onChanged: null,
-            ),
-            const SizedBox(width: 16),
-            const CupertinoProjectedCheckbox(
-              value: false,
-              onChanged: null,
-            ),
+            CupertinoProjectedCheckbox(value: true, onChanged: null),
+            SizedBox(width: 16),
+            CupertinoProjectedCheckbox(value: false, onChanged: null),
           ],
         ),
       ],
@@ -343,15 +330,15 @@ class _CupertinoRadioGalleryState extends State<_CupertinoRadioGallery> {
         const SizedBox(height: 24),
         const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Row(
+        const Row(
           children: [
-            const CupertinoProjectedRadio<int>(
+            CupertinoProjectedRadio<int>(
               value: 1,
               groupValue: 1,
               onChanged: null,
             ),
-            const SizedBox(width: 16),
-            const CupertinoProjectedRadio<int>(
+            SizedBox(width: 16),
+            CupertinoProjectedRadio<int>(
               value: 2,
               groupValue: 1,
               onChanged: null,

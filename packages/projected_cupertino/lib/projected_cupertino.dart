@@ -1,5 +1,3 @@
-library projected_cupertino;
-
 export 'src/tokens/cupertino_tokens.dart';
 export 'src/projectors/cupertino_projectors.dart';
 export 'src/adapters/cupertino_adapter.dart';

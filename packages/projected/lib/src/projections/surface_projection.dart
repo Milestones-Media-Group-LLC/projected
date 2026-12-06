@@ -35,12 +35,12 @@ class SurfaceProjection {
 
   @override
   int get hashCode => Object.hash(
-        decoration,
-        textStyle,
-        contentColor,
-        padding,
-        scale,
-        duration,
-        curve,
-      );
+    decoration,
+    textStyle,
+    contentColor,
+    padding,
+    scale,
+    duration,
+    curve,
+  );
 }

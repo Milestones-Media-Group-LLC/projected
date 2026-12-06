@@ -10,44 +10,43 @@ class M3Checkbox extends StatelessWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;
 
-  const M3Checkbox({
-    super.key,
-    required this.value,
-    this.onChanged,
-  });
+  const M3Checkbox({super.key, required this.value, this.onChanged});
 
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).colorScheme.toM3Tokens();
 
-    final projector = value ? projectM3CheckboxSelected : projectM3CheckboxUnselected;
+    final projector = value
+        ? projectM3CheckboxSelected
+        : projectM3CheckboxUnselected;
     final matrix = M3ProjectionMatrix.compute(tokens, projector);
 
-    SurfaceProjection cachedProjector(M3ColorScheme t, InteractionPhase s) => matrix.project(t, s);
+    SurfaceProjection cachedProjector(M3ColorScheme t, InteractionPhase s) =>
+        matrix.project(t, s);
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) => InteractionPhase.resolve(states, disabled: onChanged == null),
+      stateResolver: (states) =>
+          InteractionPhase.resolve(states, disabled: onChanged == null),
       onIntent: (intent) {
         if (intent is TapIntent) onChanged?.call(!value);
       },
       builder: (context, state, dispatch) {
         final projection = cachedProjector(tokens, state);
 
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onChanged == null ? null : () => onChanged!(!value),
-          child: ProjectedSurface(
-            projection: projection,
-            child: SizedBox(
-              width: 18,
-              height: 18,
-              child: value
-                  ? IconTheme(
-                      data: IconThemeData(color: projection.contentColor, size: 14),
-                      child: const _CheckIcon(),
-                    )
-                  : null,
-            ),
+        return ProjectedSurface(
+          projection: projection,
+          child: SizedBox(
+            width: 18,
+            height: 18,
+            child: value
+                ? IconTheme(
+                    data: IconThemeData(
+                      color: projection.contentColor,
+                      size: 14,
+                    ),
+                    child: const _CheckIcon(),
+                  )
+                : null,
           ),
         );
       },
@@ -62,7 +61,9 @@ class _CheckIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: _CheckPainter(color: IconTheme.of(context).color ?? const Color(0xFFFFFFFF)),
+      painter: _CheckPainter(
+        color: IconTheme.of(context).color ?? const Color(0xFFFFFFFF),
+      ),
     );
   }
 }

@@ -4,10 +4,13 @@ import '../tokens/chronos_tokens.dart';
 import '../shapes/chronos_bracket_border.dart';
 
 SurfaceProjection projectChronosRadioSelected(
-    ChronosTokens tokens, InteractionPhase phase) {
-
+  ChronosTokens tokens,
+  InteractionPhase phase,
+) {
   final borderColor = switch (phase) {
-    InteractionPhase.disabled => tokens.borderMuted.withAlpha((255 * 0.35).round()),
+    InteractionPhase.disabled => tokens.borderMuted.withAlpha(
+      (255 * 0.35).round(),
+    ),
     InteractionPhase.hovered => tokens.borderBright,
     _ => tokens.accent,
   };
@@ -30,10 +33,13 @@ SurfaceProjection projectChronosRadioSelected(
 }
 
 SurfaceProjection projectChronosRadioUnselected(
-    ChronosTokens tokens, InteractionPhase phase) {
-
+  ChronosTokens tokens,
+  InteractionPhase phase,
+) {
   final borderColor = switch (phase) {
-    InteractionPhase.disabled => tokens.borderMuted.withAlpha((255 * 0.35).round()),
+    InteractionPhase.disabled => tokens.borderMuted.withAlpha(
+      (255 * 0.35).round(),
+    ),
     InteractionPhase.hovered => tokens.borderBright,
     _ => tokens.borderMuted,
   };

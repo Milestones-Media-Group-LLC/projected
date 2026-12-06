@@ -17,31 +17,31 @@ class ChronosCheckbox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final projector = value ? projectChronosCheckboxSelected : projectChronosCheckboxUnselected;
+    final projector = value
+        ? projectChronosCheckboxSelected
+        : projectChronosCheckboxUnselected;
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: onChanged == null ? InteractionPhase.disabled : null,
-      stateResolver: (states) => InteractionPhase.resolve(states),
+      stateResolver: (states) =>
+          InteractionPhase.resolve(states, disabled: onChanged == null),
       onIntent: (intent) {
         if (intent is TapIntent) onChanged?.call(!value);
       },
       builder: (context, state, dispatch) {
         final projection = projector(tokens, state);
 
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onChanged == null ? null : () => onChanged!(!value),
-          child: ProjectedSurface(
-            projection: projection,
-            child: SizedBox(
-              width: 18,
-              height: 18,
-              child: value
-                  ? CustomPaint(
-                      painter: _ChronosCheckPainter(color: projection.contentColor ?? const Color(0xFF000000)),
-                    )
-                  : null,
-            ),
+        return ProjectedSurface(
+          projection: projection,
+          child: SizedBox(
+            width: 18,
+            height: 18,
+            child: value
+                ? CustomPaint(
+                    painter: _ChronosCheckPainter(
+                      color: projection.contentColor ?? const Color(0xFF000000),
+                    ),
+                  )
+                : null,
           ),
         );
       },

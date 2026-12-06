@@ -22,7 +22,8 @@ class CupertinoProjectedSwitch extends StatelessWidget {
         : projectCupertinoSwitchTrackUnselected;
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) => InteractionPhase.resolve(states, disabled: onChanged == null),
+      stateResolver: (states) =>
+          InteractionPhase.resolve(states, disabled: onChanged == null),
       onIntent: (intent) {
         if (intent is TapIntent) onChanged?.call(!value);
       },
@@ -30,30 +31,26 @@ class CupertinoProjectedSwitch extends StatelessWidget {
         final trackProjection = trackProjector(tokens, state);
         final thumbProjection = projectCupertinoSwitchThumb(tokens, state);
 
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onChanged == null ? null : () => onChanged!(!value),
-          child: ProjectedSurface(
-            projection: trackProjection,
-            child: SizedBox(
-              width: 51,
-              height: 31,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  AnimatedPositioned(
-                    duration: const Duration(milliseconds: 200),
-                    curve: Curves.easeInOutCubic,
-                    left: value ? 22 : 2,
-                    width: 27,
-                    height: 27,
-                    child: ProjectedSurface(
-                      projection: thumbProjection,
-                      child: const SizedBox.expand(),
-                    ),
+        return ProjectedSurface(
+          projection: trackProjection,
+          child: SizedBox(
+            width: 51,
+            height: 31,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                AnimatedPositioned(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeInOutCubic,
+                  left: value ? 22 : 2,
+                  width: 27,
+                  height: 27,
+                  child: ProjectedSurface(
+                    projection: thumbProjection,
+                    child: const SizedBox.expand(),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         );

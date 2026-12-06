@@ -1,0 +1,200 @@
+version: 1
+workspace: projected
+nodes:
+  - id: projected_core
+    path: packages/projected
+    files:
+      - packages/projected/pubspec.yaml
+      - packages/projected/lib/projected.dart
+      - packages/projected/lib/src/contracts/projected_state_interface.dart
+      - packages/projected/lib/src/contracts/projected_intent_interface.dart
+      - packages/projected/lib/src/contracts/projection_matrix.dart
+      - packages/projected/lib/src/platform/platform_capabilities.dart
+      - packages/projected/lib/src/platform/platform_target.dart
+      - packages/projected/lib/src/primitives/interactive_boundary.dart
+      - packages/projected/lib/src/primitives/projected_surface.dart
+      - packages/projected/lib/src/primitives/projected_surface_painter.dart
+      - packages/projected/lib/src/projections/projector.dart
+      - packages/projected/lib/src/projections/surface_projection.dart
+      - packages/projected/lib/src/projections/text_projection.dart
+      - packages/projected/lib/src/state/standard_interaction_phase.dart
+      - packages/projected/lib/src/intents/standard_intents.dart
+      - packages/projected/lib/src/extensions/projector_pipeline.dart
+    related: [projected_m3, projected_cupertino, projected_chronos, tooling_and_ci]
+    tests:
+      - packages/projected/test/generic_state_test.dart
+      - packages/projected/test/interactive_boundary_test.dart
+      - packages/projected/test/platform_target_test.dart
+      - packages/projected/test/projected_surface_painter_test.dart
+      - packages/projected/test/projector_pipeline_test.dart
+    contracts: [core_state_and_intent, platform_target_topology]
+
+  - id: projected_m3
+    path: packages/projected_m3
+    files:
+      - packages/projected_m3/pubspec.yaml
+      - packages/projected_m3/lib/projected_m3.dart
+      - packages/projected_m3/lib/src/tokens/m3_color_scheme.dart
+      - packages/projected_m3/lib/src/tokens/m3_elevation.dart
+      - packages/projected_m3/lib/src/cache/m3_projection_matrix.dart
+      - packages/projected_m3/lib/src/adapters/m3_adapter.dart
+      - packages/projected_m3/lib/src/components/m3_button.dart
+      - packages/projected_m3/lib/src/components/m3_checkbox.dart
+      - packages/projected_m3/lib/src/components/m3_radio.dart
+      - packages/projected_m3/lib/src/components/m3_slider.dart
+      - packages/projected_m3/lib/src/components/m3_switch.dart
+      - packages/projected_m3/lib/src/components/m3_text_field.dart
+      - packages/projected_m3/lib/src/projectors/m3_button_projectors.dart
+      - packages/projected_m3/lib/src/projectors/m3_checkbox_projectors.dart
+      - packages/projected_m3/lib/src/projectors/m3_radio_projectors.dart
+      - packages/projected_m3/lib/src/projectors/m3_slider_projectors.dart
+      - packages/projected_m3/lib/src/projectors/m3_switch_projectors.dart
+      - packages/projected_m3/lib/src/projectors/m3_text_field_projectors.dart
+    related: [projected_core, example_gallery, tooling_and_ci]
+    tests:
+      - packages/projected_m3/test/m3_button_projectors_test.dart
+      - packages/projected_m3/test/m3_button_test.dart
+      - packages/projected_m3/test/m3_controls_test.dart
+      - packages/projected_m3/test/m3_elevation_test.dart
+      - packages/projected_m3/test/m3_projection_matrix_test.dart
+      - packages/projected_m3/test/m3_slider_projectors_test.dart
+      - packages/projected_m3/test/m3_slider_test.dart
+      - packages/projected_m3/test/m3_text_field_test.dart
+    contracts: [core_state_and_intent, m3_projection_suite]
+
+  - id: projected_cupertino
+    path: packages/projected_cupertino
+    files:
+      - packages/projected_cupertino/pubspec.yaml
+      - packages/projected_cupertino/lib/projected_cupertino.dart
+      - packages/projected_cupertino/lib/src/tokens/cupertino_tokens.dart
+      - packages/projected_cupertino/lib/src/adapters/cupertino_adapter.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_button.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_checkbox.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_radio.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_slider.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_surface.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_switch.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_text_field.dart
+      - packages/projected_cupertino/lib/src/projectors/cupertino_projectors.dart
+      - packages/projected_cupertino/lib/src/projectors/cupertino_checkbox_projectors.dart
+      - packages/projected_cupertino/lib/src/projectors/cupertino_radio_projectors.dart
+      - packages/projected_cupertino/lib/src/projectors/cupertino_slider_projectors.dart
+      - packages/projected_cupertino/lib/src/projectors/cupertino_switch_projectors.dart
+      - packages/projected_cupertino/lib/src/projectors/cupertino_text_field_projectors.dart
+    related: [projected_core, example_gallery, tooling_and_ci]
+    tests:
+      - packages/projected_cupertino/test/cupertino_controls_test.dart
+      - packages/projected_cupertino/test/cupertino_projected_slider_test.dart
+      - packages/projected_cupertino/test/cupertino_projectors_test.dart
+      - packages/projected_cupertino/test/cupertino_slider_projectors_test.dart
+    contracts: [core_state_and_intent, cupertino_projection_suite]
+
+  - id: projected_chronos
+    path: packages/projected_chronos
+    files:
+      - packages/projected_chronos/pubspec.yaml
+      - packages/projected_chronos/lib/projected_chronos.dart
+      - packages/projected_chronos/lib/src/tokens/chronos_tokens.dart
+      - packages/projected_chronos/lib/src/shapes/chronos_bracket_border.dart
+      - packages/projected_chronos/lib/src/shapes/chronos_painter.dart
+      - packages/projected_chronos/lib/src/scaffolds/lcars_elbow_painter.dart
+      - packages/projected_chronos/lib/src/scaffolds/lcars_scaffold.dart
+      - packages/projected_chronos/lib/src/components/chronos_checkbox.dart
+      - packages/projected_chronos/lib/src/components/chronos_radio.dart
+      - packages/projected_chronos/lib/src/components/chronos_slider.dart
+      - packages/projected_chronos/lib/src/components/chronos_switch.dart
+      - packages/projected_chronos/lib/src/components/chronos_text_field.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_button_projector.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_checkbox_projectors.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_panel_projector.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_radio_projectors.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_slider_projectors.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_switch_projectors.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_text_field_projectors.dart
+    related: [projected_core, example_gallery, tooling_and_ci]
+    tests:
+      - packages/projected_chronos/test/chronos_controls_test.dart
+      - packages/projected_chronos/test/chronos_panel_projector_test.dart
+      - packages/projected_chronos/test/chronos_slider_projectors_test.dart
+      - packages/projected_chronos/test/chronos_slider_test.dart
+      - packages/projected_chronos/test/chronos_tokens_test.dart
+    contracts: [core_state_and_intent, chronos_projection_suite]
+
+  - id: projected_cli
+    path: packages/projected_cli
+    files:
+      - packages/projected_cli/pubspec.yaml
+      - packages/projected_cli/analysis_options.yaml
+      - packages/projected_cli/bin/projected.dart
+      - packages/projected_cli/lib/projected_cli.dart
+      - packages/projected_cli/lib/src/generator/token_parser.dart
+      - packages/projected_cli/lib/src/generator/token_emitter.dart
+    related: [tooling_and_ci]
+    tests:
+      - packages/projected_cli/test/cli_test.dart
+      - packages/projected_cli/test/token_compiler_test.dart
+    contracts: [w3c_token_cli]
+
+  - id: example_gallery
+    path: apps/example
+    files:
+      - apps/example/pubspec.yaml
+      - apps/example/analysis_options.yaml
+      - apps/example/lib/main.dart
+      - apps/example/lib/galleries/material_gallery.dart
+      - apps/example/lib/galleries/cupertino_gallery.dart
+      - apps/example/lib/galleries/chronos_gallery.dart
+    related: [projected_core, projected_m3, projected_cupertino, projected_chronos]
+    tests:
+      - apps/example/test/widget_test.dart
+      - apps/example/test/screenshot_test.dart
+    contracts: [m3_projection_suite, cupertino_projection_suite, chronos_projection_suite]
+
+  - id: tooling_and_ci
+    path: tool
+    files:
+      - pubspec.yaml
+      - analysis_options.yaml
+      - Taskfile.yml
+      - VERSION
+      - CHANGELOG.md
+      - tool/lint_invariants.dart
+      - .github/workflows/ci.yml
+      - .github/workflows/pr-policy.yml
+      - .github/workflows/merge-queue.yml
+      - .github/workflows/notify-monorepo.yml
+      - .github/workflows/rc-autotag.yml
+      - .github/rulesets/integration.json
+      - .github/rulesets/main.json
+    related: [projected_core, projected_m3, projected_cupertino, projected_chronos, projected_cli, context_governance]
+    tests:
+      - tool/lint_invariants.dart
+    contracts: [invariants_and_ci]
+
+  - id: context_governance
+    path: .context
+    files:
+      - .context/README.md
+      - .context/index.md
+      - .context/system/architecture.md
+      - .context/system/verification.md
+      - .context/system/testing-gotchas.md
+      - .context/standards/invariants.md
+      - .context/standards/coding-standards.md
+      - .context/orchestration/workflow.md
+      - .context/orchestration/agent-matrix.md
+      - .context/orchestration/kanban-lifecycle.md
+      - .context/orchestration/handoff-template.md
+      - .context/contracts/registry.yaml
+      - .context/graph/knowledge_graph.yaml
+      - .context/kanban/board.yaml
+      - AGENTS.md
+      - GEMINI.md
+      - CLAUDE.md
+      - .junie/guidelines.md
+      - README.md
+    related: [tooling_and_ci]
+    tests:
+      - tool/lint_invariants.dart
+    contracts: [context_architecture, invariants_and_ci]

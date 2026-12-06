@@ -3,17 +3,24 @@ import '../contracts/projected_state_interface.dart';
 import '../contracts/projected_intent_interface.dart';
 import '../intents/standard_intents.dart';
 
-typedef IntentDispatcher<TIntent extends ProjectedIntentInterface> = void
-    Function(TIntent intent);
+typedef IntentDispatcher<TIntent extends ProjectedIntentInterface> =
+    void Function(TIntent intent);
 
-class InteractiveBoundary<TState extends ProjectedStateInterface,
-    TIntent extends ProjectedIntentInterface> extends StatelessWidget {
+class InteractiveBoundary<
+  TState extends ProjectedStateInterface,
+  TIntent extends ProjectedIntentInterface
+>
+    extends StatelessWidget {
   final TState? explicitState;
   final IntentDispatcher<TIntent>? onIntent;
   final WidgetStatesController? statesController;
   final TState Function(Set<WidgetState> states) stateResolver;
-  final Widget Function(BuildContext context, TState state,
-      IntentDispatcher<TIntent>? dispatch) builder;
+  final Widget Function(
+    BuildContext context,
+    TState state,
+    IntentDispatcher<TIntent>? dispatch,
+  )
+  builder;
 
   const InteractiveBoundary({
     super.key,
@@ -78,7 +85,8 @@ class InteractiveBoundary<TState extends ProjectedStateInterface,
 
 class WidgetStatesControllerListener extends StatefulWidget {
   final WidgetStatesController? statesController;
-  final Widget Function(BuildContext context, WidgetStatesController controller) builder;
+  final Widget Function(BuildContext context, WidgetStatesController controller)
+  builder;
 
   const WidgetStatesControllerListener({
     super.key,
@@ -87,13 +95,16 @@ class WidgetStatesControllerListener extends StatefulWidget {
   });
 
   @override
-  State<WidgetStatesControllerListener> createState() => _WidgetStatesControllerListenerState();
+  State<WidgetStatesControllerListener> createState() =>
+      _WidgetStatesControllerListenerState();
 }
 
-class _WidgetStatesControllerListenerState extends State<WidgetStatesControllerListener> {
+class _WidgetStatesControllerListenerState
+    extends State<WidgetStatesControllerListener> {
   late WidgetStatesController _internalController;
 
-  WidgetStatesController get _controller => widget.statesController ?? _internalController;
+  WidgetStatesController get _controller =>
+      widget.statesController ?? _internalController;
 
   @override
   void initState() {
@@ -108,10 +119,14 @@ class _WidgetStatesControllerListenerState extends State<WidgetStatesControllerL
   void didUpdateWidget(WidgetStatesControllerListener oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.statesController != oldWidget.statesController) {
-      (oldWidget.statesController ?? _internalController).removeListener(_handleStateChange);
-      if (widget.statesController != null && oldWidget.statesController == null) {
+      (oldWidget.statesController ?? _internalController).removeListener(
+        _handleStateChange,
+      );
+      if (widget.statesController != null &&
+          oldWidget.statesController == null) {
         _internalController.dispose();
-      } else if (widget.statesController == null && oldWidget.statesController != null) {
+      } else if (widget.statesController == null &&
+          oldWidget.statesController != null) {
         _internalController = WidgetStatesController();
       }
       _controller.addListener(_handleStateChange);

@@ -16,7 +16,10 @@ enum InteractionPhase implements ProjectedStateInterface {
   @override
   String get stateName => name;
 
-  static InteractionPhase resolve(Set<WidgetState> states, {bool disabled = false}) {
+  static InteractionPhase resolve(
+    Set<WidgetState> states, {
+    bool disabled = false,
+  }) {
     if (disabled) return InteractionPhase.disabled;
     if (states.contains(WidgetState.pressed)) return InteractionPhase.pressed;
     if (states.contains(WidgetState.hovered)) return InteractionPhase.hovered;

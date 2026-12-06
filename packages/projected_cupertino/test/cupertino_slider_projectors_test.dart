@@ -13,16 +13,31 @@ void main() {
 
   group('CupertinoProjectedSlider Projectors', () {
     test('projectCupertinoSliderActiveTrack handles states', () {
-      final idle = projectCupertinoSliderActiveTrack(tokens, InteractionPhase.idle);
+      final idle = projectCupertinoSliderActiveTrack(
+        tokens,
+        InteractionPhase.idle,
+      );
       expect((idle.decoration as BoxDecoration).color, tokens.primary);
 
-      final disabled = projectCupertinoSliderActiveTrack(tokens, InteractionPhase.disabled);
-      expect((disabled.decoration as BoxDecoration).color, tokens.primary.withAlpha((255 * 0.38).round()));
+      final disabled = projectCupertinoSliderActiveTrack(
+        tokens,
+        InteractionPhase.disabled,
+      );
+      expect(
+        (disabled.decoration as BoxDecoration).color,
+        tokens.primary.withAlpha((255 * 0.38).round()),
+      );
     });
 
     test('projectCupertinoSliderInactiveTrack handles states', () {
-      final idle = projectCupertinoSliderInactiveTrack(tokens, InteractionPhase.idle);
-      expect((idle.decoration as BoxDecoration).color, tokens.background.withAlpha((255 * 0.12).round()));
+      final idle = projectCupertinoSliderInactiveTrack(
+        tokens,
+        InteractionPhase.idle,
+      );
+      expect(
+        (idle.decoration as BoxDecoration).color,
+        tokens.background.withAlpha((255 * 0.12).round()),
+      );
     });
 
     test('projectCupertinoSliderThumb handles states', () {
@@ -30,11 +45,20 @@ void main() {
       expect((idle.decoration as BoxDecoration).color, tokens.background);
       expect(idle.scale, 1.0);
 
-      final pressed = projectCupertinoSliderThumb(tokens, InteractionPhase.pressed);
+      final pressed = projectCupertinoSliderThumb(
+        tokens,
+        InteractionPhase.pressed,
+      );
       expect(pressed.scale, 1.1);
 
-      final disabled = projectCupertinoSliderThumb(tokens, InteractionPhase.disabled);
-      expect((disabled.decoration as BoxDecoration).color, tokens.background.withAlpha((255 * 0.5).round()));
+      final disabled = projectCupertinoSliderThumb(
+        tokens,
+        InteractionPhase.disabled,
+      );
+      expect(
+        (disabled.decoration as BoxDecoration).color,
+        tokens.background.withAlpha((255 * 0.5).round()),
+      );
       expect((disabled.decoration as BoxDecoration).boxShadow, isNull);
     });
   });

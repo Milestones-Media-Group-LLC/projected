@@ -7,12 +7,15 @@ Color _blend(Color base, Color overlay, double alpha) {
 }
 
 SurfaceProjection projectM3SliderActiveTrack(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   final baseColor = colors.primary;
 
   final color = switch (phase) {
-    InteractionPhase.disabled =>
-      colors.onSurface.withAlpha((255 * 0.38).round()),
+    InteractionPhase.disabled => colors.onSurface.withAlpha(
+      (255 * 0.38).round(),
+    ),
     _ => baseColor,
   };
 
@@ -28,12 +31,15 @@ SurfaceProjection projectM3SliderActiveTrack(
 }
 
 SurfaceProjection projectM3SliderInactiveTrack(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   final baseColor = colors.surfaceContainerHighest;
 
   final color = switch (phase) {
-    InteractionPhase.disabled =>
-      colors.onSurface.withAlpha((255 * 0.12).round()),
+    InteractionPhase.disabled => colors.onSurface.withAlpha(
+      (255 * 0.12).round(),
+    ),
     _ => baseColor,
   };
 
@@ -49,12 +55,15 @@ SurfaceProjection projectM3SliderInactiveTrack(
 }
 
 SurfaceProjection projectM3SliderThumb(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   final baseColor = colors.primary;
 
   final color = switch (phase) {
-    InteractionPhase.disabled =>
-      colors.onSurface.withAlpha((255 * 0.38).round()),
+    InteractionPhase.disabled => colors.onSurface.withAlpha(
+      (255 * 0.38).round(),
+    ),
     InteractionPhase.hovered => _blend(baseColor, colors.primary, 0.08),
     InteractionPhase.focused => _blend(baseColor, colors.primary, 0.10),
     InteractionPhase.pressed => _blend(baseColor, colors.primary, 0.10),
@@ -73,7 +82,7 @@ SurfaceProjection projectM3SliderThumb(
                 color: Color(0x33000000),
                 blurRadius: 2.0,
                 offset: Offset(0, 1),
-              )
+              ),
             ]
           : null,
     ),

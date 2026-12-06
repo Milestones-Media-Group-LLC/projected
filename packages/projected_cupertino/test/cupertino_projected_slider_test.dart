@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:projected_cupertino/projected_cupertino.dart';
 
 void main() {
-  testWidgets('CupertinoProjectedSlider handles interaction correctly', (WidgetTester tester) async {
+  testWidgets('CupertinoProjectedSlider handles interaction correctly', (
+    WidgetTester tester,
+  ) async {
     double sliderValue = 0.5;
 
     await tester.pumpWidget(
@@ -26,10 +28,7 @@ void main() {
 
     final sliderRect = tester.getRect(find.byType(CupertinoProjectedSlider));
 
-    await tester.dragFrom(
-      sliderRect.center,
-      const Offset(50, 0),
-    );
+    await tester.dragFrom(sliderRect.center, const Offset(50, 0));
 
     await tester.pumpAndSettle();
 

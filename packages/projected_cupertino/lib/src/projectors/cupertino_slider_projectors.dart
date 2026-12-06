@@ -3,12 +3,13 @@ import 'package:projected/projected.dart';
 import '../tokens/cupertino_tokens.dart';
 
 SurfaceProjection projectCupertinoSliderActiveTrack(
-    CupertinoTokens tokens, InteractionPhase phase) {
+  CupertinoTokens tokens,
+  InteractionPhase phase,
+) {
   final baseColor = tokens.primary;
 
   final color = switch (phase) {
-    InteractionPhase.disabled =>
-      tokens.primary.withAlpha((255 * 0.38).round()),
+    InteractionPhase.disabled => tokens.primary.withAlpha((255 * 0.38).round()),
     _ => baseColor,
   };
 
@@ -24,12 +25,15 @@ SurfaceProjection projectCupertinoSliderActiveTrack(
 }
 
 SurfaceProjection projectCupertinoSliderInactiveTrack(
-    CupertinoTokens tokens, InteractionPhase phase) {
+  CupertinoTokens tokens,
+  InteractionPhase phase,
+) {
   final baseColor = tokens.background.withAlpha((255 * 0.12).round());
 
   final color = switch (phase) {
-    InteractionPhase.disabled =>
-      tokens.background.withAlpha((255 * 0.08).round()),
+    InteractionPhase.disabled => tokens.background.withAlpha(
+      (255 * 0.08).round(),
+    ),
     _ => baseColor,
   };
 
@@ -45,13 +49,18 @@ SurfaceProjection projectCupertinoSliderInactiveTrack(
 }
 
 SurfaceProjection projectCupertinoSliderThumb(
-    CupertinoTokens tokens, InteractionPhase phase) {
+  CupertinoTokens tokens,
+  InteractionPhase phase,
+) {
   final baseColor = tokens.background;
 
   final color = switch (phase) {
-    InteractionPhase.disabled =>
-      tokens.background.withAlpha((255 * 0.5).round()),
-    InteractionPhase.pressed => tokens.background.withAlpha((255 * 0.8).round()),
+    InteractionPhase.disabled => tokens.background.withAlpha(
+      (255 * 0.5).round(),
+    ),
+    InteractionPhase.pressed => tokens.background.withAlpha(
+      (255 * 0.8).round(),
+    ),
     _ => baseColor,
   };
 
@@ -67,7 +76,7 @@ SurfaceProjection projectCupertinoSliderThumb(
                 color: Color(0x33000000),
                 blurRadius: 3.0,
                 offset: Offset(0, 1.5),
-              )
+              ),
             ]
           : null,
     ),
