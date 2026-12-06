@@ -15,56 +15,42 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-env:
-  FLUTTER_VERSION: "3.50.0"
-
 permissions:
   contents: read
+  packages: read
 
 jobs:
   flutter:
-    name: Flutter & Dart Analyze & Test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-flutter-check.yml@integration
+    with:
+      use_melos: true
+      run_analyze: true
+      fatal_infos: true
+      run_tests: true
+    secrets: inherit
 
-      - name: Setup Flutter & Dart
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
-          pub-cache: true
-          pub-cache-key: "flutter-pub-:os:-:channel:-:version:-${{ hashFiles('pubspec.yaml', '**/pubspec.yaml') }}"
-
-      - name: Resolve workspace dependencies
-        run: dart pub get
-
-      - name: Bootstrap Melos workspace
-        run: dart run melos bootstrap
-
-      - name: Run static analysis
-        run: dart analyze --fatal-infos
-
-      - name: Run unit and widget test suites
-        run: dart run melos run test
+  context:
+    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-context-version.yml@integration
+    with:
+      root: "."
+      check_context: true
+      check_versions: true
+    secrets: inherit
 
   invariants:
     name: Invariants, Format & Web Build
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/milestones-media-group-llc/gitops/ci-flutter:integration
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GHCR_TOKEN || secrets.GITHUB_TOKEN }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Setup Flutter & Dart
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
-          pub-cache: true
-          pub-cache-key: "flutter-pub-:os:-:channel:-:version:-${{ hashFiles('pubspec.yaml', '**/pubspec.yaml') }}"
 
       - name: Resolve workspace dependencies
         run: dart pub get
@@ -79,35 +65,13 @@ jobs:
         working-directory: apps/example
         run: flutter build web
 
-  context:
-    name: Context & Version Invariants
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Verify canonical .context graph and links
-        uses: Milestones-Media-Group-LLC/gitops/actions/verify-context@integration
-        with:
-          root: "."
-
-      - name: Verify VERSION and manifest parity
-        uses: Milestones-Media-Group-LLC/gitops/actions/verify-versions@integration
-        with:
-          root: "."
-
   gate:
     name: All Quality Gates Passed
     if: always()
     needs:
       - flutter
-      - invariants
       - context
+      - invariants
     runs-on: ubuntu-latest
     steps:
       - name: Setup Node.js
