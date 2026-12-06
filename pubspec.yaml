@@ -2,9 +2,48 @@ name: projected_workspace
 description: Deterministic state projections for Flutter design systems.
 version: 0.1.0
 publish_to: 'none'
+repository: https://github.com/Milestones-Media-Group-LLC/projected
 
 environment:
-  sdk: '>=3.4.0 <4.0.0'
+  sdk: "^3.9.0"
+
+workspace:
+  - packages/projected
+  - packages/projected_chronos
+  - packages/projected_m3
+  - packages/projected_cupertino
+  - packages/projected_cli
+  - apps/example
 
 dev_dependencies:
-  melos: ^6.3.0
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  melos: ^8.0.0
+
+melos:
+  scripts:
+    analyze:
+      run: dart analyze --fatal-infos
+      description: Run static analysis with --fatal-infos across the workspace.
+    format:check:
+      run: dart format --output=none --set-exit-if-changed packages apps tool
+      description: Verify Dart formatting across all packages, apps, and tooling.
+    test:dart:
+      run: dart run melos exec --dir-exists="test" --no-depends-on="flutter_test" -- "dart test"
+      description: Run pure Dart package tests (projected_cli).
+    test:flutter:
+      run: dart run melos exec -c 1 --dir-exists="test" --depends-on="flutter_test" -- "flutter test --exclude-tags golden"
+      description: Run Flutter unit and widget tests across all Flutter packages and apps (excluding goldens).
+    test:
+      run: dart run melos run test:dart && dart run melos run test:flutter
+      description: Run all non-golden Dart and Flutter tests across the workspace.
+    test:goldens:
+      run: dart run melos exec -c 1 --dir-exists="test" --depends-on="flutter_test" -- "flutter test --tags golden"
+      description: Run golden screenshot tests explicitly.
+    test:goldens:update:
+      run: dart run melos exec -c 1 --dir-exists="test" --depends-on="flutter_test" -- "flutter test --tags golden --update-goldens"
+      description: Regenerate golden screenshot reference images.
+    lint:invariants:
+      run: dart run tool/lint_invariants.dart
+      description: Verify architectural isolation and hygiene invariants (INV-01..INV-05).

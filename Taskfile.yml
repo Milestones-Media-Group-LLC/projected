@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: "3"
+
+tasks:
+  default:
+    desc: List available projected tasks
+    cmds:
+      - task --list
+    silent: true
+
+  bootstrap:
+    desc: Resolve Dart Pub Workspace dependencies and bootstrap Melos
+    cmds:
+      - dart pub get
+      - dart run melos bootstrap
+
+  analyze:
+    desc: Run static analysis with --fatal-infos across the workspace
+    cmds:
+      - dart analyze --fatal-infos
+
+  format:
+    desc: Format all Dart files in packages, apps, and tool
+    cmds:
+      - dart format packages apps tool
+
+  format:check:
+    desc: Verify Dart formatting across packages, apps, and tool
+    cmds:
+      - dart run melos run format:check
+
+  lint:invariants:
+    desc: Verify architectural isolation and workspace hygiene invariants
+    cmds:
+      - dart run melos run lint:invariants
+
+  test:dart:
+    desc: Run pure Dart package tests (projected_cli)
+    cmds:
+      - dart run melos run test:dart
+
+  test:flutter:
+    desc: Run Flutter unit and widget tests (excluding goldens)
+    cmds:
+      - dart run melos run test:flutter
+
+  test:
+    desc: Run all non-golden Dart and Flutter tests across the workspace
+    cmds:
+      - dart run melos run test
+
+  test:goldens:
+    desc: Run golden screenshot tests explicitly
+    cmds:
+      - dart run melos run test:goldens
+
+  build:web:
+    desc: Build the example gallery for Flutter Web
+    dir: apps/example
+    cmds:
+      - flutter build web
+
+  check:
+    desc: Run full local verification gate (analyze, format:check, lint:invariants, test)
+    cmds:
+      - task: analyze
+      - task: format:check
+      - task: lint:invariants
+      - task: test
