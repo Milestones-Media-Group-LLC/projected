@@ -18,18 +18,17 @@ concurrency:
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
   enforce-branch-policy:
     name: Validate PR Promotion Source
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/milestones-media-group-llc/gitops/ci-gitops:integration
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GHCR_TOKEN || secrets.GITHUB_TOKEN }}
     steps:
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
       - name: Enforce Two-Trunk PR Promotion Policy
-        uses: Milestones-Media-Group-LLC/gitops/actions/pr-policy@integration
-        with:
-          event_path: ${{ github.event_path }}
+        run: mmg-pr-policy --event-path "$GITHUB_EVENT_PATH"

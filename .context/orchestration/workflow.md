@@ -10,17 +10,17 @@
 
 ## GitOps CI/CD Workflows (`.github/workflows/`)
 
-Workflows compose **Layer-2 GitOps composite actions** (`Milestones-Media-Group-LLC/gitops/actions/*@integration`) on standard `ubuntu-latest` runners (Layer-3 `brick-*.yml` container jobs can be adopted once org-level GHCR package read access is granted on `gitops` container images).
+Workflows compose **Layer-3 reusable job bricks** (`Milestones-Media-Group-LLC/gitops/.github/workflows/brick-*.yml@integration`) and **Layer-1 pre-built GHCR runtime containers** (`ghcr.io/milestones-media-group-llc/gitops/ci-{flutter,gitops}:integration`), with `packages: read` declared on caller workflows.
 
 1. **Continuous Integration ([`ci.yml`](../../.github/workflows/ci.yml)):**
-   - `flutter` (`Flutter & Dart Analyze & Test`): Uses `subosito/flutter-action@v2` (`3.50.0`) with pub caching, runs `dart pub get`, `dart run melos bootstrap`, `dart analyze --fatal-infos`, and `dart run melos run test` (`test:dart` + `test:flutter` excluding goldens).
-   - `invariants` (`Invariants, Format & Web Build`): Uses `subosito/flutter-action@v2` (`3.50.0`), runs `dart pub get`, `dart run melos run lint:invariants`, `dart run melos run format:check`, and `flutter build web` in `apps/example`.
-   - `context` (`Context & Version Invariants`): Validates `.context/` YAML paths, Markdown links, whitespace, and `VERSION` / `pubspec.yaml` SemVer alignment via `actions/verify-context@integration` and `actions/verify-versions@integration`.
+   - `flutter` (`brick-flutter-check.yml@integration`): Runs `dart pub get`, `dart run melos bootstrap`, `dart analyze --fatal-infos`, and `dart run melos run test` (`test:dart` + `test:flutter` excluding goldens) inside `ghcr.io/milestones-media-group-llc/gitops/ci-flutter:integration`.
+   - `context` (`brick-context-version.yml@integration`): Validates `.context/` YAML paths, Markdown links, whitespace, and `VERSION` / `pubspec.yaml` SemVer alignment inside `ghcr.io/milestones-media-group-llc/gitops/ci-gitops:integration`.
+   - `invariants` (`Invariants, Format & Web Build`): Runs `dart pub get`, `dart run melos run lint:invariants`, `dart run melos run format:check`, and `flutter build web` in `apps/example` inside `ghcr.io/milestones-media-group-llc/gitops/ci-flutter:integration`.
    - `gate` (`All Quality Gates Passed`): Fail-closed quality gate aggregator via `actions/ci-gate@integration`.
-2. **PR Policy ([`pr-policy.yml`](../../.github/workflows/pr-policy.yml)):** Guards PR promotion rules (`Validate PR Promotion Source`) via `actions/pr-policy@integration`.
-3. **FIFO Auto-Merge Queue & Rebaser ([`merge-queue.yml`](../../.github/workflows/merge-queue.yml)):** Mints queue tokens via `actions/mint-sync-token@integration` and reconciles auto-merge PRs and `/rebase` commands via `actions/merge-queue@integration`.
-4. **Monorepo Sync Notifier ([`notify-monorepo.yml`](../../.github/workflows/notify-monorepo.yml)):** Mints a dispatch token via `actions/mint-sync-token@integration` and sends `repository_dispatch: subrepo-updated` to `Milestones-Media-Group-LLC/monorepo` on pushes to `integration` via `actions/notify-monorepo@integration`.
-5. **RC Auto-Tag ([`rc-autotag.yml`](../../.github/workflows/rc-autotag.yml)):** Computes and pushes `vX.Y.Z-rc.N` tags on `main` after `CI` succeeds via `actions/rc-autotag@integration`.
+2. **PR Policy ([`pr-policy.yml`](../../.github/workflows/pr-policy.yml)):** Runs `mmg-pr-policy --event-path "$GITHUB_EVENT_PATH"` directly inside `ghcr.io/milestones-media-group-llc/gitops/ci-gitops:integration` so the check context remains `Validate PR Promotion Source`.
+3. **FIFO Auto-Merge Queue & Rebaser ([`merge-queue.yml`](../../.github/workflows/merge-queue.yml)):** Reconciles auto-merge PRs and `/rebase` commands via `brick-merge-queue.yml@integration` inside `ci-gitops:integration`.
+4. **Monorepo Sync Notifier ([`notify-monorepo.yml`](../../.github/workflows/notify-monorepo.yml)):** Dispatches `repository_dispatch: subrepo-updated` to `Milestones-Media-Group-LLC/monorepo` on pushes to `integration` via `brick-notify-monorepo.yml@integration` inside `ci-gitops:integration`.
+5. **RC Auto-Tag ([`rc-autotag.yml`](../../.github/workflows/rc-autotag.yml)):** Computes and pushes `vX.Y.Z-rc.N` tags on `main` after `CI` succeeds via `brick-rc-autotag.yml@integration` inside `ci-gitops:integration`.
 
 ## Branch Rulesets (`.github/rulesets/`)
 
