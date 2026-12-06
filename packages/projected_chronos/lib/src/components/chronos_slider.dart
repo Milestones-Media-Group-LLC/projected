@@ -23,36 +23,46 @@ class ChronosSlider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) => InteractionPhase.resolve(states, disabled: onChanged == null),
+      stateResolver: (states) =>
+          InteractionPhase.resolve(states, disabled: onChanged == null),
       builder: (context, state, dispatch) {
         final activeProjection = projectChronosSliderActiveTrack(tokens, state);
-        final inactiveProjection = projectChronosSliderInactiveTrack(tokens, state);
+        final inactiveProjection = projectChronosSliderInactiveTrack(
+          tokens,
+          state,
+        );
         final thumbProjection = projectChronosSliderThumb(tokens, state);
 
         final fraction = (value - min) / (max - min);
 
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onHorizontalDragUpdate: onChanged == null ? null : (details) {
-            final RenderBox box = context.findRenderObject() as RenderBox;
-            final dx = details.localPosition.dx;
-            final double width = box.size.width - 24.0; // padding
-            if (width <= 0) return;
+          onHorizontalDragUpdate: onChanged == null
+              ? null
+              : (details) {
+                  final RenderBox box = context.findRenderObject() as RenderBox;
+                  final dx = details.localPosition.dx;
+                  final double width = box.size.width - 24.0; // padding
+                  if (width <= 0) return;
 
-            final double normalized = (dx - 12.0).clamp(0.0, width) / width;
-            final newValue = min + (max - min) * normalized;
-            onChanged!(newValue);
-          },
-          onHorizontalDragStart: onChanged == null ? null : (details) {
-             final RenderBox box = context.findRenderObject() as RenderBox;
-            final dx = details.localPosition.dx;
-            final double width = box.size.width - 24.0; // padding
-            if (width <= 0) return;
+                  final double normalized =
+                      (dx - 12.0).clamp(0.0, width) / width;
+                  final newValue = min + (max - min) * normalized;
+                  onChanged!(newValue);
+                },
+          onHorizontalDragStart: onChanged == null
+              ? null
+              : (details) {
+                  final RenderBox box = context.findRenderObject() as RenderBox;
+                  final dx = details.localPosition.dx;
+                  final double width = box.size.width - 24.0; // padding
+                  if (width <= 0) return;
 
-            final double normalized = (dx - 12.0).clamp(0.0, width) / width;
-            final newValue = min + (max - min) * normalized;
-            onChanged!(newValue);
-          },
+                  final double normalized =
+                      (dx - 12.0).clamp(0.0, width) / width;
+                  final newValue = min + (max - min) * normalized;
+                  onChanged!(newValue);
+                },
           child: SizedBox(
             height: 32, // LCARS style touch target height
             child: Stack(
@@ -63,10 +73,7 @@ class ChronosSlider extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 12.0),
                   child: ProjectedSurface(
                     projection: inactiveProjection,
-                    child: const SizedBox(
-                      width: double.infinity,
-                      height: 8,
-                    ),
+                    child: const SizedBox(width: double.infinity, height: 8),
                   ),
                 ),
                 // Active track
@@ -78,9 +85,7 @@ class ChronosSlider extends StatelessWidget {
                       widthFactor: fraction,
                       child: ProjectedSurface(
                         projection: activeProjection,
-                        child: const SizedBox(
-                          height: 8,
-                        ),
+                        child: const SizedBox(height: 8),
                       ),
                     ),
                   ),
@@ -95,10 +100,7 @@ class ChronosSlider extends StatelessWidget {
                     ),
                     child: ProjectedSurface(
                       projection: thumbProjection,
-                      child: const SizedBox(
-                        width: 16,
-                        height: 24,
-                      ),
+                      child: const SizedBox(width: 16, height: 24),
                     ),
                   ),
                 ),

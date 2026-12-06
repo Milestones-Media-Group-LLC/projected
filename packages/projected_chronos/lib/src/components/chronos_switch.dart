@@ -26,7 +26,8 @@ class ChronosSwitch extends StatelessWidget {
         : projectChronosSwitchThumbUnselected;
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) => InteractionPhase.resolve(states, disabled: onChanged == null),
+      stateResolver: (states) =>
+          InteractionPhase.resolve(states, disabled: onChanged == null),
       onIntent: (intent) {
         if (intent is TapIntent) onChanged?.call(!value);
       },
@@ -34,30 +35,26 @@ class ChronosSwitch extends StatelessWidget {
         final trackProjection = trackProjector(tokens, state);
         final thumbProjection = thumbProjector(tokens, state);
 
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onChanged == null ? null : () => onChanged!(!value),
-          child: ProjectedSurface(
-            projection: trackProjection,
-            child: SizedBox(
-              width: 48,
-              height: 24,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  AnimatedPositioned(
-                    duration: const Duration(milliseconds: 150),
-                    curve: Curves.easeOutCubic,
-                    left: value ? 26 : 4,
-                    width: 18,
-                    height: 16,
-                    child: ProjectedSurface(
-                      projection: thumbProjection,
-                      child: const SizedBox.expand(),
-                    ),
+        return ProjectedSurface(
+          projection: trackProjection,
+          child: SizedBox(
+            width: 48,
+            height: 24,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                AnimatedPositioned(
+                  duration: const Duration(milliseconds: 150),
+                  curve: Curves.easeOutCubic,
+                  left: value ? 26 : 4,
+                  width: 18,
+                  height: 16,
+                  child: ProjectedSurface(
+                    projection: thumbProjection,
+                    child: const SizedBox.expand(),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         );

@@ -1,5 +1,3 @@
-library projected_m3;
-
 export 'src/tokens/m3_color_scheme.dart';
 export 'src/tokens/m3_elevation.dart';
 export 'src/projectors/m3_button_projectors.dart';

@@ -21,36 +21,34 @@ class ChronosRadio<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final projector = _selected ? projectChronosRadioSelected : projectChronosRadioUnselected;
+    final projector = _selected
+        ? projectChronosRadioSelected
+        : projectChronosRadioUnselected;
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: onChanged == null ? InteractionPhase.disabled : null,
-      stateResolver: (states) => InteractionPhase.resolve(states),
+      stateResolver: (states) =>
+          InteractionPhase.resolve(states, disabled: onChanged == null),
       onIntent: (intent) {
         if (intent is TapIntent && !_selected) onChanged?.call(value);
       },
       builder: (context, state, dispatch) {
         final projection = projector(tokens, state);
 
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onChanged == null || _selected ? null : () => onChanged!(value),
-          child: ProjectedSurface(
-            projection: projection,
-            child: SizedBox(
-              width: 24, // Chronos standard grid size
-              height: 24,
-              child: Center(
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 150),
-                  curve: Curves.easeOutCubic,
-                  width: _selected ? 12 : 0,
-                  height: _selected ? 12 : 0,
-                  decoration: BoxDecoration(
-                    color: projection.contentColor,
-                    // Following the track's design, inner fill is also a sharp rectangle
-                    borderRadius: BorderRadius.circular(2.0),
-                  ),
+        return ProjectedSurface(
+          projection: projection,
+          child: SizedBox(
+            width: 24, // Chronos standard grid size
+            height: 24,
+            child: Center(
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 150),
+                curve: Curves.easeOutCubic,
+                width: _selected ? 12 : 0,
+                height: _selected ? 12 : 0,
+                decoration: BoxDecoration(
+                  color: projection.contentColor,
+                  // Following the track's design, inner fill is also a sharp rectangle
+                  borderRadius: BorderRadius.circular(2.0),
                 ),
               ),
             ),

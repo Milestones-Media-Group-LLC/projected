@@ -104,7 +104,9 @@ class LcarsScaffold extends StatelessWidget {
                 height: 48,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
-                  border: Border(top: BorderSide(color: tokens.borderMuted, width: 1)),
+                  border: Border(
+                    top: BorderSide(color: tokens.borderMuted, width: 1),
+                  ),
                 ),
                 child: bottomProtocolBar!,
               ),

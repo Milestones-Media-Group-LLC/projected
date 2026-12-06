@@ -8,28 +8,27 @@ Color _blend(Color base, Color overlay, double opacity) {
 }
 
 SurfaceProjection projectM3SwitchTrackUnselected(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   final (backgroundColor, outlineColor) = switch (phase) {
     InteractionPhase.disabled => (
-        colors.surfaceContainerHighest.withAlpha((255 * 0.12).round()),
-        colors.onSurface.withAlpha((255 * 0.12).round()),
-      ),
+      colors.surfaceContainerHighest.withAlpha((255 * 0.12).round()),
+      colors.onSurface.withAlpha((255 * 0.12).round()),
+    ),
     InteractionPhase.hovered => (
-        _blend(colors.surfaceContainerHighest, colors.onSurface, 0.08),
-        colors.outline,
-      ),
+      _blend(colors.surfaceContainerHighest, colors.onSurface, 0.08),
+      colors.outline,
+    ),
     InteractionPhase.focused => (
-        _blend(colors.surfaceContainerHighest, colors.onSurface, 0.10),
-        colors.outline,
-      ),
+      _blend(colors.surfaceContainerHighest, colors.onSurface, 0.10),
+      colors.outline,
+    ),
     InteractionPhase.pressed => (
-        _blend(colors.surfaceContainerHighest, colors.onSurface, 0.10),
-        colors.outline,
-      ),
-    InteractionPhase.idle => (
-        colors.surfaceContainerHighest,
-        colors.outline,
-      ),
+      _blend(colors.surfaceContainerHighest, colors.onSurface, 0.10),
+      colors.outline,
+    ),
+    InteractionPhase.idle => (colors.surfaceContainerHighest, colors.outline),
   };
 
   return SurfaceProjection(
@@ -43,13 +42,16 @@ SurfaceProjection projectM3SwitchTrackUnselected(
 }
 
 SurfaceProjection projectM3SwitchTrackSelected(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   final baseColor = colors.primary;
   final contentColor = colors.onPrimary;
 
   final backgroundColor = switch (phase) {
-    InteractionPhase.disabled =>
-      colors.onSurface.withAlpha((255 * 0.12).round()),
+    InteractionPhase.disabled => colors.onSurface.withAlpha(
+      (255 * 0.12).round(),
+    ),
     InteractionPhase.hovered => _blend(baseColor, contentColor, 0.08),
     InteractionPhase.focused => _blend(baseColor, contentColor, 0.10),
     InteractionPhase.pressed => _blend(baseColor, contentColor, 0.10),
@@ -67,47 +69,69 @@ SurfaceProjection projectM3SwitchTrackSelected(
 }
 
 SurfaceProjection projectM3SwitchThumbUnselected(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   final baseColor = colors.outline;
   final contentColor = colors.onSurface;
 
   final backgroundColor = switch (phase) {
-    InteractionPhase.disabled =>
-      colors.onSurface.withAlpha((255 * 0.38).round()),
-    InteractionPhase.hovered => _blend(colors.onSurfaceVariant, contentColor, 0.08), // Slightly darker
-    InteractionPhase.focused => _blend(colors.onSurfaceVariant, contentColor, 0.10),
-    InteractionPhase.pressed => _blend(colors.onSurfaceVariant, contentColor, 0.10),
+    InteractionPhase.disabled => colors.onSurface.withAlpha(
+      (255 * 0.38).round(),
+    ),
+    InteractionPhase.hovered => _blend(
+      colors.onSurfaceVariant,
+      contentColor,
+      0.08,
+    ), // Slightly darker
+    InteractionPhase.focused => _blend(
+      colors.onSurfaceVariant,
+      contentColor,
+      0.10,
+    ),
+    InteractionPhase.pressed => _blend(
+      colors.onSurfaceVariant,
+      contentColor,
+      0.10,
+    ),
     InteractionPhase.idle => baseColor,
   };
 
   return SurfaceProjection(
-    decoration: BoxDecoration(
-      color: backgroundColor,
-      shape: BoxShape.circle,
-    ),
+    decoration: BoxDecoration(color: backgroundColor, shape: BoxShape.circle),
     padding: EdgeInsets.zero,
   );
 }
 
 SurfaceProjection projectM3SwitchThumbSelected(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   final baseColor = colors.onPrimary;
   final contentColor = colors.primary;
 
   final backgroundColor = switch (phase) {
-    InteractionPhase.disabled =>
-      colors.surface.withAlpha((255 * 1.0).round()),
-    InteractionPhase.hovered => _blend(colors.primaryContainer, contentColor, 0.08),
-    InteractionPhase.focused => _blend(colors.primaryContainer, contentColor, 0.10),
-    InteractionPhase.pressed => _blend(colors.primaryContainer, contentColor, 0.10),
+    InteractionPhase.disabled => colors.surface.withAlpha((255 * 1.0).round()),
+    InteractionPhase.hovered => _blend(
+      colors.primaryContainer,
+      contentColor,
+      0.08,
+    ),
+    InteractionPhase.focused => _blend(
+      colors.primaryContainer,
+      contentColor,
+      0.10,
+    ),
+    InteractionPhase.pressed => _blend(
+      colors.primaryContainer,
+      contentColor,
+      0.10,
+    ),
     InteractionPhase.idle => baseColor,
   };
 
   return SurfaceProjection(
-    decoration: BoxDecoration(
-      color: backgroundColor,
-      shape: BoxShape.circle,
-    ),
+    decoration: BoxDecoration(color: backgroundColor, shape: BoxShape.circle),
     padding: EdgeInsets.zero,
   );
 }

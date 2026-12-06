@@ -85,9 +85,9 @@ class ChronosPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant ChronosPainter oldDelegate) {
     return oldDelegate.backgroundColor != backgroundColor ||
-           oldDelegate.borderColor != borderColor ||
-           oldDelegate.strokeWidth != strokeWidth ||
-           oldDelegate.asymmetric != asymmetric ||
-           oldDelegate.reticleColor != reticleColor;
+        oldDelegate.borderColor != borderColor ||
+        oldDelegate.strokeWidth != strokeWidth ||
+        oldDelegate.asymmetric != asymmetric ||
+        oldDelegate.reticleColor != reticleColor;
   }
 }

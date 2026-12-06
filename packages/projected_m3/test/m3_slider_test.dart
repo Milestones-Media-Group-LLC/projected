@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:projected_m3/projected_m3.dart';
 
 void main() {
-  testWidgets('M3Slider handles interaction correctly', (WidgetTester tester) async {
+  testWidgets('M3Slider handles interaction correctly', (
+    WidgetTester tester,
+  ) async {
     double sliderValue = 0.5;
 
     await tester.pumpWidget(
@@ -28,10 +30,7 @@ void main() {
     final sliderRect = tester.getRect(find.byType(M3Slider));
 
     // Simulate a drag to the left
-    await tester.dragFrom(
-      sliderRect.center,
-      const Offset(-50, 0),
-    );
+    await tester.dragFrom(sliderRect.center, const Offset(-50, 0));
 
     await tester.pumpAndSettle();
 

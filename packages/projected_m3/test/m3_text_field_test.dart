@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:projected_m3/projected_m3.dart';
 
 void main() {
-  testWidgets('M3TextField renders and responds to focus', (WidgetTester tester) async {
+  testWidgets('M3TextField renders and responds to focus', (
+    WidgetTester tester,
+  ) async {
     final focusNode = FocusNode();
     final controller = TextEditingController();
 
@@ -44,9 +46,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: M3TextField.outlined(
-            placeholder: 'Outlined text',
-          ),
+          body: M3TextField.outlined(placeholder: 'Outlined text'),
         ),
       ),
     );

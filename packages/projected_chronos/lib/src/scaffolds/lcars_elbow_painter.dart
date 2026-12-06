@@ -17,7 +17,8 @@ class LcarsElbowPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = tokens.accent // Okuda Amber
+      ..color = tokens
+          .accent // Okuda Amber
       ..style = PaintingStyle.fill;
 
     final path = Path();
@@ -30,8 +31,10 @@ class LcarsElbowPainter extends CustomPainter {
     path.lineTo(size.width, railHeight);
     path.lineTo(railWidth + cornerRadius, railHeight);
     path.quadraticBezierTo(
-      railWidth, railHeight,
-      railWidth, railHeight + cornerRadius,
+      railWidth,
+      railHeight,
+      railWidth,
+      railHeight + cornerRadius,
     );
     path.lineTo(railWidth, size.height);
     path.close();

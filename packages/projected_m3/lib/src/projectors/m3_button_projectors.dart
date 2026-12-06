@@ -9,15 +9,17 @@ Color _blend(Color base, Color overlay, double opacity) {
 }
 
 SurfaceProjection projectM3Filled(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   final baseColor = colors.primary;
   final contentColor = colors.onPrimary;
 
   final (backgroundColor, elevation) = switch (phase) {
     InteractionPhase.disabled => (
-        colors.onSurface.withAlpha((255 * 0.12).round()),
-        0.0
-      ),
+      colors.onSurface.withAlpha((255 * 0.12).round()),
+      0.0,
+    ),
     InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.08), 1.0),
     InteractionPhase.focused => (_blend(baseColor, contentColor, 0.10), 0.0),
     InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.10), 0.0),
@@ -50,9 +52,9 @@ SurfaceProjection projectM3Tonal(M3ColorScheme colors, InteractionPhase phase) {
 
   final (backgroundColor, elevation) = switch (phase) {
     InteractionPhase.disabled => (
-        colors.onSurface.withAlpha((255 * 0.12).round()),
-        0.0
-      ),
+      colors.onSurface.withAlpha((255 * 0.12).round()),
+      0.0,
+    ),
     InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.08), 1.0),
     InteractionPhase.focused => (_blend(baseColor, contentColor, 0.10), 0.0),
     InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.10), 0.0),
@@ -80,31 +82,30 @@ SurfaceProjection projectM3Tonal(M3ColorScheme colors, InteractionPhase phase) {
 }
 
 SurfaceProjection projectM3Outlined(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   const baseColor = Color(0x00000000);
   final contentColor = colors.primary;
 
   final (backgroundColor, outlineColor) = switch (phase) {
     InteractionPhase.disabled => (
-        const Color(0x00000000),
-        colors.onSurface.withAlpha((255 * 0.12).round()),
-      ),
+      const Color(0x00000000),
+      colors.onSurface.withAlpha((255 * 0.12).round()),
+    ),
     InteractionPhase.hovered => (
-        _blend(baseColor, contentColor, 0.08),
-        colors.outline,
-      ),
+      _blend(baseColor, contentColor, 0.08),
+      colors.outline,
+    ),
     InteractionPhase.focused => (
-        _blend(baseColor, contentColor, 0.10),
-        colors.primary,
-      ),
+      _blend(baseColor, contentColor, 0.10),
+      colors.primary,
+    ),
     InteractionPhase.pressed => (
-        _blend(baseColor, contentColor, 0.10),
-        colors.outline,
-      ),
-    InteractionPhase.idle => (
-        baseColor,
-        colors.outline,
-      ),
+      _blend(baseColor, contentColor, 0.10),
+      colors.outline,
+    ),
+    InteractionPhase.idle => (baseColor, colors.outline),
   };
 
   final finalContentColor = phase == InteractionPhase.disabled
@@ -128,15 +129,17 @@ SurfaceProjection projectM3Outlined(
 }
 
 SurfaceProjection projectM3Elevated(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   final baseColor = colors.surface;
   final contentColor = colors.primary;
 
   final (backgroundColor, elevation) = switch (phase) {
     InteractionPhase.disabled => (
-        colors.onSurface.withAlpha((255 * 0.12).round()),
-        0.0
-      ),
+      colors.onSurface.withAlpha((255 * 0.12).round()),
+      0.0,
+    ),
     InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.08), 2.0),
     InteractionPhase.focused => (_blend(baseColor, contentColor, 0.10), 1.0),
     InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.10), 1.0),
@@ -163,16 +166,12 @@ SurfaceProjection projectM3Elevated(
   );
 }
 
-SurfaceProjection projectM3Text(
-    M3ColorScheme colors, InteractionPhase phase) {
+SurfaceProjection projectM3Text(M3ColorScheme colors, InteractionPhase phase) {
   const baseColor = Color(0x00000000);
   final contentColor = colors.primary;
 
   final (backgroundColor, elevation) = switch (phase) {
-    InteractionPhase.disabled => (
-        const Color(0x00000000),
-        0.0
-      ),
+    InteractionPhase.disabled => (const Color(0x00000000), 0.0),
     InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.08), 0.0),
     InteractionPhase.focused => (_blend(baseColor, contentColor, 0.10), 0.0),
     InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.10), 0.0),

@@ -1,5 +1,3 @@
-library projected;
-
 export 'src/contracts/projected_state_interface.dart';
 export 'src/contracts/projected_intent_interface.dart';
 export 'src/contracts/projection_matrix.dart';

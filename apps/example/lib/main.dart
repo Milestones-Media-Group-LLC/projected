@@ -51,14 +51,18 @@ class _GalleryAppState extends State<GalleryApp> {
       ),
       themeMode: _isDark ? ThemeMode.dark : ThemeMode.light,
       home: Scaffold(
-        appBar: _currentIndex == 2 // Chronos handles its own header, skip app bar
+        appBar:
+            _currentIndex ==
+                2 // Chronos handles its own header, skip app bar
             ? null
             : AppBar(
-                title: Text([
-                  'Projected M3 Gallery',
-                  'Projected Cupertino Gallery',
-                  'Projected Chronos Gallery',
-                ][_currentIndex]),
+                title: Text(
+                  [
+                    'Projected M3 Gallery',
+                    'Projected Cupertino Gallery',
+                    'Projected Chronos Gallery',
+                  ][_currentIndex],
+                ),
                 actions: [
                   IconButton(
                     icon: Icon(_isDark ? Icons.light_mode : Icons.dark_mode),
@@ -86,10 +90,7 @@ class _GalleryAppState extends State<GalleryApp> {
               icon: Icon(Icons.apple),
               label: 'Cupertino',
             ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.watch),
-              label: 'Chronos',
-            ),
+            BottomNavigationBarItem(icon: Icon(Icons.watch), label: 'Chronos'),
           ],
         ),
       ),

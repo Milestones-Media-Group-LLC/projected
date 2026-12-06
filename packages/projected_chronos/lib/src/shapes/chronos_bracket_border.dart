@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-
 class ChronosBracketBorder extends OutlinedBorder {
   final bool asymmetric;
 
@@ -76,9 +75,6 @@ class ChronosBracketBorder extends OutlinedBorder {
 
   @override
   ShapeBorder scale(double t) {
-    return ChronosBracketBorder(
-      side: side.scale(t),
-      asymmetric: asymmetric,
-    );
+    return ChronosBracketBorder(side: side.scale(t), asymmetric: asymmetric);
   }
 }

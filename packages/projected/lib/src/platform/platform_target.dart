@@ -66,7 +66,7 @@ sealed class PlatformTarget {
   }
 }
 
-class AppleTarget extends PlatformTarget {
+final class AppleTarget extends PlatformTarget {
   const AppleTarget({
     required super.input,
     required super.windowClass,
@@ -74,7 +74,7 @@ class AppleTarget extends PlatformTarget {
   });
 }
 
-class AndroidTarget extends PlatformTarget {
+final class AndroidTarget extends PlatformTarget {
   const AndroidTarget({
     required super.input,
     required super.windowClass,
@@ -82,7 +82,7 @@ class AndroidTarget extends PlatformTarget {
   });
 }
 
-class WindowsTarget extends PlatformTarget {
+final class WindowsTarget extends PlatformTarget {
   const WindowsTarget({
     required super.input,
     required super.windowClass,
@@ -90,7 +90,7 @@ class WindowsTarget extends PlatformTarget {
   });
 }
 
-class LinuxTarget extends PlatformTarget {
+final class LinuxTarget extends PlatformTarget {
   const LinuxTarget({
     required super.input,
     required super.windowClass,
@@ -98,7 +98,7 @@ class LinuxTarget extends PlatformTarget {
   });
 }
 
-class WebTarget extends PlatformTarget {
+final class WebTarget extends PlatformTarget {
   const WebTarget({
     required super.input,
     required super.windowClass,

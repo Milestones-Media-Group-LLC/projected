@@ -3,16 +3,23 @@ import '../contracts/projected_state_interface.dart';
 import '../projections/projector.dart';
 import '../projections/surface_projection.dart';
 
-extension ProjectorFluentPipeline<TTokens,
-    TState extends ProjectedStateInterface> on Projector<TTokens, TState> {
-  Projector<TTokens, TState> asDense(
-      {EdgeInsetsGeometry? padding, double? fontSize}) {
+extension ProjectorFluentPipeline<
+  TTokens,
+  TState extends ProjectedStateInterface
+>
+    on Projector<TTokens, TState> {
+  Projector<TTokens, TState> asDense({
+    EdgeInsetsGeometry? padding,
+    double? fontSize,
+  }) {
     return (TTokens tokens, TState state) {
       final base = this(tokens, state);
       return SurfaceProjection(
         decoration: base.decoration,
-        textStyle: base.textStyle?.copyWith(
-              fontSize: fontSize ??
+        textStyle:
+            base.textStyle?.copyWith(
+              fontSize:
+                  fontSize ??
                   (base.textStyle?.fontSize != null
                       ? base.textStyle!.fontSize! - 2
                       : null),
@@ -71,7 +78,8 @@ extension ProjectorFluentPipeline<TTokens,
 
       return SurfaceProjection(
         decoration: newDecoration,
-        textStyle: base.textStyle?.copyWith(color: newContentColor) ??
+        textStyle:
+            base.textStyle?.copyWith(color: newContentColor) ??
             TextStyle(color: newContentColor),
         contentColor: newContentColor,
         padding: base.padding,

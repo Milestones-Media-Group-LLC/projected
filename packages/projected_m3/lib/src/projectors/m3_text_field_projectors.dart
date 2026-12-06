@@ -7,13 +7,16 @@ Color _blend(Color base, Color overlay, double opacity) {
 }
 
 SurfaceProjection projectM3FilledTextField(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   final baseColor = colors.surface;
   final contentColor = colors.onSurface;
 
   final backgroundColor = switch (phase) {
-    InteractionPhase.disabled =>
-      colors.onSurface.withAlpha((255 * 0.04).round()),
+    InteractionPhase.disabled => colors.onSurface.withAlpha(
+      (255 * 0.04).round(),
+    ),
     InteractionPhase.hovered => _blend(baseColor, contentColor, 0.08),
     InteractionPhase.focused => _blend(baseColor, contentColor, 0.12),
     InteractionPhase.pressed => _blend(baseColor, contentColor, 0.12),
@@ -21,8 +24,9 @@ SurfaceProjection projectM3FilledTextField(
   };
 
   final indicatorColor = switch (phase) {
-    InteractionPhase.disabled =>
-      colors.onSurface.withAlpha((255 * 0.38).round()),
+    InteractionPhase.disabled => colors.onSurface.withAlpha(
+      (255 * 0.38).round(),
+    ),
     InteractionPhase.hovered => colors.onSurface,
     InteractionPhase.focused => colors.primary,
     _ => colors.onSurface.withAlpha((255 * 0.7).round()),
@@ -42,10 +46,7 @@ SurfaceProjection projectM3FilledTextField(
         topRight: Radius.circular(4),
       ),
       border: Border(
-        bottom: BorderSide(
-          color: indicatorColor,
-          width: indicatorThickness,
-        ),
+        bottom: BorderSide(color: indicatorColor, width: indicatorThickness),
       ),
     ),
     contentColor: finalContentColor,
@@ -54,18 +55,24 @@ SurfaceProjection projectM3FilledTextField(
       fontWeight: FontWeight.w400,
       fontSize: 16,
     ),
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16), // Padding adjusted for standard input
+    padding: const EdgeInsets.symmetric(
+      horizontal: 16,
+      vertical: 16,
+    ), // Padding adjusted for standard input
   );
 }
 
 SurfaceProjection projectM3OutlinedTextField(
-    M3ColorScheme colors, InteractionPhase phase) {
+  M3ColorScheme colors,
+  InteractionPhase phase,
+) {
   const backgroundColor = Color(0x00000000); // Transparent
   final contentColor = colors.onSurface;
 
   final outlineColor = switch (phase) {
-    InteractionPhase.disabled =>
-      colors.onSurface.withAlpha((255 * 0.12).round()),
+    InteractionPhase.disabled => colors.onSurface.withAlpha(
+      (255 * 0.12).round(),
+    ),
     InteractionPhase.hovered => colors.onSurface,
     InteractionPhase.focused => colors.primary,
     _ => colors.outline,
@@ -81,10 +88,7 @@ SurfaceProjection projectM3OutlinedTextField(
     decoration: BoxDecoration(
       color: backgroundColor,
       borderRadius: BorderRadius.circular(4),
-      border: Border.all(
-        color: outlineColor,
-        width: outlineThickness,
-      ),
+      border: Border.all(color: outlineColor, width: outlineThickness),
     ),
     contentColor: finalContentColor,
     textStyle: TextStyle(
