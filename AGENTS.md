@@ -1,12 +1,28 @@
-# Architectural Contracts
+# Agent Entrypoint — `projected`
 
-1. **Zero Material Dependency:** Only import `package:flutter/widgets.dart` and `package:flutter/foundation.dart` in `lib/src/core/`. Absolutely NO `package:flutter/material.dart` or `package:material_ui`.
-2. **Pure State Projections:** All styling is computed via deterministic pure functions: `Projector<TTokens, TState extends ProjectedStateInterface> = (Tokens, TState) -> Projection`.
-3. **Generic State Interfaces:** The core state contracts are `ProjectedStateInterface` and `ProjectedIntentInterface`. Default implementations include `InteractionPhase` and `StandardIntent`.
-4. **Multi-Axis Platform Topology:** Use `PlatformTarget` (a Dart 3 sealed class) carrying 3 orthogonal axes: Host OS, Input Modality, and Window Class.
-5. **Adapter Containment Shield:** Any material UI or cupertino interoperability must live strictly inside `lib/src/adapters/` leveraging matrix caching (`M3ProjectionMatrix`).
-6. **Fluent Decorators:** Use pipeline extensions (e.g., `.asDense()`, `.withRadius()`) to create composable projector variations.
-7. **Native Dart 3 Primitives:** Use native sealed classes, pattern matching, records, and exhaustive switch expressions.
-8. **Isolated Code Generation:** Use `projected_cli` for compiling design tokens into dart models without polluting the core engine with code-generation dependencies.
+Canonical repository guidance lives in [`.context/`](.context/README.md).
+Start with [`.context/index.md`](.context/index.md), review the
+[invariants](.context/standards/invariants.md),
+[coding standards](.context/standards/coding-standards.md),
+[knowledge graph](.context/graph/knowledge_graph.yaml), and inspect current work
+in the [task board](.context/kanban/board.yaml).
 
-9. **Monorepo Topology:** The workspace is a monorepo containing `projected` (core engine), `projected_chronos` (flagship design system), `projected_m3` (Material 3 bridge), and `projected_cupertino` (Cupertino bridge).
+## Core Architectural Invariants (Summary)
+
+- **`INV-01` (Pure Headless Core):** `packages/projected/lib/` imports only `package:flutter/widgets.dart`, `package:flutter/foundation.dart`, and Dart SDK libraries — never `material`, `cupertino`, `material_ui`, or `cupertino_ui`.
+- **`INV-02` (Pure Chronos Suite):** `packages/projected_chronos/lib/` imports only `projected` and `flutter/widgets.dart` — never Material or Cupertino.
+- **`INV-03` (Pure Dart CLI):** `packages/projected_cli/` imports zero Flutter libraries.
+- **`INV-04` (Suite Isolation):** `projected_m3`, `projected_cupertino`, and `projected_chronos` never cross-import one another inside `lib/`.
+- **`INV-05` (Workspace & Scratch Hygiene):** No legacy root `lib/`, `test/`, `SAVEPOINT.yaml`, `audit_plan.yaml`, or `melos.yaml`. Place temporary scripts and outputs strictly in `.scratch/`.
+- **`INV-06` (Generic Contracts & `stateResolver`):** `InteractiveBoundary` remains generic over `TState extends ProjectedStateInterface`, and components map disabled state centrally via `stateResolver` without inner tap `GestureDetector` overrides.
+- **`INV-07` (Adapter Containment & Pure Projections):** Theme bridges live in `adapters/`, styling runs through deterministic `(TTokens, TState) -> SurfaceProjection` functions and optional `ProjectionMatrix` caches.
+- **`INV-08` (Modified Git Flow & Version Parity):** Branches target `integration` (rebase-only) -> `main` (merge promotion); root `VERSION` matches all workspace `pubspec.yaml` versions.
+
+## Standard Verification Gate
+
+```bash
+dart analyze --fatal-infos
+dart run melos run format:check
+dart run melos run lint:invariants
+dart run melos run test
+```
