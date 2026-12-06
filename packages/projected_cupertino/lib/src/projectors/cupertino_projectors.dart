@@ -3,18 +3,23 @@ import 'package:projected/projected.dart';
 import '../tokens/cupertino_tokens.dart';
 
 SurfaceProjection projectCupertinoButton(
-    CupertinoTokens tokens, InteractionPhase phase) {
-
+  CupertinoTokens tokens,
+  InteractionPhase phase,
+) {
   final baseColor = tokens.primary;
 
   final backgroundColor = switch (phase) {
-    InteractionPhase.disabled => tokens.background.withAlpha((255 * 0.12).round()),
+    InteractionPhase.disabled => tokens.background.withAlpha(
+      (255 * 0.12).round(),
+    ),
     InteractionPhase.pressed => baseColor.withAlpha((255 * 0.2).round()),
     _ => baseColor,
   };
 
   final contentColor = switch (phase) {
-    InteractionPhase.disabled => tokens.onBackground.withAlpha((255 * 0.38).round()),
+    InteractionPhase.disabled => tokens.onBackground.withAlpha(
+      (255 * 0.38).round(),
+    ),
     InteractionPhase.pressed => tokens.onPrimary.withAlpha((255 * 0.2).round()),
     _ => tokens.onPrimary,
   };
@@ -35,10 +40,14 @@ SurfaceProjection projectCupertinoButton(
 }
 
 SurfaceProjection projectCupertinoGlass(
-    CupertinoTokens tokens, InteractionPhase phase) {
+  CupertinoTokens tokens,
+  InteractionPhase phase,
+) {
   return SurfaceProjection(
     decoration: BoxDecoration(
-      color: tokens.background.withAlpha((255 * 0.6).round()), // Glassmorphism base
+      color: tokens.background.withAlpha(
+        (255 * 0.6).round(),
+      ), // Glassmorphism base
       borderRadius: BorderRadius.circular(16.0),
     ),
     contentColor: tokens.onBackground,

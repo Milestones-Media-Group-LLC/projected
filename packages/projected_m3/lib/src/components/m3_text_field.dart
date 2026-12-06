@@ -71,7 +71,8 @@ class _M3TextFieldState extends State<M3TextField> {
   FocusNode? _internalFocusNode;
   final WidgetStatesController _statesController = WidgetStatesController();
 
-  TextEditingController get _effectiveController => widget.controller ?? _internalController!;
+  TextEditingController get _effectiveController =>
+      widget.controller ?? _internalController!;
   FocusNode get _effectiveFocusNode => widget.focusNode ?? _internalFocusNode!;
 
   @override
@@ -86,7 +87,7 @@ class _M3TextFieldState extends State<M3TextField> {
     _effectiveController.addListener(_handleTextChange);
     _effectiveFocusNode.addListener(_handleFocusChange);
     if (!widget.enabled) {
-       _statesController.update(WidgetState.disabled, true);
+      _statesController.update(WidgetState.disabled, true);
     }
   }
 
@@ -99,7 +100,9 @@ class _M3TextFieldState extends State<M3TextField> {
     super.didUpdateWidget(oldWidget);
 
     if (widget.controller != oldWidget.controller) {
-      (oldWidget.controller ?? _internalController)?.removeListener(_handleTextChange);
+      (oldWidget.controller ?? _internalController)?.removeListener(
+        _handleTextChange,
+      );
       if (widget.controller == null) {
         _internalController ??= TextEditingController();
       }
@@ -107,7 +110,9 @@ class _M3TextFieldState extends State<M3TextField> {
     }
 
     if (widget.focusNode != oldWidget.focusNode) {
-      (oldWidget.focusNode ?? _internalFocusNode)?.removeListener(_handleFocusChange);
+      (oldWidget.focusNode ?? _internalFocusNode)?.removeListener(
+        _handleFocusChange,
+      );
       if (widget.focusNode == null) {
         _internalFocusNode ??= FocusNode();
       }
@@ -144,7 +149,15 @@ class _M3TextFieldState extends State<M3TextField> {
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
       statesController: _statesController,
-      stateResolver: (states) => InteractionPhase.resolve(states, disabled: !widget.enabled),
+      stateResolver: (states) =>
+          InteractionPhase.resolve(states, disabled: !widget.enabled),
+      onIntent: (intent) {
+        if (intent is TapIntent &&
+            widget.enabled &&
+            !_effectiveFocusNode.hasFocus) {
+          _effectiveFocusNode.requestFocus();
+        }
+      },
       builder: (context, state, dispatch) {
         final projection = cachedProjector(tokens, state);
 
@@ -165,8 +178,11 @@ class _M3TextFieldState extends State<M3TextField> {
               Text(
                 widget.placeholder!,
                 style: projection.textStyle?.copyWith(
-                  color: projection.textStyle?.color?.withAlpha((255 * 0.6).round()) ??
-                    tokens.onSurface.withAlpha((255 * 0.6).round()),
+                  color:
+                      projection.textStyle?.color?.withAlpha(
+                        (255 * 0.6).round(),
+                      ) ??
+                      tokens.onSurface.withAlpha((255 * 0.6).round()),
                 ),
               ),
               input,
@@ -174,20 +190,7 @@ class _M3TextFieldState extends State<M3TextField> {
           );
         }
 
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.enabled
-              ? () {
-                  if (!_effectiveFocusNode.hasFocus) {
-                    _effectiveFocusNode.requestFocus();
-                  }
-                }
-              : null,
-          child: ProjectedSurface(
-            projection: projection,
-            child: input,
-          ),
-        );
+        return ProjectedSurface(projection: projection, child: input);
       },
     );
   }

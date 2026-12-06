@@ -39,18 +39,12 @@ class ProjectedSurface extends StatelessWidget {
       }
 
       if (projection.padding != null) {
-        flatContent = Padding(
-          padding: projection.padding!,
-          child: flatContent,
-        );
+        flatContent = Padding(padding: projection.padding!, child: flatContent);
       }
 
       return CustomPaint(
         painter: ProjectedSurfacePainter(projection),
-        child: Transform.scale(
-          scale: projection.scale,
-          child: flatContent,
-        ),
+        child: Transform.scale(scale: projection.scale, child: flatContent),
       );
     }
 

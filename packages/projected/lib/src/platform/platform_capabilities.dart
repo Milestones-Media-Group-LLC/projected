@@ -1,8 +1,4 @@
-enum InputModality {
-  touch,
-  precisionMouse,
-  gamepadOrRemote,
-}
+enum InputModality { touch, precisionMouse, gamepadOrRemote }
 
 enum WindowClass {
   compact,

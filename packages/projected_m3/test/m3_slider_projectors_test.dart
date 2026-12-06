@@ -23,16 +23,31 @@ void main() {
       final idle = projectM3SliderActiveTrack(colors, InteractionPhase.idle);
       expect((idle.decoration as BoxDecoration).color, colors.primary);
 
-      final disabled = projectM3SliderActiveTrack(colors, InteractionPhase.disabled);
-      expect((disabled.decoration as BoxDecoration).color, colors.onSurface.withAlpha((255 * 0.38).round()));
+      final disabled = projectM3SliderActiveTrack(
+        colors,
+        InteractionPhase.disabled,
+      );
+      expect(
+        (disabled.decoration as BoxDecoration).color,
+        colors.onSurface.withAlpha((255 * 0.38).round()),
+      );
     });
 
     test('projectM3SliderInactiveTrack handles states', () {
       final idle = projectM3SliderInactiveTrack(colors, InteractionPhase.idle);
-      expect((idle.decoration as BoxDecoration).color, colors.surfaceContainerHighest);
+      expect(
+        (idle.decoration as BoxDecoration).color,
+        colors.surfaceContainerHighest,
+      );
 
-      final disabled = projectM3SliderInactiveTrack(colors, InteractionPhase.disabled);
-      expect((disabled.decoration as BoxDecoration).color, colors.onSurface.withAlpha((255 * 0.12).round()));
+      final disabled = projectM3SliderInactiveTrack(
+        colors,
+        InteractionPhase.disabled,
+      );
+      expect(
+        (disabled.decoration as BoxDecoration).color,
+        colors.onSurface.withAlpha((255 * 0.12).round()),
+      );
     });
 
     test('projectM3SliderThumb handles states', () {
@@ -44,7 +59,10 @@ void main() {
       expect(pressed.scale, 1.2);
 
       final disabled = projectM3SliderThumb(colors, InteractionPhase.disabled);
-      expect((disabled.decoration as BoxDecoration).color, colors.onSurface.withAlpha((255 * 0.38).round()));
+      expect(
+        (disabled.decoration as BoxDecoration).color,
+        colors.onSurface.withAlpha((255 * 0.38).round()),
+      );
       expect((disabled.decoration as BoxDecoration).boxShadow, isNull);
     });
   });

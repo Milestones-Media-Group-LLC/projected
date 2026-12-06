@@ -1,13 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projected/projected.dart';
+
 void main() {
   test('Projector pipeline withRadius test', () {
     SurfaceProjection baseProjector(int tokens, InteractionPhase state) {
       return SurfaceProjection(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
       );
     }
 

@@ -18,7 +18,9 @@ SurfaceProjection projectChronosTextField(
     _ => 0.5,
   };
 
-  final borderColor = state == InteractionPhase.focused ? tokens.accent : tokens.foregroundMuted;
+  final borderColor = state == InteractionPhase.focused
+      ? tokens.accent
+      : tokens.foregroundMuted;
 
   return SurfaceProjection(
     decoration: BoxDecoration(

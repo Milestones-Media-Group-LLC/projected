@@ -23,36 +23,49 @@ class CupertinoProjectedSlider extends StatelessWidget {
     final tokens = CupertinoTheme.of(context).toCupertinoTokens();
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) => InteractionPhase.resolve(states, disabled: onChanged == null),
+      stateResolver: (states) =>
+          InteractionPhase.resolve(states, disabled: onChanged == null),
       builder: (context, state, dispatch) {
-        final activeProjection = projectCupertinoSliderActiveTrack(tokens, state);
-        final inactiveProjection = projectCupertinoSliderInactiveTrack(tokens, state);
+        final activeProjection = projectCupertinoSliderActiveTrack(
+          tokens,
+          state,
+        );
+        final inactiveProjection = projectCupertinoSliderInactiveTrack(
+          tokens,
+          state,
+        );
         final thumbProjection = projectCupertinoSliderThumb(tokens, state);
 
         final fraction = (value - min) / (max - min);
 
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onHorizontalDragUpdate: onChanged == null ? null : (details) {
-            final RenderBox box = context.findRenderObject() as RenderBox;
-            final dx = details.localPosition.dx;
-            final double width = box.size.width - 40.0; // padding
-            if (width <= 0) return;
+          onHorizontalDragUpdate: onChanged == null
+              ? null
+              : (details) {
+                  final RenderBox box = context.findRenderObject() as RenderBox;
+                  final dx = details.localPosition.dx;
+                  final double width = box.size.width - 40.0; // padding
+                  if (width <= 0) return;
 
-            final double normalized = (dx - 20.0).clamp(0.0, width) / width;
-            final newValue = min + (max - min) * normalized;
-            onChanged!(newValue);
-          },
-          onHorizontalDragStart: onChanged == null ? null : (details) {
-             final RenderBox box = context.findRenderObject() as RenderBox;
-            final dx = details.localPosition.dx;
-            final double width = box.size.width - 40.0; // padding
-            if (width <= 0) return;
+                  final double normalized =
+                      (dx - 20.0).clamp(0.0, width) / width;
+                  final newValue = min + (max - min) * normalized;
+                  onChanged!(newValue);
+                },
+          onHorizontalDragStart: onChanged == null
+              ? null
+              : (details) {
+                  final RenderBox box = context.findRenderObject() as RenderBox;
+                  final dx = details.localPosition.dx;
+                  final double width = box.size.width - 40.0; // padding
+                  if (width <= 0) return;
 
-            final double normalized = (dx - 20.0).clamp(0.0, width) / width;
-            final newValue = min + (max - min) * normalized;
-            onChanged!(newValue);
-          },
+                  final double normalized =
+                      (dx - 20.0).clamp(0.0, width) / width;
+                  final newValue = min + (max - min) * normalized;
+                  onChanged!(newValue);
+                },
           child: SizedBox(
             height: 44, // Cupertino standard touch target height
             child: Stack(
@@ -63,10 +76,7 @@ class CupertinoProjectedSlider extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: ProjectedSurface(
                     projection: inactiveProjection,
-                    child: const SizedBox(
-                      width: double.infinity,
-                      height: 4,
-                    ),
+                    child: const SizedBox(width: double.infinity, height: 4),
                   ),
                 ),
                 // Active track
@@ -78,9 +88,7 @@ class CupertinoProjectedSlider extends StatelessWidget {
                       widthFactor: fraction,
                       child: ProjectedSurface(
                         projection: activeProjection,
-                        child: const SizedBox(
-                          height: 4,
-                        ),
+                        child: const SizedBox(height: 4),
                       ),
                     ),
                   ),
@@ -95,10 +103,7 @@ class CupertinoProjectedSlider extends StatelessWidget {
                     ),
                     child: ProjectedSurface(
                       projection: thumbProjection,
-                      child: const SizedBox(
-                        width: 24,
-                        height: 24,
-                      ),
+                      child: const SizedBox(width: 24, height: 24),
                     ),
                   ),
                 ),

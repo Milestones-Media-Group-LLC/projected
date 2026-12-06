@@ -10,10 +10,7 @@ class ChronosGallery extends StatelessWidget {
     const tokens = ChronosTokens.lcars;
 
     return DefaultTextStyle(
-      style: TextStyle(
-        fontFamily: 'Courier',
-        color: tokens.foreground,
-      ),
+      style: TextStyle(fontFamily: 'Courier', color: tokens.foreground),
       child: LcarsScaffold(
         telemetryHeader: 'SYS 49204.4 // GAL. CHRONOS',
         stardate: '89104.3',
@@ -26,17 +23,21 @@ class ChronosGallery extends StatelessWidget {
               tokens: tokens,
             ),
             const SizedBox(height: 8),
-            _ChronosButtonWrap(
-              text: 'PANELS',
-              tokens: tokens,
-            ),
+            const _ChronosButtonWrap(text: 'PANELS', tokens: tokens),
           ],
         ),
         body: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('BUTTON COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              Text(
+                'BUTTON COMPONENTS',
+                style: TextStyle(
+                  color: tokens.accent,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 16,
@@ -47,39 +48,80 @@ class ChronosGallery extends StatelessWidget {
                     onPressed: () {},
                     tokens: tokens,
                   ),
-                  _ChronosButtonWrap(
-                    text: 'DISABLED',
-                    tokens: tokens,
-                  ),
+                  const _ChronosButtonWrap(text: 'DISABLED', tokens: tokens),
                 ],
               ),
               const SizedBox(height: 32),
-              Text('TOGGLE COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              Text(
+                'TOGGLE COMPONENTS',
+                style: TextStyle(
+                  color: tokens.accent,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
               const SizedBox(height: 16),
-              _ChronosSwitchGallery(tokens: tokens),
+              const _ChronosSwitchGallery(tokens: tokens),
               const SizedBox(height: 32),
-              Text('SLIDER COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              Text(
+                'SLIDER COMPONENTS',
+                style: TextStyle(
+                  color: tokens.accent,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
               const SizedBox(height: 16),
-              _ChronosSliderGallery(tokens: tokens),
+              const _ChronosSliderGallery(tokens: tokens),
               const SizedBox(height: 32),
 
               const SizedBox(height: 32),
-              Text('TEXT FIELDS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              Text(
+                'TEXT FIELDS',
+                style: TextStyle(
+                  color: tokens.accent,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
               const SizedBox(height: 16),
-              _ChronosTextFieldGallery(tokens: tokens),
+              const _ChronosTextFieldGallery(tokens: tokens),
               const SizedBox(height: 32),
-              Text('CHECKBOX COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              Text(
+                'CHECKBOX COMPONENTS',
+                style: TextStyle(
+                  color: tokens.accent,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
               const SizedBox(height: 16),
-              _ChronosCheckboxGallery(tokens: tokens),
+              const _ChronosCheckboxGallery(tokens: tokens),
               const SizedBox(height: 32),
-              Text('RADIO COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              Text(
+                'RADIO COMPONENTS',
+                style: TextStyle(
+                  color: tokens.accent,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
               const SizedBox(height: 16),
-              _ChronosRadioGallery(tokens: tokens),
-              Text('PANEL COMPONENTS', style: TextStyle(color: tokens.accent, fontWeight: FontWeight.bold, fontSize: 18)),
+              const _ChronosRadioGallery(tokens: tokens),
+              Text(
+                'PANEL COMPONENTS',
+                style: TextStyle(
+                  color: tokens.accent,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
               const SizedBox(height: 16),
-              _ChronosPanelWrap(
+              const _ChronosPanelWrap(
                 tokens: tokens,
-                child: const Text('DIAGNOSTIC READOUT:\n\nALL SYSTEMS NOMINAL.\nWARP CORE AT 94% CAPACITY.'),
+                child: Text(
+                  'DIAGNOSTIC READOUT:\n\nALL SYSTEMS NOMINAL.\nWARP CORE AT 94% CAPACITY.',
+                ),
               ),
             ],
           ),
@@ -105,7 +147,10 @@ class _ChronosSliderGalleryState extends State<_ChronosSliderGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('ACTIVE THRESHOLD', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        Text(
+          'ACTIVE THRESHOLD',
+          style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
+        ),
         const SizedBox(height: 8),
         SizedBox(
           width: 300,
@@ -116,7 +161,10 @@ class _ChronosSliderGalleryState extends State<_ChronosSliderGallery> {
           ),
         ),
         const SizedBox(height: 24),
-        Text('OFFLINE SENSOR', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        Text(
+          'OFFLINE SENSOR',
+          style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
+        ),
         const SizedBox(height: 8),
         SizedBox(
           width: 300,
@@ -148,7 +196,10 @@ class _ChronosSwitchGalleryState extends State<_ChronosSwitchGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('ACTIVE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        Text(
+          'ACTIVE',
+          style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -166,21 +217,16 @@ class _ChronosSwitchGalleryState extends State<_ChronosSwitchGallery> {
           ],
         ),
         const SizedBox(height: 24),
-        Text('OFFLINE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        Text(
+          'OFFLINE',
+          style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [
-            ChronosSwitch(
-              value: true,
-              onChanged: null,
-              tokens: widget.tokens,
-            ),
+            ChronosSwitch(value: true, onChanged: null, tokens: widget.tokens),
             const SizedBox(width: 16),
-            ChronosSwitch(
-              value: false,
-              onChanged: null,
-              tokens: widget.tokens,
-            ),
+            ChronosSwitch(value: false, onChanged: null, tokens: widget.tokens),
           ],
         ),
       ],
@@ -202,7 +248,8 @@ class _ChronosButtonWrap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) => InteractionPhase.resolve(states, disabled: onPressed == null),
+      stateResolver: (states) =>
+          InteractionPhase.resolve(states, disabled: onPressed == null),
       onIntent: (intent) {
         if (intent is TapIntent) onPressed?.call();
       },
@@ -222,10 +269,7 @@ class _ChronosPanelWrap extends StatelessWidget {
   final Widget child;
   final ChronosTokens tokens;
 
-  const _ChronosPanelWrap({
-    required this.child,
-    required this.tokens,
-  });
+  const _ChronosPanelWrap({required this.child, required this.tokens});
 
   @override
   Widget build(BuildContext context) {
@@ -256,12 +300,12 @@ class _ChronosTextFieldGallery extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('DEFAULT', style: TextStyle(color: tokens.foregroundMuted, fontSize: 14)),
-        const SizedBox(height: 8),
-        ChronosTextField(
-          placeholder: 'ENTER COMMAND...',
-          tokens: tokens,
+        Text(
+          'DEFAULT',
+          style: TextStyle(color: tokens.foregroundMuted, fontSize: 14),
         ),
+        const SizedBox(height: 8),
+        ChronosTextField(placeholder: 'ENTER COMMAND...', tokens: tokens),
         const SizedBox(height: 16),
         ChronosTextField(
           placeholder: 'ACCESS DENIED',
@@ -278,7 +322,8 @@ class _ChronosCheckboxGallery extends StatefulWidget {
   const _ChronosCheckboxGallery({required this.tokens});
 
   @override
-  State<_ChronosCheckboxGallery> createState() => _ChronosCheckboxGalleryState();
+  State<_ChronosCheckboxGallery> createState() =>
+      _ChronosCheckboxGalleryState();
 }
 
 class _ChronosCheckboxGalleryState extends State<_ChronosCheckboxGallery> {
@@ -290,7 +335,10 @@ class _ChronosCheckboxGalleryState extends State<_ChronosCheckboxGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('ACTIVE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        Text(
+          'ACTIVE',
+          style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -308,7 +356,10 @@ class _ChronosCheckboxGalleryState extends State<_ChronosCheckboxGallery> {
           ],
         ),
         const SizedBox(height: 24),
-        Text('OFFLINE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        Text(
+          'OFFLINE',
+          style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -346,7 +397,10 @@ class _ChronosRadioGalleryState extends State<_ChronosRadioGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('ACTIVE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        Text(
+          'ACTIVE',
+          style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -366,7 +420,10 @@ class _ChronosRadioGalleryState extends State<_ChronosRadioGallery> {
           ],
         ),
         const SizedBox(height: 24),
-        Text('OFFLINE', style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14)),
+        Text(
+          'OFFLINE',
+          style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [

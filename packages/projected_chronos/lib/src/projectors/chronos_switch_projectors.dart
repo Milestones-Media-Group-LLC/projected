@@ -4,31 +4,39 @@ import '../tokens/chronos_tokens.dart';
 import '../shapes/chronos_bracket_border.dart';
 
 SurfaceProjection projectChronosSwitchTrackSelected(
-    ChronosTokens tokens, InteractionPhase phase) {
+  ChronosTokens tokens,
+  InteractionPhase phase,
+) {
   return _projectTrack(tokens, phase, true);
 }
 
 SurfaceProjection projectChronosSwitchTrackUnselected(
-    ChronosTokens tokens, InteractionPhase phase) {
+  ChronosTokens tokens,
+  InteractionPhase phase,
+) {
   return _projectTrack(tokens, phase, false);
 }
 
 SurfaceProjection _projectTrack(
-    ChronosTokens tokens, InteractionPhase phase, bool selected) {
-
+  ChronosTokens tokens,
+  InteractionPhase phase,
+  bool selected,
+) {
   final borderColor = switch (phase) {
-    InteractionPhase.disabled => tokens.borderMuted.withAlpha((255 * 0.35).round()),
+    InteractionPhase.disabled => tokens.borderMuted.withAlpha(
+      (255 * 0.35).round(),
+    ),
     InteractionPhase.hovered => tokens.borderBright,
     _ => tokens.borderMuted,
   };
 
   final backgroundColor = selected
       ? (phase == InteractionPhase.disabled
-          ? tokens.surface.withAlpha((255 * 0.35).round())
-          : tokens.surfaceVariant)
+            ? tokens.surface.withAlpha((255 * 0.35).round())
+            : tokens.surfaceVariant)
       : (phase == InteractionPhase.disabled
-          ? tokens.background.withAlpha((255 * 0.35).round())
-          : tokens.background);
+            ? tokens.background.withAlpha((255 * 0.35).round())
+            : tokens.background);
 
   return SurfaceProjection(
     decoration: ShapeDecoration(
@@ -43,25 +51,31 @@ SurfaceProjection _projectTrack(
 }
 
 SurfaceProjection projectChronosSwitchThumbSelected(
-    ChronosTokens tokens, InteractionPhase phase) {
+  ChronosTokens tokens,
+  InteractionPhase phase,
+) {
   return _projectThumb(tokens, phase, true);
 }
 
 SurfaceProjection projectChronosSwitchThumbUnselected(
-    ChronosTokens tokens, InteractionPhase phase) {
+  ChronosTokens tokens,
+  InteractionPhase phase,
+) {
   return _projectThumb(tokens, phase, false);
 }
 
 SurfaceProjection _projectThumb(
-    ChronosTokens tokens, InteractionPhase phase, bool selected) {
-
+  ChronosTokens tokens,
+  InteractionPhase phase,
+  bool selected,
+) {
   final color = selected
       ? (phase == InteractionPhase.disabled
-          ? tokens.accent.withAlpha((255 * 0.35).round())
-          : tokens.accent)
+            ? tokens.accent.withAlpha((255 * 0.35).round())
+            : tokens.accent)
       : (phase == InteractionPhase.disabled
-          ? tokens.borderMuted.withAlpha((255 * 0.35).round())
-          : tokens.borderMuted);
+            ? tokens.borderMuted.withAlpha((255 * 0.35).round())
+            : tokens.borderMuted);
 
   return SurfaceProjection(
     decoration: ShapeDecoration(

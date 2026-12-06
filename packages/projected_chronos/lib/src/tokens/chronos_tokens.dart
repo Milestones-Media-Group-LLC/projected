@@ -1,4 +1,3 @@
-
 import 'package:flutter/widgets.dart';
 
 @immutable
@@ -9,13 +8,13 @@ final class ChronosTokens {
   final Color surfaceVariant;
   final Color borderMuted;
   final Color borderBright;
-  final Color accent;            // Primary action / Reticle
-  final Color accentSecondary;   // Secondary telemetry
-  final Color accentTertiary;    // Tertiary / Warning
-  final Color accentSuccess;     // System OK
-  final Color accentDanger;      // Critical / Abort
-  final Color foreground;        // High-contrast readout
-  final Color foregroundMuted;   // Dim telemetry subtext
+  final Color accent; // Primary action / Reticle
+  final Color accentSecondary; // Secondary telemetry
+  final Color accentTertiary; // Tertiary / Warning
+  final Color accentSuccess; // System OK
+  final Color accentDanger; // Critical / Abort
+  final Color foreground; // High-contrast readout
+  final Color foregroundMuted; // Dim telemetry subtext
 
   const ChronosTokens({
     required this.name,
@@ -41,11 +40,11 @@ final class ChronosTokens {
     surfaceVariant: Color(0xFF1E1E2E),
     borderMuted: Color(0xFF313244),
     borderBright: Color(0xFFFF9C00),
-    accent: Color(0xFFFF9C00),          // Okuda Amber
+    accent: Color(0xFFFF9C00), // Okuda Amber
     accentSecondary: Color(0xFF9999FF), // LCARS Lilac
-    accentTertiary: Color(0xFFFF6644),  // Tactical Ochre
-    accentSuccess: Color(0xFF44CC88),   // Bio Green
-    accentDanger: Color(0xFFFF3344),    // Red Alert
+    accentTertiary: Color(0xFFFF6644), // Tactical Ochre
+    accentSuccess: Color(0xFF44CC88), // Bio Green
+    accentDanger: Color(0xFFFF3344), // Red Alert
     foreground: Color(0xFFFFFFFF),
     foregroundMuted: Color(0xFFA6ADC8),
   );
@@ -58,11 +57,11 @@ final class ChronosTokens {
     surfaceVariant: Color(0xFF2F354F),
     borderMuted: Color(0xFF414868),
     borderBright: Color(0xFF7AA2F7),
-    accent: Color(0xFF7AA2F7),          // Neon Blue
+    accent: Color(0xFF7AA2F7), // Neon Blue
     accentSecondary: Color(0xFFBB9AF7), // Cyber Purple
-    accentTertiary: Color(0xFF7DCFFF),  // Signal Cyan
-    accentSuccess: Color(0xFF9ECE6A),   // Lime Green
-    accentDanger: Color(0xFFF7768E),    // Neon Coral
+    accentTertiary: Color(0xFF7DCFFF), // Signal Cyan
+    accentSuccess: Color(0xFF9ECE6A), // Lime Green
+    accentDanger: Color(0xFFF7768E), // Neon Coral
     foreground: Color(0xFFC0CAF5),
     foregroundMuted: Color(0xFF565F89),
   );
@@ -70,17 +69,17 @@ final class ChronosTokens {
   // 3. Catppuccin Mocha (Minimalist Warm Pastel)
   static const catppuccinMocha = ChronosTokens(
     name: 'Catppuccin Mocha',
-    background: Color(0xFF1E1E2E),      // Base
-    surface: Color(0xFF181825),         // Mantle
-    surfaceVariant: Color(0xFF313244),  // Surface 0
-    borderMuted: Color(0xFF45475A),     // Surface 1
-    borderBright: Color(0xFFCBA6F7),    // Mauve
-    accent: Color(0xFFCBA6F7),          // Mauve
+    background: Color(0xFF1E1E2E), // Base
+    surface: Color(0xFF181825), // Mantle
+    surfaceVariant: Color(0xFF313244), // Surface 0
+    borderMuted: Color(0xFF45475A), // Surface 1
+    borderBright: Color(0xFFCBA6F7), // Mauve
+    accent: Color(0xFFCBA6F7), // Mauve
     accentSecondary: Color(0xFFFAB387), // Peach
-    accentTertiary: Color(0xFF89B4FA),  // Blue
-    accentSuccess: Color(0xFFA6E3A1),   // Green
-    accentDanger: Color(0xFFF38BA8),    // Red
-    foreground: Color(0xFFCDD6F4),      // Text
+    accentTertiary: Color(0xFF89B4FA), // Blue
+    accentSuccess: Color(0xFFA6E3A1), // Green
+    accentDanger: Color(0xFFF38BA8), // Red
+    foreground: Color(0xFFCDD6F4), // Text
     foregroundMuted: Color(0xFF6C7086), // Overlay 0
   );
 
@@ -92,11 +91,11 @@ final class ChronosTokens {
     surfaceVariant: Color(0xFF0E4351),
     borderMuted: Color(0xFF586E75),
     borderBright: Color(0xFF268BD2),
-    accent: Color(0xFF2AA198),          // Cyan
+    accent: Color(0xFF2AA198), // Cyan
     accentSecondary: Color(0xFFB58900), // Ochre
-    accentTertiary: Color(0xFF268BD2),  // Blue
-    accentSuccess: Color(0xFF859900),   // Green
-    accentDanger: Color(0xFFDC322F),    // Red
+    accentTertiary: Color(0xFF268BD2), // Blue
+    accentSuccess: Color(0xFF859900), // Green
+    accentDanger: Color(0xFFDC322F), // Red
     foreground: Color(0xFF839496),
     foregroundMuted: Color(0xFF586E75),
   );
@@ -109,11 +108,11 @@ final class ChronosTokens {
     surfaceVariant: Color(0xFF182B18),
     borderMuted: Color(0xFF234423),
     borderBright: Color(0xFF33FF33),
-    accent: Color(0xFF33FF33),          // Matrix Green
+    accent: Color(0xFF33FF33), // Matrix Green
     accentSecondary: Color(0xFFFFB000), // Amber Beam
-    accentTertiary: Color(0xFF33FFFF),  // Cyan Beam
-    accentSuccess: Color(0xFF33FF33),   // Green
-    accentDanger: Color(0xFFFF3333),    // CRT Red
+    accentTertiary: Color(0xFF33FFFF), // Cyan Beam
+    accentSuccess: Color(0xFF33FF33), // Green
+    accentDanger: Color(0xFFFF3333), // CRT Red
     foreground: Color(0xFF33FF33),
     foregroundMuted: Color(0xFF1B8A1B),
   );

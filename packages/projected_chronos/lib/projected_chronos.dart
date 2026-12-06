@@ -1,5 +1,3 @@
-library projected_chronos;
-
 export 'src/tokens/chronos_tokens.dart';
 export 'src/shapes/chronos_bracket_border.dart';
 export 'src/shapes/chronos_painter.dart';

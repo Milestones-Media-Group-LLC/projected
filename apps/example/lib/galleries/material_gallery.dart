@@ -11,7 +11,6 @@ class MaterialGallery extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           Text('Radios', style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 16),
           const _RadioGallery(),
@@ -20,7 +19,10 @@ class MaterialGallery extends StatelessWidget {
           const SizedBox(height: 16),
           const _ButtonGallery(),
           const SizedBox(height: 32),
-          Text('Text Fields', style: Theme.of(context).textTheme.headlineMedium),
+          Text(
+            'Text Fields',
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
           const SizedBox(height: 16),
           const _TextFieldGallery(),
           const SizedBox(height: 32),
@@ -70,10 +72,7 @@ class _SliderGalleryState extends State<_SliderGallery> {
         const SizedBox(height: 8),
         const SizedBox(
           width: 300,
-          child: M3Slider(
-            value: 0.5,
-            onChanged: null,
-          ),
+          child: M3Slider(value: 0.5, onChanged: null),
         ),
       ],
     );
@@ -114,17 +113,11 @@ class _CheckboxGalleryState extends State<_CheckboxGallery> {
         const SizedBox(height: 24),
         const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Row(
+        const Row(
           children: [
-            const M3Checkbox(
-              value: true,
-              onChanged: null,
-            ),
-            const SizedBox(width: 16),
-            const M3Checkbox(
-              value: false,
-              onChanged: null,
-            ),
+            M3Checkbox(value: true, onChanged: null),
+            SizedBox(width: 16),
+            M3Checkbox(value: false, onChanged: null),
           ],
         ),
       ],
@@ -166,17 +159,11 @@ class _SwitchGalleryState extends State<_SwitchGallery> {
         const SizedBox(height: 24),
         const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Row(
+        const Row(
           children: [
-            const M3Switch(
-              value: true,
-              onChanged: null,
-            ),
-            const SizedBox(width: 16),
-            const M3Switch(
-              value: false,
-              onChanged: null,
-            ),
+            M3Switch(value: true, onChanged: null),
+            SizedBox(width: 16),
+            M3Switch(value: false, onChanged: null),
           ],
         ),
       ],
@@ -197,14 +184,9 @@ class _ButtonGallery extends StatelessWidget {
           title: 'Filled',
           child: Column(
             children: [
-              M3Button.filled(
-                onPressed: () {},
-                child: const Text('Enabled'),
-              ),
+              M3Button.filled(onPressed: () {}, child: const Text('Enabled')),
               const SizedBox(height: 8),
-              M3Button.filled(
-                child: const Text('Disabled'),
-              ),
+              M3Button.filled(child: const Text('Disabled')),
             ],
           ),
         ),
@@ -212,14 +194,9 @@ class _ButtonGallery extends StatelessWidget {
           title: 'Tonal',
           child: Column(
             children: [
-              M3Button.tonal(
-                onPressed: () {},
-                child: const Text('Enabled'),
-              ),
+              M3Button.tonal(onPressed: () {}, child: const Text('Enabled')),
               const SizedBox(height: 8),
-              M3Button.tonal(
-                child: const Text('Disabled'),
-              ),
+              M3Button.tonal(child: const Text('Disabled')),
             ],
           ),
         ),
@@ -227,14 +204,9 @@ class _ButtonGallery extends StatelessWidget {
           title: 'Outlined',
           child: Column(
             children: [
-              M3Button.outlined(
-                onPressed: () {},
-                child: const Text('Enabled'),
-              ),
+              M3Button.outlined(onPressed: () {}, child: const Text('Enabled')),
               const SizedBox(height: 8),
-              M3Button.outlined(
-                child: const Text('Disabled'),
-              ),
+              M3Button.outlined(child: const Text('Disabled')),
             ],
           ),
         ),
@@ -242,14 +214,9 @@ class _ButtonGallery extends StatelessWidget {
           title: 'Elevated',
           child: Column(
             children: [
-              M3Button.elevated(
-                onPressed: () {},
-                child: const Text('Enabled'),
-              ),
+              M3Button.elevated(onPressed: () {}, child: const Text('Enabled')),
               const SizedBox(height: 8),
-              M3Button.elevated(
-                child: const Text('Disabled'),
-              ),
+              M3Button.elevated(child: const Text('Disabled')),
             ],
           ),
         ),
@@ -257,14 +224,9 @@ class _ButtonGallery extends StatelessWidget {
           title: 'Text',
           child: Column(
             children: [
-              M3Button.text(
-                onPressed: () {},
-                child: const Text('Enabled'),
-              ),
+              M3Button.text(onPressed: () {}, child: const Text('Enabled')),
               const SizedBox(height: 8),
-              M3Button.text(
-                child: const Text('Disabled'),
-              ),
+              M3Button.text(child: const Text('Disabled')),
             ],
           ),
         ),
@@ -283,20 +245,13 @@ class _TextFieldGallery extends StatelessWidget {
       children: [
         const Text('Filled', style: TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        M3TextField.filled(
-          placeholder: 'Enabled Text Field',
-        ),
+        M3TextField.filled(placeholder: 'Enabled Text Field'),
         const SizedBox(height: 8),
-        M3TextField.filled(
-          placeholder: 'Disabled Text Field',
-          enabled: false,
-        ),
+        M3TextField.filled(placeholder: 'Disabled Text Field', enabled: false),
         const SizedBox(height: 24),
         const Text('Outlined', style: TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        M3TextField.outlined(
-          placeholder: 'Enabled Text Field',
-        ),
+        M3TextField.outlined(placeholder: 'Enabled Text Field'),
         const SizedBox(height: 8),
         M3TextField.outlined(
           placeholder: 'Disabled Text Field',
@@ -311,10 +266,7 @@ class _GallerySection extends StatelessWidget {
   final String title;
   final Widget child;
 
-  const _GallerySection({
-    required this.title,
-    required this.child,
-  });
+  const _GallerySection({required this.title, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -371,19 +323,11 @@ class _RadioGalleryState extends State<_RadioGallery> {
         const SizedBox(height: 24),
         const Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Row(
+        const Row(
           children: [
-            const M3Radio<int>(
-              value: 1,
-              groupValue: 1,
-              onChanged: null,
-            ),
-            const SizedBox(width: 16),
-            const M3Radio<int>(
-              value: 2,
-              groupValue: 1,
-              onChanged: null,
-            ),
+            M3Radio<int>(value: 1, groupValue: 1, onChanged: null),
+            SizedBox(width: 16),
+            M3Radio<int>(value: 2, groupValue: 1, onChanged: null),
           ],
         ),
       ],

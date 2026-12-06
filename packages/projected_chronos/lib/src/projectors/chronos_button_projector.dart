@@ -3,7 +3,10 @@ import 'package:projected/projected.dart';
 import '../tokens/chronos_tokens.dart';
 import '../shapes/chronos_bracket_border.dart';
 
-SurfaceProjection projectChronosButton(ChronosTokens tokens, InteractionPhase phase) {
+SurfaceProjection projectChronosButton(
+  ChronosTokens tokens,
+  InteractionPhase phase,
+) {
   const TextStyle baseTextStyle = TextStyle(
     fontFamily: 'monospace',
     fontWeight: FontWeight.w600,
@@ -29,7 +32,9 @@ SurfaceProjection projectChronosButton(ChronosTokens tokens, InteractionPhase ph
       return SurfaceProjection(
         decoration: ShapeDecoration(
           color: Color.alphaBlend(
-            tokens.accent.withValues(alpha: 0.15), // ignore: deprecated_member_use
+            tokens.accent.withValues(
+              alpha: 0.15,
+            ), // ignore: deprecated_member_use
             tokens.surface,
           ),
           shape: const ChronosBracketBorder().copyWith(
@@ -72,13 +77,22 @@ SurfaceProjection projectChronosButton(ChronosTokens tokens, InteractionPhase ph
     case InteractionPhase.disabled:
       return SurfaceProjection(
         decoration: ShapeDecoration(
-          color: tokens.surface.withValues(alpha: 0.35), // ignore: deprecated_member_use
+          color: tokens.surface.withValues(
+            alpha: 0.35,
+          ), // ignore: deprecated_member_use
           shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderMuted.withValues(alpha: 0.35), width: 1.0), // ignore: deprecated_member_use
+            side: BorderSide(
+              color: tokens.borderMuted.withValues(alpha: 0.35),
+              width: 1.0,
+            ), // ignore: deprecated_member_use
           ),
         ),
-        textStyle: baseTextStyle.copyWith(color: tokens.foregroundMuted.withValues(alpha: 0.35)), // ignore: deprecated_member_use
-        contentColor: tokens.foregroundMuted.withValues(alpha: 0.35), // ignore: deprecated_member_use
+        textStyle: baseTextStyle.copyWith(
+          color: tokens.foregroundMuted.withValues(alpha: 0.35),
+        ), // ignore: deprecated_member_use
+        contentColor: tokens.foregroundMuted.withValues(
+          alpha: 0.35,
+        ), // ignore: deprecated_member_use
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
         scale: 1.0,
       );

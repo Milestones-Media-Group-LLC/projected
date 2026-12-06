@@ -3,8 +3,9 @@ import 'package:projected/projected.dart';
 import '../tokens/cupertino_tokens.dart';
 
 SurfaceProjection projectCupertinoSwitchTrackSelected(
-    CupertinoTokens tokens, InteractionPhase phase) {
-
+  CupertinoTokens tokens,
+  InteractionPhase phase,
+) {
   final color = switch (phase) {
     InteractionPhase.disabled => tokens.primary.withAlpha((255 * 0.38).round()),
     _ => tokens.primary,
@@ -21,10 +22,13 @@ SurfaceProjection projectCupertinoSwitchTrackSelected(
 }
 
 SurfaceProjection projectCupertinoSwitchTrackUnselected(
-    CupertinoTokens tokens, InteractionPhase phase) {
-
+  CupertinoTokens tokens,
+  InteractionPhase phase,
+) {
   final color = switch (phase) {
-    InteractionPhase.disabled => tokens.background.withAlpha((255 * 0.12).round()),
+    InteractionPhase.disabled => tokens.background.withAlpha(
+      (255 * 0.12).round(),
+    ),
     _ => const Color(0xFFE9E9EA), // Standard iOS default track color
   };
 
@@ -39,8 +43,9 @@ SurfaceProjection projectCupertinoSwitchTrackUnselected(
 }
 
 SurfaceProjection projectCupertinoSwitchThumb(
-    CupertinoTokens tokens, InteractionPhase phase) {
-
+  CupertinoTokens tokens,
+  InteractionPhase phase,
+) {
   return SurfaceProjection(
     decoration: BoxDecoration(
       color: const Color(0xFFFFFFFF),
