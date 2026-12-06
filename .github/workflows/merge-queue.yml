@@ -1,4 +1,4 @@
-name: "MMG Auto-Merge FIFO Queue & Rebaser"
+name: MMG Auto-Merge FIFO Queue & Rebaser
 
 on:
   issue_comment:
@@ -31,10 +31,10 @@ permissions:
   issues: write
   checks: read
   statuses: read
-  packages: read
 
 jobs:
   merge-queue:
+    name: FIFO Auto-Merge Queue & Rebaser
     if: >-
       github.event_name == 'workflow_dispatch' ||
       github.event_name == 'push' ||
@@ -42,8 +42,33 @@ jobs:
       (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'integration' && (github.event.action == 'auto_merge_enabled' || github.event.action == 'auto_merge_disabled' || (github.event.action == 'closed' && github.event.pull_request.merged == false))) ||
       (github.event_name == 'check_suite' && (github.event.check_suite.conclusion == 'failure' || github.event.check_suite.conclusion == 'timed_out' || github.event.check_suite.conclusion == 'startup_failure')) ||
       (github.event_name == 'issue_comment' && github.event.issue.pull_request && (contains(github.event.comment.body, '/rebase') || contains(github.event.comment.body, '@mmg-bot rebase')))
-    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-merge-queue.yml@integration
-    with:
-      base_branch: ${{ inputs.base_branch || 'integration' }}
-      pr_number: ${{ inputs.pr_number || '' }}
-    secrets: inherit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint queue synchronization token
+        id: sync_token
+        uses: Milestones-Media-Group-LLC/gitops/actions/mint-sync-token@integration
+        with:
+          merge_queue_app_id: ${{ secrets.MERGE_QUEUE_APP_ID }}
+          merge_queue_app_private_key: ${{ secrets.MERGE_QUEUE_APP_PRIVATE_KEY }}
+          monorepo_sync_app_id: ${{ secrets.MONOREPO_SYNC_APP_ID }}
+          monorepo_sync_app_private_key: ${{ secrets.MONOREPO_SYNC_APP_PRIVATE_KEY }}
+          merge_queue_token: ${{ secrets.MERGE_QUEUE_TOKEN }}
+          monorepo_sync_token: ${{ secrets.MONOREPO_SYNC_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Checkout repository with full history
+        uses: actions/checkout@v4
+        with:
+          token: ${{ steps.sync_token.outputs.token }}
+          fetch-depth: 0
+          ref: ${{ (github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository) && github.event.pull_request.head.ref || github.event.repository.default_branch }}
+
+      - name: Reconcile FIFO auto-merge queue and rebases
+        uses: Milestones-Media-Group-LLC/gitops/actions/merge-queue@integration
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          base_branch: ${{ inputs.base_branch || 'integration' }}
+          allowed_base_refs: "integration,main"
+          token_source: ${{ steps.sync_token.outputs.token_source }}
