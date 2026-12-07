@@ -10,6 +10,7 @@ environment:
 workspace:
   - packages/projected
   - packages/projected_chronos
+  - packages/projected_stadium
   - packages/projected_m3
   - packages/projected_cupertino
   - packages/projected_cli

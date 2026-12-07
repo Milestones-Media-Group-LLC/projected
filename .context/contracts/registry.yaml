@@ -23,6 +23,7 @@ contracts:
       - packages/projected_m3/lib/projected_m3.dart
       - packages/projected_cupertino/lib/projected_cupertino.dart
       - packages/projected_chronos/lib/projected_chronos.dart
+      - packages/projected_stadium/lib/projected_stadium.dart
     verification:
       - packages/projected/test/cached_projection_matrix_test.dart
       - packages/projected/test/generic_state_test.dart
@@ -67,6 +68,7 @@ contracts:
       - packages/projected/lib/src/components/projected_segmented_control.dart
     consumers:
       - packages/projected_chronos/lib/src/pack/chronos_theme_pack.dart
+      - packages/projected_stadium/lib/src/pack/stadium_theme_pack.dart
       - packages/projected_m3/lib/src/pack/m3_theme_pack.dart
       - packages/projected_cupertino/lib/src/pack/cupertino_theme_pack.dart
       - apps/example/lib/packs/neo_brutalist_pack.dart
@@ -74,6 +76,7 @@ contracts:
     verification:
       - packages/projected/test/projected_theme_pack_test.dart
       - packages/projected_chronos/test/chronos_theme_pack_test.dart
+      - packages/projected_stadium/test/stadium_theme_pack_test.dart
       - packages/projected_m3/test/m3_theme_pack_test.dart
       - packages/projected_cupertino/test/cupertino_theme_pack_test.dart
       - apps/example/test/widget_test.dart
@@ -189,6 +192,26 @@ contracts:
       - packages/projected_chronos/test/chronos_slider_test.dart
       - packages/projected_chronos/test/chronos_theme_pack_test.dart
       - packages/projected_chronos/test/chronos_tokens_test.dart
+
+  - id: stadium_sports_pack
+    authority:
+      - packages/projected_stadium/lib/projected_stadium.dart
+      - packages/projected_stadium/lib/src/tokens/stadium_tokens.dart
+      - packages/projected_stadium/lib/src/pack/stadium_slots.dart
+      - packages/projected_stadium/lib/src/pack/stadium_theme_pack.dart
+    implementation:
+      - packages/projected_stadium/lib/src/pack/stadium_pack_lookup.dart
+      - packages/projected_stadium/lib/src/projectors/stadium_projectors.dart
+      - packages/projected_stadium/lib/src/components/stadium_live_badge.dart
+      - packages/projected_stadium/lib/src/components/stadium_odk_selector.dart
+      - packages/projected_stadium/lib/src/components/stadium_play_tag_button.dart
+      - packages/projected_stadium/lib/src/components/stadium_scoreboard_strip.dart
+      - packages/projected_stadium/lib/src/components/stadium_tally_badge.dart
+    consumers:
+      - apps/example/lib/galleries/theme_pack_gallery.dart
+    verification:
+      - packages/projected_stadium/test/stadium_theme_pack_test.dart
+      - apps/example/test/widget_test.dart
 
   - id: w3c_token_cli
     authority:
