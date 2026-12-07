@@ -26,3 +26,25 @@ SurfaceProjection projectChronosPanel(
     padding: const EdgeInsets.all(16.0),
   );
 }
+
+SurfaceProjection projectChronosCard(
+  ChronosTokens tokens,
+  InteractionPhase phase,
+) {
+  const TextStyle cardTextStyle = TextStyle(
+    fontFamily: 'monospace',
+    fontWeight: FontWeight.normal,
+    fontSize: 13.0,
+  );
+
+  return SurfaceProjection(
+    decoration: BoxDecoration(
+      color: tokens.surface,
+      borderRadius: BorderRadius.circular(8.0),
+      border: Border.all(color: tokens.borderMuted, width: 1.0),
+    ),
+    textStyle: cardTextStyle.copyWith(color: tokens.foreground),
+    contentColor: tokens.foreground,
+    padding: const EdgeInsets.all(16.0),
+  );
+}

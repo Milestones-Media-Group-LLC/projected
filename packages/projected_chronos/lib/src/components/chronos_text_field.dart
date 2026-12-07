@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
 import '../cache/chronos_projection_matrix.dart';
+import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_text_field_projectors.dart';
 
@@ -10,7 +11,7 @@ class ChronosTextField extends StatefulWidget {
   final String? placeholder;
   final bool obscureText;
   final bool enabled;
-  final ChronosTokens tokens;
+  final ChronosTokens? tokens;
   final String? semanticLabel;
 
   const ChronosTextField({
@@ -20,7 +21,7 @@ class ChronosTextField extends StatefulWidget {
     this.placeholder,
     this.obscureText = false,
     this.enabled = true,
-    required this.tokens,
+    this.tokens,
     this.semanticLabel,
   });
 
@@ -99,8 +100,10 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final ChronosTokens effectiveTokens =
+        widget.tokens ?? ChronosThemeScope.of(context);
     final matrix = ChronosProjectionMatrix.compute(
-      widget.tokens,
+      effectiveTokens,
       projectChronosTextField,
       platformTarget: ProjectedPlatformScope.maybeOf(context),
     );
@@ -127,14 +130,14 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
           }
         },
         builder: (context, state, dispatch) {
-          final projection = matrix.project(widget.tokens, state);
+          final projection = matrix.project(effectiveTokens, state);
 
           Widget input = EditableText(
             controller: _effectiveController,
             focusNode: _effectiveFocusNode,
             style: projection.textStyle ?? const TextStyle(),
-            cursorColor: widget.tokens.accent,
-            backgroundCursorColor: widget.tokens.surface,
+            cursorColor: effectiveTokens.accent,
+            backgroundCursorColor: effectiveTokens.surface,
             obscureText: widget.obscureText,
             readOnly: !widget.enabled,
           );
@@ -147,7 +150,7 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
                   child: Text(
                     widget.placeholder!,
                     style: projection.textStyle?.copyWith(
-                      color: widget.tokens.foregroundMuted,
+                      color: effectiveTokens.foregroundMuted,
                     ),
                   ),
                 ),

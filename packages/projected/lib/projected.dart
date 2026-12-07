@@ -14,3 +14,4 @@ export 'src/projections/text_projection.dart';
 export 'src/state/standard_interaction_phase.dart';
 export 'src/intents/standard_intents.dart';
 export 'src/extensions/projector_pipeline.dart';
+export 'src/theme/projected_theme.dart';

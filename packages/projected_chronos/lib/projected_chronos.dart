@@ -1,14 +1,23 @@
 export 'src/tokens/chronos_tokens.dart';
+export 'src/theme/chronos_theme_scope.dart';
 export 'src/cache/chronos_projection_matrix.dart';
 export 'src/shapes/chronos_bracket_border.dart';
 export 'src/shapes/chronos_painter.dart';
+export 'src/projectors/chronos_badge_projector.dart';
 export 'src/projectors/chronos_button_projector.dart';
 export 'src/projectors/chronos_panel_projector.dart';
+export 'src/projectors/chronos_segmented_projectors.dart';
 export 'src/projectors/chronos_switch_projectors.dart';
-export 'src/components/chronos_switch.dart';
 export 'src/scaffolds/lcars_elbow_painter.dart';
 export 'src/scaffolds/lcars_scaffold.dart';
 export 'src/projectors/chronos_slider_projectors.dart';
+export 'src/components/chronos_badge.dart';
+export 'src/components/chronos_button.dart';
+export 'src/components/chronos_icon_button.dart';
+export 'src/components/chronos_panel.dart';
+export 'src/components/chronos_progress.dart';
+export 'src/components/chronos_segmented_control.dart';
+export 'src/components/chronos_switch.dart';
 export 'src/components/chronos_slider.dart';
 
 export 'src/projectors/chronos_radio_projectors.dart';

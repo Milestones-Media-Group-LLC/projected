@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
 import '../cache/chronos_projection_matrix.dart';
+import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_slider_projectors.dart';
 
@@ -9,13 +10,13 @@ class ChronosSlider extends StatelessWidget {
   final ValueChanged<double>? onChanged;
   final double min;
   final double max;
-  final ChronosTokens tokens;
+  final ChronosTokens? tokens;
   final String? semanticLabel;
 
   const ChronosSlider({
     super.key,
     required this.value,
-    required this.tokens,
+    this.tokens,
     this.onChanged,
     this.min = 0.0,
     this.max = 1.0,
@@ -25,16 +26,18 @@ class ChronosSlider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ChronosTokens effectiveTokens =
+        tokens ?? ChronosThemeScope.of(context);
     final activeMatrix = ChronosProjectionMatrix.compute(
-      tokens,
+      effectiveTokens,
       projectChronosSliderActiveTrack,
     );
     final inactiveMatrix = ChronosProjectionMatrix.compute(
-      tokens,
+      effectiveTokens,
       projectChronosSliderInactiveTrack,
     );
     final thumbMatrix = ChronosProjectionMatrix.compute(
-      tokens,
+      effectiveTokens,
       projectChronosSliderThumb,
     );
     final double fraction = (value - min) / (max - min);
@@ -57,9 +60,12 @@ class ChronosSlider extends StatelessWidget {
         stateResolver: (states) =>
             InteractionPhase.resolve(states, disabled: onChanged == null),
         builder: (context, state, dispatch) {
-          final activeProjection = activeMatrix.project(tokens, state);
-          final inactiveProjection = inactiveMatrix.project(tokens, state);
-          final thumbProjection = thumbMatrix.project(tokens, state);
+          final activeProjection = activeMatrix.project(effectiveTokens, state);
+          final inactiveProjection = inactiveMatrix.project(
+            effectiveTokens,
+            state,
+          );
+          final thumbProjection = thumbMatrix.project(effectiveTokens, state);
 
           return GestureDetector(
             behavior: HitTestBehavior.opaque,

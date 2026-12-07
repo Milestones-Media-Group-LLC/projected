@@ -1,25 +1,28 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
 import '../cache/chronos_projection_matrix.dart';
+import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_switch_projectors.dart';
 
 class ChronosSwitch extends StatelessWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;
-  final ChronosTokens tokens;
+  final ChronosTokens? tokens;
   final String? semanticLabel;
 
   const ChronosSwitch({
     super.key,
     required this.value,
     this.onChanged,
-    required this.tokens,
+    this.tokens,
     this.semanticLabel,
   });
 
   @override
   Widget build(BuildContext context) {
+    final ChronosTokens effectiveTokens =
+        tokens ?? ChronosThemeScope.of(context);
     final bool disableAnimations =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
@@ -31,8 +34,14 @@ class ChronosSwitch extends StatelessWidget {
         ? projectChronosSwitchThumbSelected
         : projectChronosSwitchThumbUnselected;
 
-    final trackMatrix = ChronosProjectionMatrix.compute(tokens, trackProjector);
-    final thumbMatrix = ChronosProjectionMatrix.compute(tokens, thumbProjector);
+    final trackMatrix = ChronosProjectionMatrix.compute(
+      effectiveTokens,
+      trackProjector,
+    );
+    final thumbMatrix = ChronosProjectionMatrix.compute(
+      effectiveTokens,
+      thumbProjector,
+    );
 
     return Semantics(
       container: true,
@@ -46,8 +55,8 @@ class ChronosSwitch extends StatelessWidget {
           if (intent is TapIntent) onChanged?.call(!value);
         },
         builder: (context, state, dispatch) {
-          final trackProjection = trackMatrix.project(tokens, state);
-          final thumbProjection = thumbMatrix.project(tokens, state);
+          final trackProjection = trackMatrix.project(effectiveTokens, state);
+          final thumbProjection = thumbMatrix.project(effectiveTokens, state);
 
           return ProjectedSurface(
             projection: trackProjection,

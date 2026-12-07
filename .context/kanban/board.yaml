@@ -242,47 +242,98 @@ tasks:
       - working_directory: "."
         command: "verify_context.py --root . && release_tagger.py verify-versions --root . && git diff --check"
         result: "pass (3 YAML + 15 Markdown validated; all 8 manifests aligned at 0.1.0; whitespace clean)"
+      - working_directory: "."
+        command: "gh pr view 49 --json state,mergeCommit"
+        result: "pass (MERGED into integration at 3eea35a)"
     blockers: []
-    next_action: "Review and merge PROJ-003 PR into integration; then begin PROJ-004."
 
   - id: PROJ-004
-    title: Chronos suite parity (ChronosButton, ChronosPanel, ChronosTheme) and gallery upgrade
-    status: BACKLOG
-    owner: unassigned
+    title: "ProjectedTheme, ChronosThemeScope, Chronos migration components (Button, IconButton, Panel, Badge, Segmented, Progress), and gallery upgrade"
+    status: REVIEW
+    owner: antigravity
     depends_on:
       - PROJ-003
     scope:
+      - packages/projected/lib/projected.dart
+      - packages/projected/lib/src/theme/projected_theme.dart
+      - packages/projected/test/projected_theme_test.dart
       - packages/projected_chronos/lib/projected_chronos.dart
-      - packages/projected_chronos/lib/src/tokens/chronos_tokens.dart
+      - packages/projected_chronos/lib/src/theme/chronos_theme_scope.dart
+      - packages/projected_chronos/lib/src/components/chronos_switch.dart
+      - packages/projected_chronos/lib/src/components/chronos_checkbox.dart
+      - packages/projected_chronos/lib/src/components/chronos_radio.dart
+      - packages/projected_chronos/lib/src/components/chronos_slider.dart
+      - packages/projected_chronos/lib/src/components/chronos_text_field.dart
+      - packages/projected_chronos/lib/src/scaffolds/lcars_scaffold.dart
       - packages/projected_chronos/lib/src/projectors/chronos_button_projector.dart
       - packages/projected_chronos/lib/src/projectors/chronos_panel_projector.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_badge_projector.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_segmented_projectors.dart
+      - packages/projected_chronos/lib/src/components/chronos_button.dart
+      - packages/projected_chronos/lib/src/components/chronos_icon_button.dart
+      - packages/projected_chronos/lib/src/components/chronos_panel.dart
+      - packages/projected_chronos/lib/src/components/chronos_badge.dart
+      - packages/projected_chronos/lib/src/components/chronos_segmented_control.dart
+      - packages/projected_chronos/lib/src/components/chronos_progress.dart
+      - packages/projected_chronos/test/chronos_components_test.dart
       - apps/example/lib/main.dart
       - apps/example/lib/galleries/chronos_gallery.dart
+      - apps/example/test/widget_test.dart
+      - .context/contracts/registry.yaml
+      - .context/graph/knowledge_graph.yaml
+      - .context/kanban/board.yaml
     acceptance_criteria:
-      - "`ChronosTheme` `InheritedWidget` provides default `ChronosTokens` across all Chronos components"
-      - "Exported `ChronosButton` and `ChronosPanel` components replace private wrappers in `apps/example/lib/galleries/chronos_gallery.dart`"
-      - "Example gallery exposes a live 5-preset Chronos theme switcher and `PlatformTarget` modality toggle"
-    verification: []
+      - "`ProjectedTheme<TTokens>` (`InheritedWidget`) provides generic token resolution in `projected` without Material/Cupertino coupling"
+      - "`ChronosThemeScope` provides default `ChronosTokens` (falling back to `ChronosTokens.lcars`) across all existing and new Chronos components"
+      - "Pure Chronos migration primitives (`ChronosButton`, `ChronosIconButton`, `ChronosPanel`, `ChronosBadge`, `ChronosSegmentedControl`, `ChronosProgress`) satisfy `INV-02` and `apps/example` removes private Chronos wrappers in favor of exported components, a 5-preset switcher, and `ProjectedPlatformScope` modality toggle"
+    verification:
+      - working_directory: "."
+        command: "dart run melos run format:check && dart analyze --fatal-infos && dart run melos run lint:invariants && dart run melos run test"
+        result: "pass (121 files formatted; 0 analyzer issues; INV-01..INV-05 pass; 8/8 projected_cli, 2/2 example, 37/37 projected, 25/25 projected_chronos, 18/18 projected_cupertino, 46/46 projected_m3)"
+      - working_directory: "apps/example"
+        command: "flutter build web"
+        result: "pass (Built build/web; Wasm dry run succeeded)"
+      - working_directory: "."
+        command: "verify_context.py --root . && release_tagger.py verify-versions --root . && git diff --check"
+        result: "pass (3 YAML + 15 Markdown validated; all 8 manifests aligned at 0.1.0; whitespace clean)"
     blockers: []
+    next_action: "Review and merge PROJ-004 PR into integration; then begin PROJ-005."
 
   - id: PROJ-005
-    title: Complete projected_cli W3C alias compiler/templates and automate INV-06..INV-08 linting
+    title: "Production TextField ergonomics, 5-tier WindowClass breakpoints, and automated INV-06..INV-08 linting"
     status: BACKLOG
     owner: unassigned
     depends_on:
       - PROJ-004
     scope:
-      - packages/projected_cli/bin/projected.dart
-      - packages/projected_cli/lib/projected_cli.dart
-      - packages/projected_cli/lib/src/generator/token_parser.dart
-      - packages/projected_cli/lib/src/generator/token_emitter.dart
-      - packages/projected_cli/test/cli_test.dart
-      - packages/projected_cli/test/token_compiler_test.dart
+      - packages/projected/lib/src/platform/platform_capabilities.dart
+      - packages/projected/lib/src/platform/platform_target.dart
+      - packages/projected_chronos/lib/src/components/chronos_text_field.dart
+      - packages/projected_m3/lib/src/components/m3_text_field.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_text_field.dart
       - tool/lint_invariants.dart
       - .context/standards/invariants.md
     acceptance_criteria:
-      - "`projected import` reads `projected.yaml` defaults, resolves W3C DTCG `{group.token}` aliases with cycle detection, and emits `@immutable` typed token classes"
-      - "`projected add` scaffolds analyzer-clean `InteractiveBoundary` + `ProjectedSurface` templates (`button`, `card`, `surface`, `switch`, `text_field`)"
-      - "`tool/lint_invariants.dart` enforces `INV-06..INV-08` in addition to `INV-01..INV-05`"
+      - "5-tier `WindowClass` breakpoints match RIVET (`compact`/`medium`/`expanded`/`large`/`extraLarge`) across `PlatformTarget` and `ProjectedPlatformScope`"
+      - "`ChronosTextField`, `M3TextField`, and `CupertinoProjectedTextField` expose production ergonomics (`obscureText`, `enabled`, `readOnly`, `maxLines`, `keyboardType`, `onSubmitted`, label/error slots)"
+      - "`tool/lint_invariants.dart` enforces `INV-06..INV-08` in addition to `INV-01..INV-05`; duplicated W3C DTCG token compiler expansion in `projected_cli` is dropped in favor of `flutter_mfe`'s `design_tokens_core` while keeping `projected` standalone"
+    verification: []
+    blockers: []
+
+  - id: PROJ-006
+    title: "Dogfood migration proof: adopt projected + projected_chronos in dna_ui and rivet_ui stadium primitives"
+    status: BACKLOG
+    owner: unassigned
+    depends_on:
+      - PROJ-005
+    scope:
+      - packages/projected/lib/projected.dart
+      - packages/projected_chronos/lib/projected_chronos.dart
+      - .context/contracts/registry.yaml
+      - .context/kanban/board.yaml
+    acceptance_criteria:
+      - "`dna_ui` (DNAOS) consumes `projected` + `projected_chronos` tokens/scopes without importing `flutter_mfe`"
+      - "`rivet_ui` stadium and workstation primitives map onto `ProjectedTheme`, `ProjectedPlatformScope`, and Chronos projectors/components cleanly"
+      - "Any API gaps surfaced by dogfooding `dna_ui` and `rivet_ui` are fed back into `projected` and `projected_chronos` contracts without breaking standalone or `flutter_mfe`-paired usage"
     verification: []
     blockers: []
