@@ -18,6 +18,7 @@ contracts:
       - packages/projected/lib/src/extensions/projector_pipeline.dart
       - packages/projected/lib/src/primitives/projected_surface.dart
       - packages/projected/lib/src/primitives/projected_surface_painter.dart
+      - packages/projected/lib/src/theme/projected_theme.dart
     consumers:
       - packages/projected_m3/lib/projected_m3.dart
       - packages/projected_cupertino/lib/projected_cupertino.dart
@@ -28,6 +29,7 @@ contracts:
       - packages/projected/test/interactive_boundary_test.dart
       - packages/projected/test/projected_surface_painter_test.dart
       - packages/projected/test/projected_surface_test.dart
+      - packages/projected/test/projected_theme_test.dart
       - packages/projected/test/projector_pipeline_test.dart
 
   - id: platform_target_topology
@@ -109,27 +111,37 @@ contracts:
     authority:
       - packages/projected_chronos/lib/projected_chronos.dart
       - packages/projected_chronos/lib/src/tokens/chronos_tokens.dart
+      - packages/projected_chronos/lib/src/theme/chronos_theme_scope.dart
       - packages/projected_chronos/lib/src/cache/chronos_projection_matrix.dart
       - packages/projected_chronos/lib/src/shapes/chronos_bracket_border.dart
       - packages/projected_chronos/lib/src/scaffolds/lcars_scaffold.dart
     implementation:
       - packages/projected_chronos/lib/src/shapes/chronos_painter.dart
       - packages/projected_chronos/lib/src/scaffolds/lcars_elbow_painter.dart
+      - packages/projected_chronos/lib/src/components/chronos_badge.dart
+      - packages/projected_chronos/lib/src/components/chronos_button.dart
       - packages/projected_chronos/lib/src/components/chronos_checkbox.dart
+      - packages/projected_chronos/lib/src/components/chronos_icon_button.dart
+      - packages/projected_chronos/lib/src/components/chronos_panel.dart
+      - packages/projected_chronos/lib/src/components/chronos_progress.dart
       - packages/projected_chronos/lib/src/components/chronos_radio.dart
+      - packages/projected_chronos/lib/src/components/chronos_segmented_control.dart
       - packages/projected_chronos/lib/src/components/chronos_slider.dart
       - packages/projected_chronos/lib/src/components/chronos_switch.dart
       - packages/projected_chronos/lib/src/components/chronos_text_field.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_badge_projector.dart
       - packages/projected_chronos/lib/src/projectors/chronos_button_projector.dart
       - packages/projected_chronos/lib/src/projectors/chronos_checkbox_projectors.dart
       - packages/projected_chronos/lib/src/projectors/chronos_panel_projector.dart
       - packages/projected_chronos/lib/src/projectors/chronos_radio_projectors.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_segmented_projectors.dart
       - packages/projected_chronos/lib/src/projectors/chronos_slider_projectors.dart
       - packages/projected_chronos/lib/src/projectors/chronos_switch_projectors.dart
       - packages/projected_chronos/lib/src/projectors/chronos_text_field_projectors.dart
     consumers:
       - apps/example/lib/galleries/chronos_gallery.dart
     verification:
+      - packages/projected_chronos/test/chronos_components_test.dart
       - packages/projected_chronos/test/chronos_controls_test.dart
       - packages/projected_chronos/test/chronos_panel_projector_test.dart
       - packages/projected_chronos/test/chronos_projection_matrix_test.dart

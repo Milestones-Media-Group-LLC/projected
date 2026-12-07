@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
 import '../cache/chronos_projection_matrix.dart';
+import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_radio_projectors.dart';
 
@@ -8,7 +9,7 @@ class ChronosRadio<T> extends StatelessWidget {
   final T value;
   final T? groupValue;
   final ValueChanged<T?>? onChanged;
-  final ChronosTokens tokens;
+  final ChronosTokens? tokens;
   final String? semanticLabel;
 
   const ChronosRadio({
@@ -16,7 +17,7 @@ class ChronosRadio<T> extends StatelessWidget {
     required this.value,
     required this.groupValue,
     required this.onChanged,
-    required this.tokens,
+    this.tokens,
     this.semanticLabel,
   });
 
@@ -24,13 +25,15 @@ class ChronosRadio<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ChronosTokens effectiveTokens =
+        tokens ?? ChronosThemeScope.of(context);
     final bool disableAnimations =
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
     final projector = _selected
         ? projectChronosRadioSelected
         : projectChronosRadioUnselected;
-    final matrix = ChronosProjectionMatrix.compute(tokens, projector);
+    final matrix = ChronosProjectionMatrix.compute(effectiveTokens, projector);
 
     return Semantics(
       container: true,
@@ -45,7 +48,7 @@ class ChronosRadio<T> extends StatelessWidget {
           if (intent is TapIntent && !_selected) onChanged?.call(value);
         },
         builder: (context, state, dispatch) {
-          final projection = matrix.project(tokens, state);
+          final projection = matrix.project(effectiveTokens, state);
 
           return ProjectedSurface(
             projection: projection,
