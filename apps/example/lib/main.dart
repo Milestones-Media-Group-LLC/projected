@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 import 'galleries/material_gallery.dart';
 import 'galleries/cupertino_gallery.dart';
 import 'galleries/chronos_gallery.dart';
+import 'galleries/theme_pack_gallery.dart';
 
 void main() {
   runApp(const GalleryApp());
@@ -99,6 +100,7 @@ class _GalleryAppState extends State<GalleryApp> {
                         'Projected M3 Gallery',
                         'Projected Cupertino Gallery',
                         'Projected Chronos Gallery',
+                        'Projected Theme Packs',
                       ][_currentIndex],
                     ),
                     actions: <Widget>[
@@ -126,10 +128,12 @@ class _GalleryAppState extends State<GalleryApp> {
                     inputModality: _inputModality,
                     onToggleInputModality: _toggleInputModality,
                   ),
+                  ThemePackGallery(isDark: _isDark),
                 ],
               ),
             ),
             bottomNavigationBar: BottomNavigationBar(
+              type: BottomNavigationBarType.fixed,
               currentIndex: _currentIndex,
               onTap: _onTabTapped,
               items: const <BottomNavigationBarItem>[
@@ -144,6 +148,10 @@ class _GalleryAppState extends State<GalleryApp> {
                 BottomNavigationBarItem(
                   icon: Icon(Icons.watch),
                   label: 'Chronos',
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.palette),
+                  label: 'Packs',
                 ),
               ],
             ),

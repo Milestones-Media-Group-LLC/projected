@@ -20,6 +20,8 @@ dependencies:
     path: ../../packages/projected_cupertino
   projected_m3:
     path: ../../packages/projected_m3
+  projected_stadium:
+    path: ../../packages/projected_stadium
 
 dev_dependencies:
   flutter_test:

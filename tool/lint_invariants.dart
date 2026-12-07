@@ -17,9 +17,20 @@ void main() {
     violations: violations,
   );
 
-  // INV-02: Pure Chronos (`packages/projected_chronos/lib/`) must not import material or cupertino.
+  // INV-02: Pure Chronos & Stadium (`packages/projected_chronos/lib/`, `packages/projected_stadium/lib/`) must not import material or cupertino.
   _scanImports(
     Directory('${root.path}/packages/projected_chronos/lib'),
+    forbidden: const [
+      'package:flutter/material.dart',
+      'package:flutter/cupertino.dart',
+      'package:material_ui/',
+      'package:cupertino_ui/',
+    ],
+    ruleId: 'INV-02',
+    violations: violations,
+  );
+  _scanImports(
+    Directory('${root.path}/packages/projected_stadium/lib'),
     forbidden: const [
       'package:flutter/material.dart',
       'package:flutter/cupertino.dart',
@@ -44,25 +55,44 @@ void main() {
     violations: violations,
   );
 
-  // INV-04: Suite isolation across projected_m3, projected_cupertino, and projected_chronos.
+  // INV-04: Suite isolation across projected_m3, projected_cupertino, projected_chronos, and projected_stadium.
   _scanImports(
     Directory('${root.path}/packages/projected_m3/lib'),
     forbidden: const [
       'package:projected_cupertino/',
       'package:projected_chronos/',
+      'package:projected_stadium/',
     ],
     ruleId: 'INV-04',
     violations: violations,
   );
   _scanImports(
     Directory('${root.path}/packages/projected_cupertino/lib'),
-    forbidden: const ['package:projected_m3/', 'package:projected_chronos/'],
+    forbidden: const [
+      'package:projected_m3/',
+      'package:projected_chronos/',
+      'package:projected_stadium/',
+    ],
     ruleId: 'INV-04',
     violations: violations,
   );
   _scanImports(
     Directory('${root.path}/packages/projected_chronos/lib'),
-    forbidden: const ['package:projected_m3/', 'package:projected_cupertino/'],
+    forbidden: const [
+      'package:projected_m3/',
+      'package:projected_cupertino/',
+      'package:projected_stadium/',
+    ],
+    ruleId: 'INV-04',
+    violations: violations,
+  );
+  _scanImports(
+    Directory('${root.path}/packages/projected_stadium/lib'),
+    forbidden: const [
+      'package:projected_m3/',
+      'package:projected_cupertino/',
+      'package:projected_chronos/',
+    ],
     ruleId: 'INV-04',
     violations: violations,
   );

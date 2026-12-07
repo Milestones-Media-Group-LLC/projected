@@ -148,4 +148,66 @@ void main() {
       },
     );
   });
+
+  group('create-pack command', () {
+    test('scaffolds custom theme pack files and respects --force guard', () {
+      final result = runCli(['create-pack', 'arcade_ops', '-o', 'lib/packs']);
+      expect(result.exitCode, equals(0));
+      expect(result.stdout, contains('Theme pack arcade_ops created at'));
+
+      final packDir = Directory(
+        p.join(tempDir.path, 'lib/packs', 'arcade_ops'),
+      );
+      expect(packDir.existsSync(), isTrue);
+      expect(
+        File(p.join(packDir.path, 'arcade_ops_tokens.dart')).existsSync(),
+        isTrue,
+      );
+      expect(
+        File(p.join(packDir.path, 'arcade_ops_projectors.dart')).existsSync(),
+        isTrue,
+      );
+      expect(
+        File(p.join(packDir.path, 'arcade_ops_theme_pack.dart')).existsSync(),
+        isTrue,
+      );
+      expect(
+        File(p.join(packDir.path, 'arcade_ops.dart')).existsSync(),
+        isTrue,
+      );
+
+      final secondAttempt = runCli([
+        'create-pack',
+        'arcade_ops',
+        '-o',
+        'lib/packs',
+      ]);
+      expect(secondAttempt.exitCode, equals(73));
+      expect(secondAttempt.stderr, contains('--force'));
+
+      final forcedAttempt = runCli([
+        'create-pack',
+        'arcade_ops',
+        '-o',
+        'lib/packs',
+        '--force',
+      ]);
+      expect(forcedAttempt.exitCode, equals(0));
+    });
+
+    test(
+      'rejects missing, invalid, and path-traversal pack names with exit code 64',
+      () {
+        final missing = runCli(['create-pack']);
+        expect(missing.exitCode, equals(64));
+        expect(missing.stderr, contains('Please specify a theme pack name'));
+
+        for (final badName in ['../escape', 'foo/bar', r'foo\bar', 'BadPack']) {
+          final bad = runCli(['create-pack', badName, '-o', 'lib/packs']);
+          expect(bad.exitCode, equals(64));
+          expect(bad.stderr, contains('Invalid pack name'));
+        }
+      },
+    );
+  });
 }

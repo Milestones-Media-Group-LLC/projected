@@ -296,15 +296,130 @@ tasks:
       - working_directory: "."
         command: "verify_context.py --root . && release_tagger.py verify-versions --root . && git diff --check"
         result: "pass (3 YAML + 15 Markdown validated; all 8 manifests aligned at 0.1.0; whitespace clean)"
+      - working_directory: "."
+        command: "gh pr view 50 --json state,mergeCommit"
+        result: "pass (MERGED into integration at ea51ee4)"
     blockers: []
-    next_action: "Review and merge PROJ-004 PR into integration; then begin PROJ-005."
 
   - id: PROJ-005
+    title: "Custom Projected Theme Packs: open slot/part registry, fallback inheritance, pack-agnostic Projected* primitives, suite adapters, and CLI scaffolder"
+    status: REVIEW
+    owner: antigravity
+    depends_on:
+      - PROJ-004
+    scope:
+      - packages/projected/lib/projected.dart
+      - packages/projected/lib/src/projections/surface_projection.dart
+      - packages/projected/lib/src/primitives/projected_surface.dart
+      - packages/projected/lib/src/extensions/projector_pipeline.dart
+      - packages/projected/lib/src/pack/projected_slot.dart
+      - packages/projected/lib/src/pack/projected_pack_policy.dart
+      - packages/projected/lib/src/pack/projected_theme_pack.dart
+      - packages/projected/lib/src/pack/projected_theme_pack_scope.dart
+      - packages/projected/lib/src/components/projected_button.dart
+      - packages/projected/lib/src/components/projected_icon_button.dart
+      - packages/projected/lib/src/components/projected_panel.dart
+      - packages/projected/lib/src/components/projected_badge.dart
+      - packages/projected/lib/src/components/projected_switch.dart
+      - packages/projected/lib/src/components/projected_checkbox.dart
+      - packages/projected/lib/src/components/projected_radio.dart
+      - packages/projected/lib/src/components/projected_segmented_control.dart
+      - packages/projected/test/projected_surface_test.dart
+      - packages/projected/test/projected_theme_pack_test.dart
+      - packages/projected_chronos/lib/projected_chronos.dart
+      - packages/projected_chronos/lib/src/pack/chronos_theme_pack.dart
+      - packages/projected_chronos/test/chronos_theme_pack_test.dart
+      - packages/projected_m3/lib/projected_m3.dart
+      - packages/projected_m3/lib/src/pack/m3_theme_pack.dart
+      - packages/projected_m3/test/m3_theme_pack_test.dart
+      - packages/projected_cupertino/lib/projected_cupertino.dart
+      - packages/projected_cupertino/lib/src/pack/cupertino_theme_pack.dart
+      - packages/projected_cupertino/test/cupertino_theme_pack_test.dart
+      - packages/projected_cli/bin/projected.dart
+      - packages/projected_cli/lib/projected_cli.dart
+      - packages/projected_cli/lib/src/generator/pack_scaffold_emitter.dart
+      - packages/projected_cli/test/cli_test.dart
+      - packages/projected_cli/test/pack_scaffold_test.dart
+      - apps/example/lib/main.dart
+      - apps/example/lib/packs/neo_brutalist_pack.dart
+      - apps/example/lib/galleries/theme_pack_gallery.dart
+      - apps/example/test/widget_test.dart
+      - .context/contracts/registry.yaml
+      - .context/graph/knowledge_graph.yaml
+      - .context/kanban/board.yaml
+    acceptance_criteria:
+      - "`ProjectedThemePack.define` / `.customize` / `ProjectedThemePackScope` let users bring custom `TTokens`, custom `ProjectedSlot<TState>` slots, custom `ProjectedParts.*` chrome/indicator builders, motion/platform policies, and heterogeneous fallback packs"
+      - "Pack-agnostic `ProjectedButton`, `ProjectedIconButton`, `ProjectedPanel`, `ProjectedBadge`, `ProjectedSwitch`, `ProjectedCheckbox`, `ProjectedRadio`, and `ProjectedSegmentedControl` hot-swap live across `chronosThemePack`, `m3ThemePack`, `cupertinoThemePack`, and user-defined packs (`Neo-Brutalist` & forked overrides in `apps/example`)"
+      - "`projected create-pack <name>` scaffolds a formatted, analyzer-clean custom theme pack directory (`*_tokens.dart`, `*_projectors.dart`, `*_theme_pack.dart`, barrel) while maintaining strict `INV-01..INV-05` isolation"
+    verification:
+      - working_directory: "."
+        command: "dart run melos run format:check && dart analyze --fatal-infos && dart run melos run lint:invariants && dart run melos run test"
+        result: "pass (144 files formatted; 0 analyzer issues; INV-01..INV-05 pass; 12/12 projected_cli, 3/3 example, 45/45 projected, 27/27 projected_chronos, 20/20 projected_cupertino, 48/48 projected_m3)"
+      - working_directory: "apps/example"
+        command: "flutter build web"
+        result: "pass (Built build/web; Wasm dry run succeeded)"
+      - working_directory: "."
+        command: "dart run packages/projected_cli/bin/projected.dart create-pack smoke_pack && flutter analyze --fatal-infos (temporary .scratch/pack_check)"
+        result: "pass (4 generated files; No issues found!)"
+      - working_directory: "."
+        command: "verify_context.py --root . && release_tagger.py verify-versions --root . && git diff --check"
+        result: "pass (3 YAML + 15 Markdown validated; all 8 manifests aligned at 0.1.0; whitespace clean)"
+    blockers: []
+    next_action: "Review and merge PROJ-005 PR into integration; then begin PROJ-006."
+
+  - id: PROJ-006
+    title: "Create first-party pure-Flutter sports-focused theme pack (projected_stadium) for RIVET & DNA OS"
+    status: REVIEW
+    owner: primary_agent
+    depends_on:
+      - PROJ-005
+    scope:
+      - pubspec.yaml
+      - tool/lint_invariants.dart
+      - packages/projected_stadium/pubspec.yaml
+      - packages/projected_stadium/lib/projected_stadium.dart
+      - packages/projected_stadium/lib/src/tokens/stadium_tokens.dart
+      - packages/projected_stadium/lib/src/pack/stadium_slots.dart
+      - packages/projected_stadium/lib/src/pack/stadium_pack_lookup.dart
+      - packages/projected_stadium/lib/src/pack/stadium_theme_pack.dart
+      - packages/projected_stadium/lib/src/projectors/stadium_projectors.dart
+      - packages/projected_stadium/lib/src/components/stadium_live_badge.dart
+      - packages/projected_stadium/lib/src/components/stadium_odk_selector.dart
+      - packages/projected_stadium/lib/src/components/stadium_play_tag_button.dart
+      - packages/projected_stadium/lib/src/components/stadium_scoreboard_strip.dart
+      - packages/projected_stadium/lib/src/components/stadium_tally_badge.dart
+      - packages/projected_stadium/test/stadium_theme_pack_test.dart
+      - apps/example/pubspec.yaml
+      - apps/example/lib/galleries/theme_pack_gallery.dart
+      - apps/example/test/widget_test.dart
+      - .context/standards/invariants.md
+      - .context/system/architecture.md
+      - .context/contracts/registry.yaml
+      - .context/graph/knowledge_graph.yaml
+      - .context/kanban/board.yaml
+    acceptance_criteria:
+      - "Dedicated pure-Flutter `packages/projected_stadium` package with 4 lighting presets (`nightStadium`, `sunlightSideline`, `filmRoom`, `pressBox`) and WCAG auto-contrasting `StadiumTokens.withTeamColors(...)` without Material or Cupertino imports (`INV-02`, `INV-04`)"
+      - "`stadiumThemePack` / `stadiumThemePackPreset` register all standard `ProjectedSlots.*`, custom broadcast `ProjectedParts.*` (`panelFrame`, `switchLayout`, `checkboxIndicator`, `radioIndicator`), `stadiumPlatformAdapter`, `StadiumPackExtension`, and sports `StadiumSlots.*` with full equality and O(1) cache hits"
+      - "Five exported sports HUD widgets (`StadiumLiveBadge`, `StadiumOdkSelector`, `StadiumPlayTagButton`, `StadiumScoreboardStrip`, `StadiumTallyBadge`) enforce semantics, keyboard activation, >=48dp sideline touch targets, responsive ticker layout, and live preset hot-swapping in `apps/example`"
+    verification:
+      - working_directory: "."
+        command: "dart run melos run format:check && dart analyze --fatal-infos && dart run melos run lint:invariants && dart run melos run test"
+        result: "pass (156 files formatted; 0 analyzer issues; INV-01..INV-05 pass; 12/12 projected_cli, 3/3 example, 45/45 projected, 27/27 projected_chronos, 20/20 projected_cupertino, 48/48 projected_m3, 9/9 projected_stadium)"
+      - working_directory: "apps/example"
+        command: "flutter build web"
+        result: "pass (Built build/web; Wasm dry run succeeded)"
+      - working_directory: "."
+        command: "verify_context.py --root . && release_tagger.py verify-versions --root . && git diff --check"
+        result: "pass (3 YAML + 15 Markdown validated; all 9 manifests aligned at 0.1.0; whitespace clean)"
+    blockers: []
+    next_action: "Review and merge PROJ-005 PR #53, then merge PROJ-006 PR into integration before starting PROJ-007."
+
+  - id: PROJ-007
     title: "Production TextField ergonomics, 5-tier WindowClass breakpoints, and automated INV-06..INV-08 linting"
     status: BACKLOG
     owner: unassigned
     depends_on:
-      - PROJ-004
+      - PROJ-006
     scope:
       - packages/projected/lib/src/platform/platform_capabilities.dart
       - packages/projected/lib/src/platform/platform_target.dart
@@ -320,20 +435,21 @@ tasks:
     verification: []
     blockers: []
 
-  - id: PROJ-006
-    title: "Dogfood migration proof: adopt projected + projected_chronos in dna_ui and rivet_ui stadium primitives"
+  - id: PROJ-008
+    title: "Dogfood migration proof: adopt projected + ProjectedThemePack + projected_stadium + projected_chronos in dna_ui and rivet_ui stadium primitives"
     status: BACKLOG
     owner: unassigned
     depends_on:
-      - PROJ-005
+      - PROJ-007
     scope:
       - packages/projected/lib/projected.dart
+      - packages/projected_stadium/lib/projected_stadium.dart
       - packages/projected_chronos/lib/projected_chronos.dart
       - .context/contracts/registry.yaml
       - .context/kanban/board.yaml
     acceptance_criteria:
-      - "`dna_ui` (DNAOS) consumes `projected` + `projected_chronos` tokens/scopes without importing `flutter_mfe`"
-      - "`rivet_ui` stadium and workstation primitives map onto `ProjectedTheme`, `ProjectedPlatformScope`, and Chronos projectors/components cleanly"
-      - "Any API gaps surfaced by dogfooding `dna_ui` and `rivet_ui` are fed back into `projected` and `projected_chronos` contracts without breaking standalone or `flutter_mfe`-paired usage"
+      - "`dna_ui` (DNAOS) consumes `projected` + `projected_stadium` (`filmRoom` / custom `DnaThemePack`) without importing `flutter_mfe`"
+      - "`rivet_ui` stadium and workstation primitives map onto `ProjectedThemePack`, `ProjectedPlatformScope`, `projected_stadium` (`nightStadium` / `sunlightSideline`), and Chronos projectors/components cleanly"
+      - "Any API gaps surfaced by dogfooding `dna_ui` and `rivet_ui` are fed back into `projected`, `projected_stadium`, and `projected_chronos` contracts without breaking standalone or `flutter_mfe`-paired usage"
     verification: []
     blockers: []
