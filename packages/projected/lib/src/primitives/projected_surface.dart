@@ -48,12 +48,18 @@ class ProjectedSurface extends StatelessWidget {
       );
     }
 
+    final bool disableAnimations =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final Duration effectiveDuration = disableAnimations
+        ? Duration.zero
+        : projection.duration;
+
     Widget content = child;
 
     if (projection.textStyle != null) {
       content = AnimatedDefaultTextStyle(
         style: projection.textStyle!,
-        duration: projection.duration,
+        duration: effectiveDuration,
         curve: projection.curve,
         child: content,
       );
@@ -67,7 +73,7 @@ class ProjectedSurface extends StatelessWidget {
     }
 
     final Widget animatedContainer = AnimatedContainer(
-      duration: projection.duration,
+      duration: effectiveDuration,
       curve: projection.curve,
       padding: projection.padding,
       decoration: projection.decoration,
@@ -76,7 +82,7 @@ class ProjectedSurface extends StatelessWidget {
 
     return AnimatedScale(
       scale: projection.scale,
-      duration: projection.duration,
+      duration: effectiveDuration,
       curve: projection.curve,
       child: animatedContainer,
     );

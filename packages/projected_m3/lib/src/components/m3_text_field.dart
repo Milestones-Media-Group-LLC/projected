@@ -13,6 +13,7 @@ class M3TextField extends StatefulWidget {
   final Projector<M3ColorScheme, InteractionPhase> _baseProjector;
   final bool obscureText;
   final bool enabled;
+  final String? semanticLabel;
 
   const M3TextField._({
     super.key,
@@ -22,6 +23,7 @@ class M3TextField extends StatefulWidget {
     required Projector<M3ColorScheme, InteractionPhase> baseProjector,
     this.obscureText = false,
     this.enabled = true,
+    this.semanticLabel,
   }) : _baseProjector = baseProjector;
 
   factory M3TextField.filled({
@@ -31,6 +33,7 @@ class M3TextField extends StatefulWidget {
     String? placeholder,
     bool obscureText = false,
     bool enabled = true,
+    String? semanticLabel,
   }) {
     return M3TextField._(
       key: key,
@@ -40,6 +43,7 @@ class M3TextField extends StatefulWidget {
       baseProjector: projectM3FilledTextField,
       obscureText: obscureText,
       enabled: enabled,
+      semanticLabel: semanticLabel,
     );
   }
 
@@ -50,6 +54,7 @@ class M3TextField extends StatefulWidget {
     String? placeholder,
     bool obscureText = false,
     bool enabled = true,
+    String? semanticLabel,
   }) {
     return M3TextField._(
       key: key,
@@ -59,6 +64,7 @@ class M3TextField extends StatefulWidget {
       baseProjector: projectM3OutlinedTextField,
       obscureText: obscureText,
       enabled: enabled,
+      semanticLabel: semanticLabel,
     );
   }
 
@@ -141,57 +147,70 @@ class _M3TextFieldState extends State<M3TextField> {
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).colorScheme.toM3Tokens();
-    final matrix = M3ProjectionMatrix.compute(tokens, widget._baseProjector);
+    final matrix = M3ProjectionMatrix.compute(
+      tokens,
+      widget._baseProjector,
+      platformTarget: ProjectedPlatformScope.maybeOf(context),
+    );
 
-    // Create an O(1) projector using the matrix
-    SurfaceProjection cachedProjector(M3ColorScheme t, InteractionPhase s) =>
-        matrix.project(t, s);
+    return Semantics(
+      enabled: widget.enabled,
+      label: widget.semanticLabel,
+      hint: widget.placeholder,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        statesController: _statesController,
+        enableKeyboardActivation: false,
+        skipTraversal: true,
+        includeSemantics: false,
+        mouseCursor: widget.enabled
+            ? SystemMouseCursors.text
+            : SystemMouseCursors.basic,
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: !widget.enabled),
+        onIntent: (intent) {
+          if (intent is TapIntent &&
+              widget.enabled &&
+              !_effectiveFocusNode.hasFocus) {
+            _effectiveFocusNode.requestFocus();
+          }
+        },
+        builder: (context, state, dispatch) {
+          final projection = matrix.project(tokens, state);
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      statesController: _statesController,
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: !widget.enabled),
-      onIntent: (intent) {
-        if (intent is TapIntent &&
-            widget.enabled &&
-            !_effectiveFocusNode.hasFocus) {
-          _effectiveFocusNode.requestFocus();
-        }
-      },
-      builder: (context, state, dispatch) {
-        final projection = cachedProjector(tokens, state);
-
-        Widget input = EditableText(
-          controller: _effectiveController,
-          focusNode: _effectiveFocusNode,
-          style: projection.textStyle ?? const TextStyle(),
-          cursorColor: tokens.primary,
-          backgroundCursorColor: tokens.surface,
-          obscureText: widget.obscureText,
-          readOnly: !widget.enabled,
-        );
-
-        if (widget.placeholder != null && _effectiveController.text.isEmpty) {
-          input = Stack(
-            alignment: AlignmentDirectional.centerStart,
-            children: [
-              Text(
-                widget.placeholder!,
-                style: projection.textStyle?.copyWith(
-                  color:
-                      projection.textStyle?.color?.withAlpha(
-                        (255 * 0.6).round(),
-                      ) ??
-                      tokens.onSurface.withAlpha((255 * 0.6).round()),
-                ),
-              ),
-              input,
-            ],
+          Widget input = EditableText(
+            controller: _effectiveController,
+            focusNode: _effectiveFocusNode,
+            style: projection.textStyle ?? const TextStyle(),
+            cursorColor: tokens.primary,
+            backgroundCursorColor: tokens.surface,
+            obscureText: widget.obscureText,
+            readOnly: !widget.enabled,
           );
-        }
 
-        return ProjectedSurface(projection: projection, child: input);
-      },
+          if (widget.placeholder != null && _effectiveController.text.isEmpty) {
+            input = Stack(
+              alignment: AlignmentDirectional.centerStart,
+              children: [
+                ExcludeSemantics(
+                  child: Text(
+                    widget.placeholder!,
+                    style: projection.textStyle?.copyWith(
+                      color:
+                          projection.textStyle?.color?.withAlpha(
+                            (255 * 0.6).round(),
+                          ) ??
+                          tokens.onSurface.withAlpha((255 * 0.6).round()),
+                    ),
+                  ),
+                ),
+                input,
+              ],
+            );
+          }
+
+          return ProjectedSurface(projection: projection, child: input);
+        },
+      ),
     );
   }
 }

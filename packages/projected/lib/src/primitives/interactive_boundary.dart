@@ -15,6 +15,12 @@ class InteractiveBoundary<
   final IntentDispatcher<TIntent>? onIntent;
   final WidgetStatesController? statesController;
   final TState Function(Set<WidgetState> states) stateResolver;
+  final FocusNode? focusNode;
+  final bool autofocus;
+  final bool? skipTraversal;
+  final bool enableKeyboardActivation;
+  final bool includeSemantics;
+  final MouseCursor? mouseCursor;
   final Widget Function(
     BuildContext context,
     TState state,
@@ -28,13 +34,36 @@ class InteractiveBoundary<
     this.onIntent,
     this.statesController,
     required this.stateResolver,
+    this.focusNode,
+    this.autofocus = false,
+    this.skipTraversal,
+    this.enableKeyboardActivation = true,
+    this.includeSemantics = true,
+    this.mouseCursor,
     required this.builder,
   });
 
-  void _handleTap(TState activeState) {
+  void _dispatchTap(TState activeState) {
     if (!activeState.isInteractive) return;
-    if (TapIntent() is TIntent) {
-      onIntent?.call(TapIntent() as TIntent);
+    final Object intent = TapIntent();
+    if (intent is TIntent) {
+      onIntent?.call(intent);
+    }
+  }
+
+  void _dispatchHover(bool isHovered, TState activeState) {
+    if (!activeState.isInteractive) return;
+    final Object intent = HoverIntent(isHovered);
+    if (intent is TIntent) {
+      onIntent?.call(intent);
+    }
+  }
+
+  void _dispatchFocus(bool isFocused, TState activeState) {
+    if (!activeState.isInteractive) return;
+    final Object intent = FocusIntent(isFocused);
+    if (intent is TIntent) {
+      onIntent?.call(intent);
     }
   }
 
@@ -48,17 +77,48 @@ class InteractiveBoundary<
       statesController: statesController,
       builder: (context, controller) {
         final state = stateResolver(controller.value);
+        final MouseCursor effectiveCursor =
+            mouseCursor ??
+            (state.isInteractive
+                ? SystemMouseCursors.click
+                : SystemMouseCursors.basic);
 
         return FocusableActionDetector(
           enabled: state.isInteractive,
-          onShowFocusHighlight: (v) {
+          focusNode: focusNode,
+          autofocus: autofocus,
+          skipTraversal: skipTraversal,
+          mouseCursor: effectiveCursor,
+          includeFocusSemantics: includeSemantics,
+          actions: state.isInteractive && enableKeyboardActivation
+              ? <Type, Action<Intent>>{
+                  ActivateIntent: CallbackAction<ActivateIntent>(
+                    onInvoke: (ActivateIntent _) {
+                      _dispatchTap(state);
+                      return null;
+                    },
+                  ),
+                  ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(
+                    onInvoke: (ButtonActivateIntent _) {
+                      _dispatchTap(state);
+                      return null;
+                    },
+                  ),
+                }
+              : null,
+          onShowFocusHighlight: (bool v) {
             controller.update(WidgetState.focused, v);
           },
-          onShowHoverHighlight: (v) {
+          onFocusChange: (bool v) {
+            _dispatchFocus(v, state);
+          },
+          onShowHoverHighlight: (bool v) {
             controller.update(WidgetState.hovered, v);
+            _dispatchHover(v, state);
           },
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
+            excludeFromSemantics: !includeSemantics,
             onTapDown: state.isInteractive
                 ? (_) {
                     controller.update(WidgetState.pressed, true);
@@ -74,7 +134,7 @@ class InteractiveBoundary<
                     controller.update(WidgetState.pressed, false);
                   }
                 : null,
-            onTap: () => _handleTap(state),
+            onTap: state.isInteractive ? () => _dispatchTap(state) : null,
             child: builder(context, state, onIntent),
           ),
         );

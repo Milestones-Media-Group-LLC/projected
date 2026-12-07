@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projected/projected.dart';
 import 'package:projected_m3/projected_m3.dart';
@@ -125,5 +126,71 @@ void main() {
       final BoxDecoration decoration = container.decoration! as BoxDecoration;
       expect(decoration.boxShadow, isNotEmpty);
     });
+
+    testWidgets(
+      'M3Button exposes Semantics and supports keyboard Enter/Space activation',
+      (WidgetTester tester) async {
+        final SemanticsHandle handle = tester.ensureSemantics();
+        try {
+          int taps = 0;
+          await tester.pumpWidget(
+            buildTestableWidget(
+              M3Button.filled(
+                semanticLabel: 'Submit',
+                onPressed: () => taps++,
+                child: const Text('Go'),
+              ),
+            ),
+          );
+
+          expect(
+            tester.getSemantics(find.byType(M3Button)),
+            isSemantics(
+              isButton: true,
+              hasEnabledState: true,
+              isEnabled: true,
+              hasTapAction: true,
+              label: 'Submit\nGo',
+            ),
+          );
+
+          Focus.of(
+            tester.element(find.byType(ProjectedSurface)),
+          ).requestFocus();
+          await tester.pump();
+
+          await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+          await tester.pump();
+          expect(taps, 1);
+
+          await tester.sendKeyEvent(LogicalKeyboardKey.space);
+          await tester.pump();
+          expect(taps, 2);
+
+          await tester.pumpWidget(
+            buildTestableWidget(
+              M3Button.filled(
+                semanticLabel: 'Locked',
+                onPressed: null,
+                child: const Text('Disabled'),
+              ),
+            ),
+          );
+
+          expect(
+            tester.getSemantics(find.byType(M3Button)),
+            isSemantics(
+              isButton: true,
+              hasEnabledState: true,
+              isEnabled: false,
+              hasTapAction: false,
+              label: 'Locked\nDisabled',
+            ),
+          );
+        } finally {
+          handle.dispose();
+        }
+      },
+    );
   });
 }

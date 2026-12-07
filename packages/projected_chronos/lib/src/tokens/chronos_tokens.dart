@@ -116,6 +116,42 @@ final class ChronosTokens {
     foreground: Color(0xFF33FF33),
     foregroundMuted: Color(0xFF1B8A1B),
   );
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is ChronosTokens &&
+        other.name == name &&
+        other.background == background &&
+        other.surface == surface &&
+        other.surfaceVariant == surfaceVariant &&
+        other.borderMuted == borderMuted &&
+        other.borderBright == borderBright &&
+        other.accent == accent &&
+        other.accentSecondary == accentSecondary &&
+        other.accentTertiary == accentTertiary &&
+        other.accentSuccess == accentSuccess &&
+        other.accentDanger == accentDanger &&
+        other.foreground == foreground &&
+        other.foregroundMuted == foregroundMuted;
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    name,
+    background,
+    surface,
+    surfaceVariant,
+    borderMuted,
+    borderBright,
+    accent,
+    accentSecondary,
+    accentTertiary,
+    accentSuccess,
+    accentDanger,
+    foreground,
+    foregroundMuted,
+  );
 }
 
 enum ChronosTheme {

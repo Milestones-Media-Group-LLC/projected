@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
-import '../tokens/m3_color_scheme.dart';
 import '../projectors/m3_checkbox_projectors.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../adapters/m3_adapter.dart';
@@ -9,8 +8,14 @@ import 'package:flutter/material.dart' show Theme;
 class M3Checkbox extends StatelessWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;
+  final String? semanticLabel;
 
-  const M3Checkbox({super.key, required this.value, this.onChanged});
+  const M3Checkbox({
+    super.key,
+    required this.value,
+    this.onChanged,
+    this.semanticLabel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -21,35 +26,38 @@ class M3Checkbox extends StatelessWidget {
         : projectM3CheckboxUnselected;
     final matrix = M3ProjectionMatrix.compute(tokens, projector);
 
-    SurfaceProjection cachedProjector(M3ColorScheme t, InteractionPhase s) =>
-        matrix.project(t, s);
+    return Semantics(
+      container: true,
+      checked: value,
+      enabled: onChanged != null,
+      label: semanticLabel,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onChanged == null),
+        onIntent: (intent) {
+          if (intent is TapIntent) onChanged?.call(!value);
+        },
+        builder: (context, state, dispatch) {
+          final projection = matrix.project(tokens, state);
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onChanged == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onChanged?.call(!value);
-      },
-      builder: (context, state, dispatch) {
-        final projection = cachedProjector(tokens, state);
-
-        return ProjectedSurface(
-          projection: projection,
-          child: SizedBox(
-            width: 18,
-            height: 18,
-            child: value
-                ? IconTheme(
-                    data: IconThemeData(
-                      color: projection.contentColor,
-                      size: 14,
-                    ),
-                    child: const _CheckIcon(),
-                  )
-                : null,
-          ),
-        );
-      },
+          return ProjectedSurface(
+            projection: projection,
+            child: SizedBox(
+              width: 18,
+              height: 18,
+              child: value
+                  ? IconTheme(
+                      data: IconThemeData(
+                        color: projection.contentColor,
+                        size: 14,
+                      ),
+                      child: const _CheckIcon(),
+                    )
+                  : null,
+            ),
+          );
+        },
+      ),
     );
   }
 }

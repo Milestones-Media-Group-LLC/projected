@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:projected/projected.dart';
 import 'galleries/material_gallery.dart';
 import 'galleries/cupertino_gallery.dart';
 import 'galleries/chronos_gallery.dart';
@@ -17,10 +18,19 @@ class GalleryApp extends StatefulWidget {
 class _GalleryAppState extends State<GalleryApp> {
   bool _isDark = false;
   int _currentIndex = 0;
+  InputModality _inputModality = InputModality.precisionMouse;
 
   void _toggleTheme() {
     setState(() {
       _isDark = !_isDark;
+    });
+  }
+
+  void _toggleInputModality() {
+    setState(() {
+      _inputModality = _inputModality == InputModality.precisionMouse
+          ? InputModality.touch
+          : InputModality.precisionMouse;
     });
   }
 
@@ -30,8 +40,31 @@ class _GalleryAppState extends State<GalleryApp> {
     });
   }
 
+  PlatformTarget _buildPlatformTarget(BuildContext context) {
+    final Size size = MediaQuery.maybeSizeOf(context) ?? const Size(800, 600);
+    final WindowClass windowClass = WindowClass.fromWidth(size.width);
+    final double textScaleFactor =
+        (MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling).scale(
+          1.0,
+        );
+    if (_inputModality == InputModality.touch) {
+      return AndroidTarget(
+        input: InputModality.touch,
+        windowClass: windowClass,
+        textScaleFactor: textScaleFactor,
+      );
+    }
+    return LinuxTarget(
+      input: InputModality.precisionMouse,
+      windowClass: windowClass,
+      textScaleFactor: textScaleFactor,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final bool isTouch = _inputModality == InputModality.touch;
+
     // Chronos has its own theme and scaffold system, but we wrap the shell in MaterialApp for the bottom nav
     return MaterialApp(
       title: 'Projected Gallery',
@@ -50,49 +83,72 @@ class _GalleryAppState extends State<GalleryApp> {
         useMaterial3: true,
       ),
       themeMode: _isDark ? ThemeMode.dark : ThemeMode.light,
-      home: Scaffold(
-        appBar:
-            _currentIndex ==
-                2 // Chronos handles its own header, skip app bar
-            ? null
-            : AppBar(
-                title: Text(
-                  [
-                    'Projected M3 Gallery',
-                    'Projected Cupertino Gallery',
-                    'Projected Chronos Gallery',
-                  ][_currentIndex],
-                ),
-                actions: [
-                  IconButton(
-                    icon: Icon(_isDark ? Icons.light_mode : Icons.dark_mode),
-                    onPressed: _toggleTheme,
+      home: Builder(
+        builder: (BuildContext innerContext) {
+          final PlatformTarget platformTarget = _buildPlatformTarget(
+            innerContext,
+          );
+          return Scaffold(
+            appBar:
+                _currentIndex ==
+                    2 // Chronos handles its own header, skip app bar
+                ? null
+                : AppBar(
+                    title: Text(
+                      const <String>[
+                        'Projected M3 Gallery',
+                        'Projected Cupertino Gallery',
+                        'Projected Chronos Gallery',
+                      ][_currentIndex],
+                    ),
+                    actions: <Widget>[
+                      IconButton(
+                        tooltip: isTouch ? 'Input: Touch' : 'Input: Mouse',
+                        icon: Icon(isTouch ? Icons.touch_app : Icons.mouse),
+                        onPressed: _toggleInputModality,
+                      ),
+                      IconButton(
+                        icon: Icon(
+                          _isDark ? Icons.light_mode : Icons.dark_mode,
+                        ),
+                        onPressed: _toggleTheme,
+                      ),
+                    ],
+                  ),
+            body: ProjectedPlatformScope(
+              target: platformTarget,
+              child: IndexedStack(
+                index: _currentIndex,
+                children: <Widget>[
+                  const MaterialGallery(),
+                  const CupertinoGallery(),
+                  ChronosGallery(
+                    inputModality: _inputModality,
+                    onToggleInputModality: _toggleInputModality,
                   ),
                 ],
               ),
-        body: IndexedStack(
-          index: _currentIndex,
-          children: const [
-            MaterialGallery(),
-            CupertinoGallery(),
-            ChronosGallery(),
-          ],
-        ),
-        bottomNavigationBar: BottomNavigationBar(
-          currentIndex: _currentIndex,
-          onTap: _onTabTapped,
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.android),
-              label: 'Material 3',
             ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.apple),
-              label: 'Cupertino',
+            bottomNavigationBar: BottomNavigationBar(
+              currentIndex: _currentIndex,
+              onTap: _onTabTapped,
+              items: const <BottomNavigationBarItem>[
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.android),
+                  label: 'Material 3',
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.apple),
+                  label: 'Cupertino',
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.watch),
+                  label: 'Chronos',
+                ),
+              ],
             ),
-            BottomNavigationBarItem(icon: Icon(Icons.watch), label: 'Chronos'),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

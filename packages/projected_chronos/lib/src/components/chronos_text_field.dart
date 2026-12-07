@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+import '../cache/chronos_projection_matrix.dart';
+import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_text_field_projectors.dart';
 
@@ -9,7 +11,8 @@ class ChronosTextField extends StatefulWidget {
   final String? placeholder;
   final bool obscureText;
   final bool enabled;
-  final ChronosTokens tokens;
+  final ChronosTokens? tokens;
+  final String? semanticLabel;
 
   const ChronosTextField({
     super.key,
@@ -18,7 +21,8 @@ class ChronosTextField extends StatefulWidget {
     this.placeholder,
     this.obscureText = false,
     this.enabled = true,
-    required this.tokens,
+    this.tokens,
+    this.semanticLabel,
   });
 
   @override
@@ -96,47 +100,68 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
 
   @override
   Widget build(BuildContext context) {
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: !widget.enabled),
-      statesController: _statesController,
-      onIntent: (intent) {
-        if (intent is TapIntent &&
-            widget.enabled &&
-            !_effectiveFocusNode.hasFocus) {
-          _effectiveFocusNode.requestFocus();
-        }
-      },
-      builder: (context, state, dispatch) {
-        final projection = projectChronosTextField(widget.tokens, state);
+    final ChronosTokens effectiveTokens =
+        widget.tokens ?? ChronosThemeScope.of(context);
+    final matrix = ChronosProjectionMatrix.compute(
+      effectiveTokens,
+      projectChronosTextField,
+      platformTarget: ProjectedPlatformScope.maybeOf(context),
+    );
 
-        Widget input = EditableText(
-          controller: _effectiveController,
-          focusNode: _effectiveFocusNode,
-          style: projection.textStyle ?? const TextStyle(),
-          cursorColor: widget.tokens.accent,
-          backgroundCursorColor: widget.tokens.surface,
-          obscureText: widget.obscureText,
-          readOnly: !widget.enabled,
-        );
+    return Semantics(
+      enabled: widget.enabled,
+      label: widget.semanticLabel,
+      hint: widget.placeholder,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        enableKeyboardActivation: false,
+        skipTraversal: true,
+        includeSemantics: false,
+        mouseCursor: widget.enabled
+            ? SystemMouseCursors.text
+            : SystemMouseCursors.basic,
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: !widget.enabled),
+        statesController: _statesController,
+        onIntent: (intent) {
+          if (intent is TapIntent &&
+              widget.enabled &&
+              !_effectiveFocusNode.hasFocus) {
+            _effectiveFocusNode.requestFocus();
+          }
+        },
+        builder: (context, state, dispatch) {
+          final projection = matrix.project(effectiveTokens, state);
 
-        if (widget.placeholder != null && _effectiveController.text.isEmpty) {
-          input = Stack(
-            alignment: AlignmentDirectional.centerStart,
-            children: [
-              Text(
-                widget.placeholder!,
-                style: projection.textStyle?.copyWith(
-                  color: widget.tokens.foregroundMuted,
-                ),
-              ),
-              input,
-            ],
+          Widget input = EditableText(
+            controller: _effectiveController,
+            focusNode: _effectiveFocusNode,
+            style: projection.textStyle ?? const TextStyle(),
+            cursorColor: effectiveTokens.accent,
+            backgroundCursorColor: effectiveTokens.surface,
+            obscureText: widget.obscureText,
+            readOnly: !widget.enabled,
           );
-        }
 
-        return ProjectedSurface(projection: projection, child: input);
-      },
+          if (widget.placeholder != null && _effectiveController.text.isEmpty) {
+            input = Stack(
+              alignment: AlignmentDirectional.centerStart,
+              children: [
+                ExcludeSemantics(
+                  child: Text(
+                    widget.placeholder!,
+                    style: projection.textStyle?.copyWith(
+                      color: effectiveTokens.foregroundMuted,
+                    ),
+                  ),
+                ),
+                input,
+              ],
+            );
+          }
+
+          return ProjectedSurface(projection: projection, child: input);
+        },
+      ),
     );
   }
 }

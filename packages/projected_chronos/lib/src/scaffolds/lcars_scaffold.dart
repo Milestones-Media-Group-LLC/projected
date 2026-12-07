@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 import 'lcars_elbow_painter.dart';
 
@@ -8,7 +9,7 @@ class LcarsScaffold extends StatelessWidget {
   final Widget navigationRail;
   final Widget body;
   final Widget? bottomProtocolBar;
-  final ChronosTokens tokens;
+  final ChronosTokens? tokens;
 
   const LcarsScaffold({
     super.key,
@@ -17,13 +18,16 @@ class LcarsScaffold extends StatelessWidget {
     required this.body,
     this.stardate,
     this.bottomProtocolBar,
-    this.tokens = ChronosTokens.lcars,
+    this.tokens,
   });
 
   @override
   Widget build(BuildContext context) {
+    final ChronosTokens effectiveTokens =
+        tokens ?? ChronosThemeScope.of(context);
+
     return Container(
-      color: tokens.background,
+      color: effectiveTokens.background,
       child: SafeArea(
         child: Column(
           children: [
@@ -35,7 +39,7 @@ class LcarsScaffold extends StatelessWidget {
                   Positioned.fill(
                     child: CustomPaint(
                       painter: LcarsElbowPainter(
-                        tokens: tokens,
+                        tokens: effectiveTokens,
                         railWidth: 160,
                         railHeight: 36,
                       ),
@@ -53,7 +57,7 @@ class LcarsScaffold extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: 'Courier',
                             fontWeight: FontWeight.bold,
-                            color: tokens.foreground,
+                            color: effectiveTokens.foreground,
                             fontSize: 13,
                           ),
                         ),
@@ -62,7 +66,7 @@ class LcarsScaffold extends StatelessWidget {
                             'STARDATE $stardate',
                             style: TextStyle(
                               fontFamily: 'Courier',
-                              color: tokens.accentTertiary,
+                              color: effectiveTokens.accentTertiary,
                               fontSize: 12,
                             ),
                           ),
@@ -105,7 +109,10 @@ class LcarsScaffold extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
                   border: Border(
-                    top: BorderSide(color: tokens.borderMuted, width: 1),
+                    top: BorderSide(
+                      color: effectiveTokens.borderMuted,
+                      width: 1,
+                    ),
                   ),
                 ),
                 child: bottomProtocolBar!,
