@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:projected/projected.dart';
 import 'package:projected_m3/projected_m3.dart';
 
 void main() {
@@ -73,4 +75,89 @@ void main() {
     final editableText = tester.widget<EditableText>(find.byType(EditableText));
     expect(editableText.readOnly, isTrue);
   });
+
+  testWidgets(
+    'M3TextField exposes textField Semantics, text cursor, and skips boundary activation',
+    (WidgetTester tester) async {
+      final SemanticsHandle handle = tester.ensureSemantics();
+      final controller = TextEditingController();
+      final focusNode = FocusNode();
+      addTearDown(controller.dispose);
+      addTearDown(focusNode.dispose);
+
+      try {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: M3TextField.filled(
+                controller: controller,
+                focusNode: focusNode,
+                placeholder: 'you@example.com',
+                semanticLabel: 'Email',
+              ),
+            ),
+          ),
+        );
+
+        final boundary = tester
+            .widget<InteractiveBoundary<InteractionPhase, StandardIntent>>(
+              find.byType(
+                InteractiveBoundary<InteractionPhase, StandardIntent>,
+              ),
+            );
+        expect(boundary.enableKeyboardActivation, isFalse);
+        expect(boundary.skipTraversal, isTrue);
+        expect(boundary.includeSemantics, isFalse);
+        expect(boundary.mouseCursor, SystemMouseCursors.text);
+
+        expect(
+          tester.getSemantics(find.byType(EditableText)),
+          isSemantics(
+            isTextField: true,
+            hasEnabledState: true,
+            isEnabled: true,
+            label: 'Email',
+            hint: 'you@example.com',
+          ),
+        );
+
+        await tester.tap(find.byType(M3TextField));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(EditableText), 'hello world');
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        await tester.pumpAndSettle();
+        expect(controller.text, 'hello world');
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: M3TextField.filled(
+                placeholder: 'Locked',
+                semanticLabel: 'Email',
+                enabled: false,
+              ),
+            ),
+          ),
+        );
+
+        final disabledBoundary = tester
+            .widget<InteractiveBoundary<InteractionPhase, StandardIntent>>(
+              find.byType(
+                InteractiveBoundary<InteractionPhase, StandardIntent>,
+              ),
+            );
+        expect(disabledBoundary.mouseCursor, SystemMouseCursors.basic);
+        expect(
+          tester.getSemantics(find.byType(EditableText)),
+          isSemantics(
+            isTextField: true,
+            hasEnabledState: true,
+            isEnabled: false,
+          ),
+        );
+      } finally {
+        handle.dispose();
+      }
+    },
+  );
 }

@@ -9,12 +9,20 @@ import 'package:flutter/material.dart' show Theme;
 class M3Switch extends StatelessWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;
+  final String? semanticLabel;
 
-  const M3Switch({super.key, required this.value, this.onChanged});
+  const M3Switch({
+    super.key,
+    required this.value,
+    this.onChanged,
+    this.semanticLabel,
+  });
 
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).colorScheme.toM3Tokens();
+    final bool disableAnimations =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
     // We compute two matrices: one for the track, one for the thumb
     final trackProjector = value
@@ -36,40 +44,48 @@ class M3Switch extends StatelessWidget {
       InteractionPhase s,
     ) => thumbMatrix.project(t, s);
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onChanged == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onChanged?.call(!value);
-      },
-      builder: (context, state, dispatch) {
-        final trackProjection = cachedTrackProjector(tokens, state);
-        final thumbProjection = cachedThumbProjector(tokens, state);
+    return Semantics(
+      container: true,
+      toggled: value,
+      enabled: onChanged != null,
+      label: semanticLabel,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onChanged == null),
+        onIntent: (intent) {
+          if (intent is TapIntent) onChanged?.call(!value);
+        },
+        builder: (context, state, dispatch) {
+          final trackProjection = cachedTrackProjector(tokens, state);
+          final thumbProjection = cachedThumbProjector(tokens, state);
 
-        return ProjectedSurface(
-          projection: trackProjection,
-          child: SizedBox(
-            width: 52,
-            height: 32,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                AnimatedPositioned(
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeInOutCubic,
-                  left: value ? 24 : 4,
-                  width: value ? 24 : 16,
-                  height: value ? 24 : 16,
-                  child: ProjectedSurface(
-                    projection: thumbProjection,
-                    child: const SizedBox.expand(),
+          return ProjectedSurface(
+            projection: trackProjection,
+            child: SizedBox(
+              width: 52,
+              height: 32,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  AnimatedPositioned(
+                    duration: disableAnimations
+                        ? Duration.zero
+                        : const Duration(milliseconds: 200),
+                    curve: Curves.easeInOutCubic,
+                    left: value ? 24 : 4,
+                    width: value ? 24 : 16,
+                    height: value ? 24 : 16,
+                    child: ProjectedSurface(
+                      projection: thumbProjection,
+                      child: const SizedBox.expand(),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

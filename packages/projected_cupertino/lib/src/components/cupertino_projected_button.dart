@@ -9,6 +9,7 @@ class CupertinoProjectedButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final InteractionPhase? explicitState;
   final Projector<CupertinoTokens, InteractionPhase> projector;
+  final String? semanticLabel;
 
   const CupertinoProjectedButton._({
     super.key,
@@ -16,6 +17,7 @@ class CupertinoProjectedButton extends StatelessWidget {
     this.onPressed,
     this.explicitState,
     required this.projector,
+    this.semanticLabel,
   });
 
   factory CupertinoProjectedButton.filled({
@@ -23,12 +25,14 @@ class CupertinoProjectedButton extends StatelessWidget {
     required Widget child,
     VoidCallback? onPressed,
     InteractionPhase? explicitState,
+    String? semanticLabel,
   }) {
     return CupertinoProjectedButton._(
       key: key,
       onPressed: onPressed,
       explicitState: explicitState,
       projector: projectCupertinoButton,
+      semanticLabel: semanticLabel,
       child: child,
     );
   }
@@ -38,12 +42,14 @@ class CupertinoProjectedButton extends StatelessWidget {
     required Widget child,
     VoidCallback? onPressed,
     InteractionPhase? explicitState,
+    String? semanticLabel,
   }) {
     return CupertinoProjectedButton._(
       key: key,
       onPressed: onPressed,
       explicitState: explicitState,
       projector: projectCupertinoGlass, // As per requirements tinted/glass
+      semanticLabel: semanticLabel,
       child: child,
     );
   }
@@ -51,25 +57,34 @@ class CupertinoProjectedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = CupertinoTheme.of(context).toCupertinoTokens();
+    final bool isEnabled = explicitState != null
+        ? explicitState!.isInteractive
+        : onPressed != null;
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: explicitState,
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onPressed == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onPressed?.call();
-      },
-      builder: (context, state, dispatch) {
-        final projection = projector(tokens, state);
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: isEnabled,
+      label: semanticLabel,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        explicitState: explicitState,
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onPressed == null),
+        onIntent: (intent) {
+          if (intent is TapIntent) onPressed?.call();
+        },
+        builder: (context, state, dispatch) {
+          final projection = projector(tokens, state);
 
-        return ProjectedSurface(
-          projection: projection,
-          child: DefaultTextStyle(
-            style: projection.textStyle ?? const TextStyle(),
-            child: child,
-          ),
-        );
-      },
+          return ProjectedSurface(
+            projection: projection,
+            child: DefaultTextStyle(
+              style: projection.textStyle ?? const TextStyle(),
+              child: child,
+            ),
+          );
+        },
+      ),
     );
   }
 }

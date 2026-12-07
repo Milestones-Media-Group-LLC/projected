@@ -1,3 +1,5 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projected/projected.dart';
@@ -94,5 +96,299 @@ void main() {
     await tester.pump();
 
     expect(currentPhase, InteractionPhase.idle);
+  });
+
+  testWidgets(
+    'InteractiveBoundary dispatches TapIntent on Enter and Space when focused',
+    (WidgetTester tester) async {
+      final focusNode = FocusNode();
+      addTearDown(focusNode.dispose);
+      int tapCount = 0;
+
+      await tester.pumpWidget(
+        Shortcuts(
+          shortcuts: WidgetsApp.defaultShortcuts,
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+              focusNode: focusNode,
+              stateResolver: (states) => InteractionPhase.resolve(states),
+              onIntent: (intent) {
+                if (intent is TapIntent) tapCount++;
+              },
+              builder: (context, state, dispatch) {
+                return const SizedBox(width: 100, height: 48);
+              },
+            ),
+          ),
+        ),
+      );
+
+      focusNode.requestFocus();
+      await tester.pump();
+      expect(focusNode.hasFocus, isTrue);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(tapCount, 1);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      expect(tapCount, 2);
+    },
+  );
+
+  testWidgets(
+    'InteractiveBoundary suppresses keyboard activation when disabled or enableKeyboardActivation is false',
+    (WidgetTester tester) async {
+      final focusNode = FocusNode();
+      addTearDown(focusNode.dispose);
+      int tapCount = 0;
+
+      Widget buildBoundary({
+        required bool disabled,
+        required bool enableKeyboardActivation,
+      }) {
+        return Shortcuts(
+          shortcuts: WidgetsApp.defaultShortcuts,
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+              focusNode: focusNode,
+              enableKeyboardActivation: enableKeyboardActivation,
+              stateResolver: (states) =>
+                  InteractionPhase.resolve(states, disabled: disabled),
+              onIntent: (intent) {
+                if (intent is TapIntent) tapCount++;
+              },
+              builder: (context, state, dispatch) {
+                return const SizedBox(width: 100, height: 48);
+              },
+            ),
+          ),
+        );
+      }
+
+      await tester.pumpWidget(
+        buildBoundary(disabled: false, enableKeyboardActivation: false),
+      );
+      focusNode.requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      expect(tapCount, 0);
+
+      await tester.pumpWidget(
+        buildBoundary(disabled: true, enableKeyboardActivation: true),
+      );
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      expect(tapCount, 0);
+    },
+  );
+
+  testWidgets(
+    'InteractiveBoundary dispatches HoverIntent on mouse enter/exit',
+    (WidgetTester tester) async {
+      FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.alwaysTraditional;
+      addTearDown(() {
+        FocusManager.instance.highlightStrategy =
+            FocusHighlightStrategy.automatic;
+      });
+
+      final hoverEvents = <bool>[];
+      InteractionPhase? currentPhase;
+
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+              stateResolver: (states) => InteractionPhase.resolve(states),
+              onIntent: (intent) {
+                if (intent is HoverIntent) {
+                  hoverEvents.add(intent.isHovered);
+                }
+              },
+              builder: (context, state, dispatch) {
+                currentPhase = state;
+                return const SizedBox(width: 100, height: 48);
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await gesture.addPointer(location: Offset.zero);
+      addTearDown(gesture.removePointer);
+      await tester.pump();
+
+      await gesture.moveTo(tester.getCenter(find.byType(SizedBox)));
+      await tester.pump();
+      expect(currentPhase, InteractionPhase.hovered);
+      expect(hoverEvents, [true]);
+
+      await gesture.moveTo(const Offset(5, 5));
+      await tester.pump();
+      expect(currentPhase, InteractionPhase.idle);
+      expect(hoverEvents, [true, false]);
+    },
+  );
+
+  testWidgets('InteractiveBoundary dispatches FocusIntent on focus gain/loss', (
+    WidgetTester tester,
+  ) async {
+    final boundaryFocus = FocusNode();
+    final otherFocus = FocusNode();
+    addTearDown(boundaryFocus.dispose);
+    addTearDown(otherFocus.dispose);
+
+    final focusEvents = <bool>[];
+
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Column(
+          children: [
+            InteractiveBoundary<InteractionPhase, StandardIntent>(
+              focusNode: boundaryFocus,
+              stateResolver: (states) => InteractionPhase.resolve(states),
+              onIntent: (intent) {
+                if (intent is FocusIntent) {
+                  focusEvents.add(intent.isFocused);
+                }
+              },
+              builder: (context, state, dispatch) {
+                return const SizedBox(width: 100, height: 48);
+              },
+            ),
+            Focus(focusNode: otherFocus, child: const SizedBox(width: 20)),
+          ],
+        ),
+      ),
+    );
+
+    boundaryFocus.requestFocus();
+    await tester.pump();
+    expect(focusEvents, [true]);
+
+    otherFocus.requestFocus();
+    await tester.pump();
+    expect(focusEvents, [true, false]);
+  });
+
+  testWidgets(
+    'disabled InteractiveBoundary does not claim the tap gesture arena',
+    (WidgetTester tester) async {
+      bool outerTapped = false;
+      bool innerTapped = false;
+
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => outerTapped = true,
+              child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+                stateResolver: (states) =>
+                    InteractionPhase.resolve(states, disabled: true),
+                onIntent: (intent) {
+                  if (intent is TapIntent) innerTapped = true;
+                },
+                builder: (context, state, dispatch) {
+                  return const SizedBox(width: 100, height: 48);
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(
+        find.byType(InteractiveBoundary<InteractionPhase, StandardIntent>),
+      );
+      await tester.pump();
+
+      expect(innerTapped, isFalse);
+      expect(outerTapped, isTrue);
+    },
+  );
+
+  testWidgets('InteractiveBoundary configures MouseRegion cursor properly', (
+    WidgetTester tester,
+  ) async {
+    Widget buildCursorBoundary({
+      required bool disabled,
+      MouseCursor? mouseCursor,
+    }) {
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+          mouseCursor: mouseCursor,
+          stateResolver: (states) =>
+              InteractionPhase.resolve(states, disabled: disabled),
+          builder: (context, state, dispatch) {
+            return const SizedBox(width: 100, height: 48);
+          },
+        ),
+      );
+    }
+
+    await tester.pumpWidget(buildCursorBoundary(disabled: false));
+    expect(
+      tester
+          .widget<MouseRegion>(
+            find.descendant(
+              of: find.byType(
+                InteractiveBoundary<InteractionPhase, StandardIntent>,
+              ),
+              matching: find.byType(MouseRegion),
+            ),
+          )
+          .cursor,
+      SystemMouseCursors.click,
+    );
+
+    await tester.pumpWidget(buildCursorBoundary(disabled: true));
+    expect(
+      tester
+          .widget<MouseRegion>(
+            find.descendant(
+              of: find.byType(
+                InteractiveBoundary<InteractionPhase, StandardIntent>,
+              ),
+              matching: find.byType(MouseRegion),
+            ),
+          )
+          .cursor,
+      SystemMouseCursors.basic,
+    );
+
+    await tester.pumpWidget(
+      buildCursorBoundary(
+        disabled: false,
+        mouseCursor: SystemMouseCursors.text,
+      ),
+    );
+    expect(
+      tester
+          .widget<MouseRegion>(
+            find.descendant(
+              of: find.byType(
+                InteractiveBoundary<InteractionPhase, StandardIntent>,
+              ),
+              matching: find.byType(MouseRegion),
+            ),
+          )
+          .cursor,
+      SystemMouseCursors.text,
+    );
   });
 }

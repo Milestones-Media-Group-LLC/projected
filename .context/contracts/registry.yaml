@@ -25,6 +25,7 @@ contracts:
       - packages/projected/test/generic_state_test.dart
       - packages/projected/test/interactive_boundary_test.dart
       - packages/projected/test/projected_surface_painter_test.dart
+      - packages/projected/test/projected_surface_test.dart
       - packages/projected/test/projector_pipeline_test.dart
 
   - id: platform_target_topology

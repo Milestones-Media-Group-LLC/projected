@@ -12,6 +12,7 @@ class M3Button extends StatelessWidget {
   final VoidCallback? onPressed;
   final Projector<M3ColorScheme, InteractionPhase> _baseProjector;
   final InteractionPhase? explicitState;
+  final String? semanticLabel;
 
   const M3Button._({
     super.key,
@@ -20,6 +21,7 @@ class M3Button extends StatelessWidget {
     this.onPressed,
     required Projector<M3ColorScheme, InteractionPhase> baseProjector,
     this.explicitState,
+    this.semanticLabel,
   }) : _baseProjector = baseProjector;
 
   factory M3Button.filled({
@@ -28,6 +30,7 @@ class M3Button extends StatelessWidget {
     Widget? icon,
     VoidCallback? onPressed,
     InteractionPhase? explicitState,
+    String? semanticLabel,
   }) {
     return M3Button._(
       key: key,
@@ -35,6 +38,7 @@ class M3Button extends StatelessWidget {
       onPressed: onPressed,
       baseProjector: projectM3Filled,
       explicitState: explicitState,
+      semanticLabel: semanticLabel,
       child: child,
     );
   }
@@ -45,6 +49,7 @@ class M3Button extends StatelessWidget {
     Widget? icon,
     VoidCallback? onPressed,
     InteractionPhase? explicitState,
+    String? semanticLabel,
   }) {
     return M3Button._(
       key: key,
@@ -52,6 +57,7 @@ class M3Button extends StatelessWidget {
       onPressed: onPressed,
       baseProjector: projectM3Tonal,
       explicitState: explicitState,
+      semanticLabel: semanticLabel,
       child: child,
     );
   }
@@ -62,6 +68,7 @@ class M3Button extends StatelessWidget {
     Widget? icon,
     VoidCallback? onPressed,
     InteractionPhase? explicitState,
+    String? semanticLabel,
   }) {
     return M3Button._(
       key: key,
@@ -69,6 +76,7 @@ class M3Button extends StatelessWidget {
       onPressed: onPressed,
       baseProjector: projectM3Outlined,
       explicitState: explicitState,
+      semanticLabel: semanticLabel,
       child: child,
     );
   }
@@ -79,6 +87,7 @@ class M3Button extends StatelessWidget {
     Widget? icon,
     VoidCallback? onPressed,
     InteractionPhase? explicitState,
+    String? semanticLabel,
   }) {
     return M3Button._(
       key: key,
@@ -86,6 +95,7 @@ class M3Button extends StatelessWidget {
       onPressed: onPressed,
       baseProjector: projectM3Elevated,
       explicitState: explicitState,
+      semanticLabel: semanticLabel,
       child: child,
     );
   }
@@ -96,6 +106,7 @@ class M3Button extends StatelessWidget {
     Widget? icon,
     VoidCallback? onPressed,
     InteractionPhase? explicitState,
+    String? semanticLabel,
   }) {
     return M3Button._(
       key: key,
@@ -103,6 +114,7 @@ class M3Button extends StatelessWidget {
       onPressed: onPressed,
       baseProjector: projectM3Text,
       explicitState: explicitState,
+      semanticLabel: semanticLabel,
       child: child,
     );
   }
@@ -111,42 +123,54 @@ class M3Button extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).colorScheme.toM3Tokens();
     final matrix = M3ProjectionMatrix.compute(tokens, _baseProjector);
+    final bool isEnabled = explicitState != null
+        ? explicitState!.isInteractive
+        : onPressed != null;
 
     // Create an O(1) projector using the matrix
     SurfaceProjection cachedProjector(M3ColorScheme t, InteractionPhase s) =>
         matrix.project(t, s);
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: explicitState,
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onPressed == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onPressed?.call();
-      },
-      builder: (context, state, dispatch) {
-        final projection = cachedProjector(tokens, state);
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: isEnabled,
+      label: semanticLabel,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        explicitState: explicitState,
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onPressed == null),
+        onIntent: (intent) {
+          if (intent is TapIntent) onPressed?.call();
+        },
+        builder: (context, state, dispatch) {
+          final projection = cachedProjector(tokens, state);
 
-        return ProjectedSurface(
-          projection: projection,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (icon != null) ...[
-                IconTheme(
-                  data: IconThemeData(color: projection.contentColor, size: 18),
-                  child: icon!,
+          return ProjectedSurface(
+            projection: projection,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (icon != null) ...[
+                  IconTheme(
+                    data: IconThemeData(
+                      color: projection.contentColor,
+                      size: 18,
+                    ),
+                    child: icon!,
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                DefaultTextStyle(
+                  style: projection.textStyle ?? const TextStyle(),
+                  child: child,
                 ),
-                const SizedBox(width: 8),
               ],
-              DefaultTextStyle(
-                style: projection.textStyle ?? const TextStyle(),
-                child: child,
-              ),
-            ],
-          ),
-        );
-      },
+            ),
+          );
+        },
+      ),
     );
   }
 }
