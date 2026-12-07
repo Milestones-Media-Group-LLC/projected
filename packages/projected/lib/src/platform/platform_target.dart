@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'platform_capabilities.dart';
+import 'projected_platform_scope.dart';
 
+@immutable
 sealed class PlatformTarget {
   final InputModality input;
   final WindowClass windowClass;
@@ -13,11 +15,19 @@ sealed class PlatformTarget {
     required this.textScaleFactor,
   });
 
+  static PlatformTarget? maybeOf(BuildContext context) =>
+      ProjectedPlatformScope.maybeOf(context);
+
+  static PlatformTarget of(BuildContext context) =>
+      ProjectedPlatformScope.of(context);
+
   factory PlatformTarget.fromContext(BuildContext context) {
-    final mq = MediaQuery.of(context);
-    final width = mq.size.width;
-    final windowClass = WindowClass.fromWidth(width);
-    final textScaleFactor = mq.textScaler.scale(1.0);
+    final Size size = MediaQuery.maybeSizeOf(context) ?? const Size(800, 600);
+    final double width = size.width;
+    final WindowClass windowClass = WindowClass.fromWidth(width);
+    final TextScaler textScaler =
+        MediaQuery.maybeTextScalerOf(context) ?? TextScaler.noScaling;
+    final double textScaleFactor = textScaler.scale(1.0);
 
     if (kIsWeb) {
       return WebTarget(
@@ -64,6 +74,24 @@ sealed class PlatformTarget {
         ); // Fallback
     }
   }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other.runtimeType == runtimeType &&
+        other is PlatformTarget &&
+        other.input == input &&
+        other.windowClass == windowClass &&
+        other.textScaleFactor == textScaleFactor;
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, input, windowClass, textScaleFactor);
+
+  @override
+  String toString() =>
+      '$runtimeType(input: $input, windowClass: $windowClass, textScaleFactor: $textScaleFactor)';
 }
 
 final class AppleTarget extends PlatformTarget {

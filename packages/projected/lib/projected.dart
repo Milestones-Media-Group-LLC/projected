@@ -1,8 +1,10 @@
 export 'src/contracts/projected_state_interface.dart';
 export 'src/contracts/projected_intent_interface.dart';
 export 'src/contracts/projection_matrix.dart';
+export 'src/cache/cached_projection_matrix.dart';
 export 'src/platform/platform_capabilities.dart';
 export 'src/platform/platform_target.dart';
+export 'src/platform/projected_platform_scope.dart';
 export 'src/primitives/interactive_boundary.dart';
 export 'src/primitives/projected_surface.dart';
 export 'src/primitives/projected_surface_painter.dart';

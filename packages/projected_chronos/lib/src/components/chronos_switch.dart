@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+import '../cache/chronos_projection_matrix.dart';
 import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_switch_projectors.dart';
 
@@ -30,6 +31,9 @@ class ChronosSwitch extends StatelessWidget {
         ? projectChronosSwitchThumbSelected
         : projectChronosSwitchThumbUnselected;
 
+    final trackMatrix = ChronosProjectionMatrix.compute(tokens, trackProjector);
+    final thumbMatrix = ChronosProjectionMatrix.compute(tokens, thumbProjector);
+
     return Semantics(
       container: true,
       toggled: value,
@@ -42,8 +46,8 @@ class ChronosSwitch extends StatelessWidget {
           if (intent is TapIntent) onChanged?.call(!value);
         },
         builder: (context, state, dispatch) {
-          final trackProjection = trackProjector(tokens, state);
-          final thumbProjection = thumbProjector(tokens, state);
+          final trackProjection = trackMatrix.project(tokens, state);
+          final thumbProjection = thumbMatrix.project(tokens, state);
 
           return ProjectedSurface(
             projection: trackProjection,

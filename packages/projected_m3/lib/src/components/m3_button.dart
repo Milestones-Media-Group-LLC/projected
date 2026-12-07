@@ -122,14 +122,14 @@ class M3Button extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).colorScheme.toM3Tokens();
-    final matrix = M3ProjectionMatrix.compute(tokens, _baseProjector);
+    final matrix = M3ProjectionMatrix.compute(
+      tokens,
+      _baseProjector,
+      platformTarget: ProjectedPlatformScope.maybeOf(context),
+    );
     final bool isEnabled = explicitState != null
         ? explicitState!.isInteractive
         : onPressed != null;
-
-    // Create an O(1) projector using the matrix
-    SurfaceProjection cachedProjector(M3ColorScheme t, InteractionPhase s) =>
-        matrix.project(t, s);
 
     return Semantics(
       container: true,
@@ -144,7 +144,7 @@ class M3Button extends StatelessWidget {
           if (intent is TapIntent) onPressed?.call();
         },
         builder: (context, state, dispatch) {
-          final projection = cachedProjector(tokens, state);
+          final projection = matrix.project(tokens, state);
 
           return ProjectedSurface(
             projection: projection,

@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
-import '../tokens/m3_color_scheme.dart';
 import '../projectors/m3_slider_projectors.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../adapters/m3_adapter.dart';
@@ -40,13 +39,6 @@ class M3Slider extends StatelessWidget {
       projectM3SliderThumb,
     );
 
-    SurfaceProjection cachedActive(M3ColorScheme t, InteractionPhase s) =>
-        activeMatrix.project(t, s);
-    SurfaceProjection cachedInactive(M3ColorScheme t, InteractionPhase s) =>
-        inactiveMatrix.project(t, s);
-    SurfaceProjection cachedThumb(M3ColorScheme t, InteractionPhase s) =>
-        thumbMatrix.project(t, s);
-
     final double fraction = (value - min) / (max - min);
     final double step = (max - min) * 0.1;
     final double increased = (value + step).clamp(min, max);
@@ -67,9 +59,9 @@ class M3Slider extends StatelessWidget {
         stateResolver: (states) =>
             InteractionPhase.resolve(states, disabled: onChanged == null),
         builder: (context, state, dispatch) {
-          final activeProjection = cachedActive(tokens, state);
-          final inactiveProjection = cachedInactive(tokens, state);
-          final thumbProjection = cachedThumb(tokens, state);
+          final activeProjection = activeMatrix.project(tokens, state);
+          final inactiveProjection = inactiveMatrix.project(tokens, state);
+          final thumbProjection = thumbMatrix.project(tokens, state);
 
           return GestureDetector(
             behavior: HitTestBehavior.opaque,

@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
-import '../tokens/m3_color_scheme.dart';
 import '../projectors/m3_switch_projectors.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../adapters/m3_adapter.dart';
@@ -35,15 +34,6 @@ class M3Switch extends StatelessWidget {
     final trackMatrix = M3ProjectionMatrix.compute(tokens, trackProjector);
     final thumbMatrix = M3ProjectionMatrix.compute(tokens, thumbProjector);
 
-    SurfaceProjection cachedTrackProjector(
-      M3ColorScheme t,
-      InteractionPhase s,
-    ) => trackMatrix.project(t, s);
-    SurfaceProjection cachedThumbProjector(
-      M3ColorScheme t,
-      InteractionPhase s,
-    ) => thumbMatrix.project(t, s);
-
     return Semantics(
       container: true,
       toggled: value,
@@ -56,8 +46,8 @@ class M3Switch extends StatelessWidget {
           if (intent is TapIntent) onChanged?.call(!value);
         },
         builder: (context, state, dispatch) {
-          final trackProjection = cachedTrackProjector(tokens, state);
-          final thumbProjection = cachedThumbProjector(tokens, state);
+          final trackProjection = trackMatrix.project(tokens, state);
+          final thumbProjection = thumbMatrix.project(tokens, state);
 
           return ProjectedSurface(
             projection: trackProjection,

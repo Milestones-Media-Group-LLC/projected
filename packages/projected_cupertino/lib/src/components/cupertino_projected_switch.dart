@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:projected/projected.dart';
+import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_switch_projectors.dart';
 import '../adapters/cupertino_adapter.dart';
 
@@ -24,6 +25,14 @@ class CupertinoProjectedSwitch extends StatelessWidget {
     final trackProjector = value
         ? projectCupertinoSwitchTrackSelected
         : projectCupertinoSwitchTrackUnselected;
+    final trackMatrix = CupertinoProjectionMatrix.compute(
+      tokens,
+      trackProjector,
+    );
+    final thumbMatrix = CupertinoProjectionMatrix.compute(
+      tokens,
+      projectCupertinoSwitchThumb,
+    );
 
     return Semantics(
       container: true,
@@ -37,8 +46,8 @@ class CupertinoProjectedSwitch extends StatelessWidget {
           if (intent is TapIntent) onChanged?.call(!value);
         },
         builder: (context, state, dispatch) {
-          final trackProjection = trackProjector(tokens, state);
-          final thumbProjection = projectCupertinoSwitchThumb(tokens, state);
+          final trackProjection = trackMatrix.project(tokens, state);
+          final thumbProjection = thumbMatrix.project(tokens, state);
 
           return ProjectedSurface(
             projection: trackProjection,

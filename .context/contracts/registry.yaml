@@ -9,6 +9,7 @@ contracts:
       - packages/projected/lib/src/primitives/interactive_boundary.dart
     implementation:
       - packages/projected/lib/projected.dart
+      - packages/projected/lib/src/cache/cached_projection_matrix.dart
       - packages/projected/lib/src/state/standard_interaction_phase.dart
       - packages/projected/lib/src/intents/standard_intents.dart
       - packages/projected/lib/src/projections/projector.dart
@@ -22,6 +23,7 @@ contracts:
       - packages/projected_cupertino/lib/projected_cupertino.dart
       - packages/projected_chronos/lib/projected_chronos.dart
     verification:
+      - packages/projected/test/cached_projection_matrix_test.dart
       - packages/projected/test/generic_state_test.dart
       - packages/projected/test/interactive_boundary_test.dart
       - packages/projected/test/projected_surface_painter_test.dart
@@ -32,9 +34,11 @@ contracts:
     authority:
       - packages/projected/lib/src/platform/platform_target.dart
       - packages/projected/lib/src/platform/platform_capabilities.dart
+      - packages/projected/lib/src/platform/projected_platform_scope.dart
     implementation:
       - packages/projected/lib/src/platform/platform_target.dart
       - packages/projected/lib/src/platform/platform_capabilities.dart
+      - packages/projected/lib/src/platform/projected_platform_scope.dart
     consumers:
       - packages/projected/lib/projected.dart
     verification:
@@ -77,6 +81,7 @@ contracts:
       - packages/projected_cupertino/lib/projected_cupertino.dart
       - packages/projected_cupertino/lib/src/tokens/cupertino_tokens.dart
       - packages/projected_cupertino/lib/src/adapters/cupertino_adapter.dart
+      - packages/projected_cupertino/lib/src/cache/cupertino_projection_matrix.dart
     implementation:
       - packages/projected_cupertino/lib/src/components/cupertino_projected_button.dart
       - packages/projected_cupertino/lib/src/components/cupertino_projected_checkbox.dart
@@ -96,6 +101,7 @@ contracts:
     verification:
       - packages/projected_cupertino/test/cupertino_controls_test.dart
       - packages/projected_cupertino/test/cupertino_projected_slider_test.dart
+      - packages/projected_cupertino/test/cupertino_projection_matrix_test.dart
       - packages/projected_cupertino/test/cupertino_projectors_test.dart
       - packages/projected_cupertino/test/cupertino_slider_projectors_test.dart
 
@@ -103,6 +109,7 @@ contracts:
     authority:
       - packages/projected_chronos/lib/projected_chronos.dart
       - packages/projected_chronos/lib/src/tokens/chronos_tokens.dart
+      - packages/projected_chronos/lib/src/cache/chronos_projection_matrix.dart
       - packages/projected_chronos/lib/src/shapes/chronos_bracket_border.dart
       - packages/projected_chronos/lib/src/scaffolds/lcars_scaffold.dart
     implementation:
@@ -125,6 +132,7 @@ contracts:
     verification:
       - packages/projected_chronos/test/chronos_controls_test.dart
       - packages/projected_chronos/test/chronos_panel_projector_test.dart
+      - packages/projected_chronos/test/chronos_projection_matrix_test.dart
       - packages/projected_chronos/test/chronos_slider_projectors_test.dart
       - packages/projected_chronos/test/chronos_slider_test.dart
       - packages/projected_chronos/test/chronos_tokens_test.dart

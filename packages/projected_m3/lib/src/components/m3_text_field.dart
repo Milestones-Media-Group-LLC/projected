@@ -147,11 +147,11 @@ class _M3TextFieldState extends State<M3TextField> {
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).colorScheme.toM3Tokens();
-    final matrix = M3ProjectionMatrix.compute(tokens, widget._baseProjector);
-
-    // Create an O(1) projector using the matrix
-    SurfaceProjection cachedProjector(M3ColorScheme t, InteractionPhase s) =>
-        matrix.project(t, s);
+    final matrix = M3ProjectionMatrix.compute(
+      tokens,
+      widget._baseProjector,
+      platformTarget: ProjectedPlatformScope.maybeOf(context),
+    );
 
     return Semantics(
       enabled: widget.enabled,
@@ -175,7 +175,7 @@ class _M3TextFieldState extends State<M3TextField> {
           }
         },
         builder: (context, state, dispatch) {
-          final projection = cachedProjector(tokens, state);
+          final projection = matrix.project(tokens, state);
 
           Widget input = EditableText(
             controller: _effectiveController,

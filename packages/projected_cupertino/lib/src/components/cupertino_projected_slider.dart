@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:projected/projected.dart';
 import '../adapters/cupertino_adapter.dart';
+import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_slider_projectors.dart';
 
 class CupertinoProjectedSlider extends StatelessWidget {
@@ -23,6 +24,18 @@ class CupertinoProjectedSlider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = CupertinoTheme.of(context).toCupertinoTokens();
+    final activeMatrix = CupertinoProjectionMatrix.compute(
+      tokens,
+      projectCupertinoSliderActiveTrack,
+    );
+    final inactiveMatrix = CupertinoProjectionMatrix.compute(
+      tokens,
+      projectCupertinoSliderInactiveTrack,
+    );
+    final thumbMatrix = CupertinoProjectionMatrix.compute(
+      tokens,
+      projectCupertinoSliderThumb,
+    );
     final double fraction = (value - min) / (max - min);
     final double step = (max - min) * 0.1;
     final double increased = (value + step).clamp(min, max);
@@ -43,15 +56,9 @@ class CupertinoProjectedSlider extends StatelessWidget {
         stateResolver: (states) =>
             InteractionPhase.resolve(states, disabled: onChanged == null),
         builder: (context, state, dispatch) {
-          final activeProjection = projectCupertinoSliderActiveTrack(
-            tokens,
-            state,
-          );
-          final inactiveProjection = projectCupertinoSliderInactiveTrack(
-            tokens,
-            state,
-          );
-          final thumbProjection = projectCupertinoSliderThumb(tokens, state);
+          final activeProjection = activeMatrix.project(tokens, state);
+          final inactiveProjection = inactiveMatrix.project(tokens, state);
+          final thumbProjection = thumbMatrix.project(tokens, state);
 
           return GestureDetector(
             behavior: HitTestBehavior.opaque,

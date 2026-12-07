@@ -9,8 +9,10 @@ nodes:
       - packages/projected/lib/src/contracts/projected_state_interface.dart
       - packages/projected/lib/src/contracts/projected_intent_interface.dart
       - packages/projected/lib/src/contracts/projection_matrix.dart
+      - packages/projected/lib/src/cache/cached_projection_matrix.dart
       - packages/projected/lib/src/platform/platform_capabilities.dart
       - packages/projected/lib/src/platform/platform_target.dart
+      - packages/projected/lib/src/platform/projected_platform_scope.dart
       - packages/projected/lib/src/primitives/interactive_boundary.dart
       - packages/projected/lib/src/primitives/projected_surface.dart
       - packages/projected/lib/src/primitives/projected_surface_painter.dart
@@ -22,6 +24,7 @@ nodes:
       - packages/projected/lib/src/extensions/projector_pipeline.dart
     related: [projected_m3, projected_cupertino, projected_chronos, tooling_and_ci]
     tests:
+      - packages/projected/test/cached_projection_matrix_test.dart
       - packages/projected/test/generic_state_test.dart
       - packages/projected/test/interactive_boundary_test.dart
       - packages/projected/test/platform_target_test.dart
@@ -69,6 +72,7 @@ nodes:
       - packages/projected_cupertino/pubspec.yaml
       - packages/projected_cupertino/lib/projected_cupertino.dart
       - packages/projected_cupertino/lib/src/tokens/cupertino_tokens.dart
+      - packages/projected_cupertino/lib/src/cache/cupertino_projection_matrix.dart
       - packages/projected_cupertino/lib/src/adapters/cupertino_adapter.dart
       - packages/projected_cupertino/lib/src/components/cupertino_projected_button.dart
       - packages/projected_cupertino/lib/src/components/cupertino_projected_checkbox.dart
@@ -87,6 +91,7 @@ nodes:
     tests:
       - packages/projected_cupertino/test/cupertino_controls_test.dart
       - packages/projected_cupertino/test/cupertino_projected_slider_test.dart
+      - packages/projected_cupertino/test/cupertino_projection_matrix_test.dart
       - packages/projected_cupertino/test/cupertino_projectors_test.dart
       - packages/projected_cupertino/test/cupertino_slider_projectors_test.dart
     contracts: [core_state_and_intent, cupertino_projection_suite]
@@ -97,6 +102,7 @@ nodes:
       - packages/projected_chronos/pubspec.yaml
       - packages/projected_chronos/lib/projected_chronos.dart
       - packages/projected_chronos/lib/src/tokens/chronos_tokens.dart
+      - packages/projected_chronos/lib/src/cache/chronos_projection_matrix.dart
       - packages/projected_chronos/lib/src/shapes/chronos_bracket_border.dart
       - packages/projected_chronos/lib/src/shapes/chronos_painter.dart
       - packages/projected_chronos/lib/src/scaffolds/lcars_elbow_painter.dart
@@ -117,6 +123,7 @@ nodes:
     tests:
       - packages/projected_chronos/test/chronos_controls_test.dart
       - packages/projected_chronos/test/chronos_panel_projector_test.dart
+      - packages/projected_chronos/test/chronos_projection_matrix_test.dart
       - packages/projected_chronos/test/chronos_slider_projectors_test.dart
       - packages/projected_chronos/test/chronos_slider_test.dart
       - packages/projected_chronos/test/chronos_tokens_test.dart

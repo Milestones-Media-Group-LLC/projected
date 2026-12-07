@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
-import '../tokens/m3_color_scheme.dart';
 import '../projectors/m3_radio_projectors.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../adapters/m3_adapter.dart';
@@ -33,9 +32,6 @@ class M3Radio<T> extends StatelessWidget {
         : projectM3RadioUnselected;
     final matrix = M3ProjectionMatrix.compute(tokens, projector);
 
-    SurfaceProjection cachedProjector(M3ColorScheme t, InteractionPhase s) =>
-        matrix.project(t, s);
-
     return Semantics(
       container: true,
       inMutuallyExclusiveGroup: true,
@@ -49,7 +45,7 @@ class M3Radio<T> extends StatelessWidget {
           if (intent is TapIntent && !_selected) onChanged?.call(value);
         },
         builder: (context, state, dispatch) {
-          final projection = cachedProjector(tokens, state);
+          final projection = matrix.project(tokens, state);
 
           return ProjectedSurface(
             projection: projection,
