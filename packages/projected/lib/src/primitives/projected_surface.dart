@@ -73,6 +73,7 @@ class ProjectedSurface extends StatelessWidget {
     }
 
     final Widget animatedContainer = AnimatedContainer(
+      key: ValueKey<Object>(_decorationTransitionFamily(projection.decoration)),
       duration: effectiveDuration,
       curve: projection.curve,
       padding: projection.padding,
@@ -87,4 +88,11 @@ class ProjectedSurface extends StatelessWidget {
       child: animatedContainer,
     );
   }
+}
+
+Object _decorationTransitionFamily(Decoration decoration) {
+  if (decoration is BoxDecoration) {
+    return decoration.shape;
+  }
+  return decoration.runtimeType;
 }

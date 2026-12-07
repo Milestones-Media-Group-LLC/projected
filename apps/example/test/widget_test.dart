@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:example/galleries/theme_pack_gallery.dart';
 import 'package:example/main.dart';
 import 'package:projected/projected.dart';
 import 'package:projected_chronos/projected_chronos.dart';
@@ -62,6 +63,59 @@ void main() {
         ChronosThemeScope.of(tester.element(find.byType(ChronosPanel).first)),
         equals(ChronosTokens.tokyoNight),
       );
+    },
+  );
+
+  testWidgets(
+    'Packs tab renders custom Neo-Brutalist pack and hot-swaps M3, Cupertino, Chronos, and Forked packs',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(const GalleryApp());
+
+      await tester.tap(find.text('Packs'));
+      await tester.pumpAndSettle();
+
+      Finder inPacks(String text) => find.descendant(
+        of: find.byType(ThemePackGallery),
+        matching: find.text(text),
+      );
+
+      // Initial custom Neo-Brutalist pack is active with extension + custom domain slot.
+      expect(inPacks('example.neo_brutalist'), findsOneWidget);
+      expect(inPacks('RAW GEOMETRY // 0PX RADIUS'), findsOneWidget);
+      expect(
+        inPacks('CUSTOM DOMAIN SLOT (neo_brutalist.callout) // IDLE'),
+        findsOneWidget,
+      );
+
+      await tester.tap(inPacks('PRIMARY'));
+      await tester.pumpAndSettle();
+      expect(inPacks('ACTIONS & VARIANTS (1)'), findsOneWidget);
+
+      // Hot-swap the exact same widget tree to Material 3.
+      await tester.tap(inPacks('Material 3'));
+      await tester.pumpAndSettle();
+      expect(inPacks('projected.m3'), findsOneWidget);
+      expect(inPacks('RAW GEOMETRY // 0PX RADIUS'), findsNothing);
+      expect(inPacks('ACTIONS & VARIANTS (1)'), findsOneWidget);
+
+      // Hot-swap to Cupertino.
+      await tester.tap(inPacks('Cupertino'));
+      await tester.pumpAndSettle();
+      expect(inPacks('projected.cupertino'), findsOneWidget);
+
+      // Hot-swap to Chronos.
+      await tester.tap(inPacks('Chronos'));
+      await tester.pumpAndSettle();
+      expect(inPacks('projected.chronos.lcars'), findsOneWidget);
+
+      // Hot-swap to user-customized fork pack and verify button stays interactive.
+      await tester.tap(inPacks('Custom Fork'));
+      await tester.pumpAndSettle();
+      expect(inPacks('example.user_fork.amber_ops'), findsOneWidget);
+
+      await tester.tap(inPacks('PRIMARY'));
+      await tester.pumpAndSettle();
+      expect(inPacks('ACTIONS & VARIANTS (2)'), findsOneWidget);
     },
   );
 }

@@ -1,5 +1,6 @@
 export 'src/tokens/chronos_tokens.dart';
 export 'src/theme/chronos_theme_scope.dart';
+export 'src/pack/chronos_theme_pack.dart';
 export 'src/cache/chronos_projection_matrix.dart';
 export 'src/shapes/chronos_bracket_border.dart';
 export 'src/shapes/chronos_painter.dart';

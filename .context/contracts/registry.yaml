@@ -46,11 +46,44 @@ contracts:
     verification:
       - packages/projected/test/platform_target_test.dart
 
+  - id: custom_theme_packs
+    authority:
+      - packages/projected/lib/src/pack/projected_slot.dart
+      - packages/projected/lib/src/pack/projected_pack_policy.dart
+      - packages/projected/lib/src/pack/projected_theme_pack.dart
+      - packages/projected/lib/src/pack/projected_theme_pack_scope.dart
+    implementation:
+      - packages/projected/lib/src/pack/projected_slot.dart
+      - packages/projected/lib/src/pack/projected_pack_policy.dart
+      - packages/projected/lib/src/pack/projected_theme_pack.dart
+      - packages/projected/lib/src/pack/projected_theme_pack_scope.dart
+      - packages/projected/lib/src/components/projected_button.dart
+      - packages/projected/lib/src/components/projected_icon_button.dart
+      - packages/projected/lib/src/components/projected_panel.dart
+      - packages/projected/lib/src/components/projected_badge.dart
+      - packages/projected/lib/src/components/projected_switch.dart
+      - packages/projected/lib/src/components/projected_checkbox.dart
+      - packages/projected/lib/src/components/projected_radio.dart
+      - packages/projected/lib/src/components/projected_segmented_control.dart
+    consumers:
+      - packages/projected_chronos/lib/src/pack/chronos_theme_pack.dart
+      - packages/projected_m3/lib/src/pack/m3_theme_pack.dart
+      - packages/projected_cupertino/lib/src/pack/cupertino_theme_pack.dart
+      - apps/example/lib/packs/neo_brutalist_pack.dart
+      - apps/example/lib/galleries/theme_pack_gallery.dart
+    verification:
+      - packages/projected/test/projected_theme_pack_test.dart
+      - packages/projected_chronos/test/chronos_theme_pack_test.dart
+      - packages/projected_m3/test/m3_theme_pack_test.dart
+      - packages/projected_cupertino/test/cupertino_theme_pack_test.dart
+      - apps/example/test/widget_test.dart
+
   - id: m3_projection_suite
     authority:
       - packages/projected_m3/lib/projected_m3.dart
       - packages/projected_m3/lib/src/tokens/m3_color_scheme.dart
       - packages/projected_m3/lib/src/adapters/m3_adapter.dart
+      - packages/projected_m3/lib/src/pack/m3_theme_pack.dart
       - packages/projected_m3/lib/src/cache/m3_projection_matrix.dart
     implementation:
       - packages/projected_m3/lib/src/tokens/m3_elevation.dart
@@ -68,6 +101,7 @@ contracts:
       - packages/projected_m3/lib/src/projectors/m3_text_field_projectors.dart
     consumers:
       - apps/example/lib/galleries/material_gallery.dart
+      - apps/example/lib/galleries/theme_pack_gallery.dart
     verification:
       - packages/projected_m3/test/m3_button_projectors_test.dart
       - packages/projected_m3/test/m3_button_test.dart
@@ -77,12 +111,14 @@ contracts:
       - packages/projected_m3/test/m3_slider_projectors_test.dart
       - packages/projected_m3/test/m3_slider_test.dart
       - packages/projected_m3/test/m3_text_field_test.dart
+      - packages/projected_m3/test/m3_theme_pack_test.dart
 
   - id: cupertino_projection_suite
     authority:
       - packages/projected_cupertino/lib/projected_cupertino.dart
       - packages/projected_cupertino/lib/src/tokens/cupertino_tokens.dart
       - packages/projected_cupertino/lib/src/adapters/cupertino_adapter.dart
+      - packages/projected_cupertino/lib/src/pack/cupertino_theme_pack.dart
       - packages/projected_cupertino/lib/src/cache/cupertino_projection_matrix.dart
     implementation:
       - packages/projected_cupertino/lib/src/components/cupertino_projected_button.dart
@@ -100,18 +136,21 @@ contracts:
       - packages/projected_cupertino/lib/src/projectors/cupertino_text_field_projectors.dart
     consumers:
       - apps/example/lib/galleries/cupertino_gallery.dart
+      - apps/example/lib/galleries/theme_pack_gallery.dart
     verification:
       - packages/projected_cupertino/test/cupertino_controls_test.dart
       - packages/projected_cupertino/test/cupertino_projected_slider_test.dart
       - packages/projected_cupertino/test/cupertino_projection_matrix_test.dart
       - packages/projected_cupertino/test/cupertino_projectors_test.dart
       - packages/projected_cupertino/test/cupertino_slider_projectors_test.dart
+      - packages/projected_cupertino/test/cupertino_theme_pack_test.dart
 
   - id: chronos_projection_suite
     authority:
       - packages/projected_chronos/lib/projected_chronos.dart
       - packages/projected_chronos/lib/src/tokens/chronos_tokens.dart
       - packages/projected_chronos/lib/src/theme/chronos_theme_scope.dart
+      - packages/projected_chronos/lib/src/pack/chronos_theme_pack.dart
       - packages/projected_chronos/lib/src/cache/chronos_projection_matrix.dart
       - packages/projected_chronos/lib/src/shapes/chronos_bracket_border.dart
       - packages/projected_chronos/lib/src/scaffolds/lcars_scaffold.dart
@@ -140,6 +179,7 @@ contracts:
       - packages/projected_chronos/lib/src/projectors/chronos_text_field_projectors.dart
     consumers:
       - apps/example/lib/galleries/chronos_gallery.dart
+      - apps/example/lib/galleries/theme_pack_gallery.dart
     verification:
       - packages/projected_chronos/test/chronos_components_test.dart
       - packages/projected_chronos/test/chronos_controls_test.dart
@@ -147,6 +187,7 @@ contracts:
       - packages/projected_chronos/test/chronos_projection_matrix_test.dart
       - packages/projected_chronos/test/chronos_slider_projectors_test.dart
       - packages/projected_chronos/test/chronos_slider_test.dart
+      - packages/projected_chronos/test/chronos_theme_pack_test.dart
       - packages/projected_chronos/test/chronos_tokens_test.dart
 
   - id: w3c_token_cli
@@ -156,10 +197,12 @@ contracts:
     implementation:
       - packages/projected_cli/lib/src/generator/token_parser.dart
       - packages/projected_cli/lib/src/generator/token_emitter.dart
+      - packages/projected_cli/lib/src/generator/pack_scaffold_emitter.dart
     consumers:
       - packages/projected_cli/bin/projected.dart
     verification:
       - packages/projected_cli/test/cli_test.dart
+      - packages/projected_cli/test/pack_scaffold_test.dart
       - packages/projected_cli/test/token_compiler_test.dart
 
   - id: invariants_and_ci
