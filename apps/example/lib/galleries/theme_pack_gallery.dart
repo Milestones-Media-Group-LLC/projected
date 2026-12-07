@@ -3,10 +3,11 @@ import 'package:projected/projected.dart';
 import 'package:projected_chronos/projected_chronos.dart';
 import 'package:projected_cupertino/projected_cupertino.dart';
 import 'package:projected_m3/projected_m3.dart';
+import 'package:projected_stadium/projected_stadium.dart';
 
 import '../packs/neo_brutalist_pack.dart';
 
-enum _PackChoice { neoBrutalist, m3, cupertino, chronos, customFork }
+enum _PackChoice { neoBrutalist, m3, cupertino, chronos, stadium, customFork }
 
 class ThemePackGallery extends StatefulWidget {
   final bool isDark;
@@ -19,11 +20,27 @@ class ThemePackGallery extends StatefulWidget {
 
 class _ThemePackGalleryState extends State<ThemePackGallery> {
   _PackChoice _choice = _PackChoice.neoBrutalist;
+  StadiumPreset _stadiumPreset = StadiumPreset.nightStadium;
+  bool _stadiumTeamBrand = false;
+  StadiumOdkPhase _odkPhase = StadiumOdkPhase.offense;
+  String _selectedPlayTag = 'RUN';
   bool _switchValue = true;
   bool _checkboxValue = true;
   String _radioValue = 'slots';
   String _segmentValue = 'design';
   int _buttonPressCount = 0;
+
+  StadiumTokens _resolveStadiumTokens() {
+    final StadiumTokens base = StadiumTokens.fromPreset(_stadiumPreset);
+    if (!_stadiumTeamBrand) {
+      return base;
+    }
+    return base.withTeamColors(
+      primary: const Color(0xFFB91C1C),
+      secondary: const Color(0xFFFACC15),
+      name: '${base.name} (Team Brand)',
+    );
+  }
 
   ProjectedThemePack _buildActivePack() {
     switch (_choice) {
@@ -41,6 +58,8 @@ class _ThemePackGalleryState extends State<ThemePackGallery> {
         );
       case _PackChoice.chronos:
         return chronosThemePackPreset(ChronosTheme.lcars);
+      case _PackChoice.stadium:
+        return stadiumThemePack(_resolveStadiumTokens());
       case _PackChoice.customFork:
         return chronosThemePackPreset(ChronosTheme.tokyoNight).customize(
           id: 'example.user_fork.amber_ops',
@@ -65,6 +84,7 @@ class _ThemePackGalleryState extends State<ThemePackGallery> {
       _PackChoice.cupertino =>
         widget.isDark ? const Color(0xFF0B0B0D) : const Color(0xFFF2F2F7),
       _PackChoice.chronos => ChronosTokens.lcars.background,
+      _PackChoice.stadium => StadiumTokens.fromPreset(_stadiumPreset).canvas,
       _PackChoice.customFork => ChronosTokens.tokyoNight.background,
     };
 
@@ -97,7 +117,7 @@ class _ThemePackGalleryState extends State<ThemePackGallery> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         const Text(
-                          'One pack-agnostic widget tree below renders M3, Cupertino, Chronos, your own Neo-Brutalist pack, or a forked pack override.',
+                          'One pack-agnostic widget tree below renders M3, Cupertino, Chronos, Stadium, your own Neo-Brutalist pack, or a forked pack override.',
                         ),
                         if (gridExt != null) ...<Widget>[
                           const SizedBox(height: 8),
@@ -131,14 +151,140 @@ class _ThemePackGalleryState extends State<ThemePackGallery> {
                               label: Text('Chronos'),
                             ),
                             ProjectedSegment<_PackChoice>(
+                              value: _PackChoice.stadium,
+                              label: Text('Stadium'),
+                            ),
+                            ProjectedSegment<_PackChoice>(
                               value: _PackChoice.customFork,
                               label: Text('Custom Fork'),
                             ),
                           ],
                         ),
+                        if (_choice == _PackChoice.stadium) ...<Widget>[
+                          const SizedBox(height: 12),
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 10,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: <Widget>[
+                              ProjectedSegmentedControl<StadiumPreset>(
+                                semanticLabel: 'Stadium lighting preset',
+                                selected: _stadiumPreset,
+                                onChanged: (StadiumPreset next) {
+                                  setState(() => _stadiumPreset = next);
+                                },
+                                segments:
+                                    const <ProjectedSegment<StadiumPreset>>[
+                                      ProjectedSegment<StadiumPreset>(
+                                        value: StadiumPreset.nightStadium,
+                                        label: Text('Night'),
+                                      ),
+                                      ProjectedSegment<StadiumPreset>(
+                                        value: StadiumPreset.sunlightSideline,
+                                        label: Text('Sunlight'),
+                                      ),
+                                      ProjectedSegment<StadiumPreset>(
+                                        value: StadiumPreset.filmRoom,
+                                        label: Text('Film Room'),
+                                      ),
+                                      ProjectedSegment<StadiumPreset>(
+                                        value: StadiumPreset.pressBox,
+                                        label: Text('Press Box'),
+                                      ),
+                                    ],
+                              ),
+                              ProjectedButton(
+                                selected: _stadiumTeamBrand,
+                                onPressed: () {
+                                  setState(
+                                    () =>
+                                        _stadiumTeamBrand = !_stadiumTeamBrand,
+                                  );
+                                },
+                                child: const Text('Team Brand'),
+                              ),
+                            ],
+                          ),
+                        ],
                       ],
                     ),
                   ),
+                  if (_choice == _PackChoice.stadium) ...<Widget>[
+                    const SizedBox(height: 16),
+                    ProjectedPanel.card(
+                      title: Text(
+                        'RIVET / DNA OS SPORTS HUD // ${_odkPhase.code} · $_selectedPlayTag',
+                      ),
+                      trailing: const StadiumTallyBadge(
+                        state: StadiumTallyState.recording,
+                        channel: 'CAM 1',
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          const StadiumScoreboardStrip(
+                            homeTeam: 'HOME',
+                            homeScore: 24,
+                            awayTeam: 'AWAY',
+                            awayScore: 17,
+                            period: 'Q3',
+                            clock: '04:22',
+                            downAndDistance: '2ND & 4 · OPP 32',
+                            liveStatus: StadiumLiveStatus.live,
+                          ),
+                          const SizedBox(height: 12),
+                          const Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: <Widget>[
+                              StadiumLiveBadge(
+                                status: StadiumLiveStatus.live,
+                                detail: '1080p60',
+                              ),
+                              StadiumLiveBadge(
+                                status: StadiumLiveStatus.syncing,
+                                detail: 'MINIO',
+                              ),
+                              StadiumTallyBadge(
+                                state: StadiumTallyState.program,
+                                channel: 'PGM 2',
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          StadiumOdkSelector(
+                            selected: _odkPhase,
+                            onChanged: (StadiumOdkPhase next) {
+                              setState(() => _odkPhase = next);
+                            },
+                          ),
+                          const SizedBox(height: 12),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children:
+                                <(String label, String shortcut)>[
+                                  ('RUN', 'R'),
+                                  ('PASS', 'P'),
+                                  ('BLITZ', 'B'),
+                                  ('1ST DN', '1'),
+                                ].map(((String label, String shortcut) item) {
+                                  return StadiumPlayTagButton(
+                                    label: item.$1,
+                                    shortcutHint: item.$2,
+                                    selected: _selectedPlayTag == item.$1,
+                                    onPressed: () {
+                                      setState(
+                                        () => _selectedPlayTag = item.$1,
+                                      );
+                                    },
+                                  );
+                                }).toList(),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   ProjectedPanel.card(
                     title: Text('ACTIONS & VARIANTS ($_buttonPressCount)'),

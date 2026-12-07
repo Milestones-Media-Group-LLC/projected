@@ -35,7 +35,7 @@ nodes:
       - packages/projected/lib/src/components/projected_checkbox.dart
       - packages/projected/lib/src/components/projected_radio.dart
       - packages/projected/lib/src/components/projected_segmented_control.dart
-    related: [projected_m3, projected_cupertino, projected_chronos, tooling_and_ci]
+    related: [projected_m3, projected_cupertino, projected_chronos, projected_stadium, tooling_and_ci]
     tests:
       - packages/projected/test/cached_projection_matrix_test.dart
       - packages/projected/test/generic_state_test.dart
@@ -160,6 +160,26 @@ nodes:
       - packages/projected_chronos/test/chronos_tokens_test.dart
     contracts: [core_state_and_intent, custom_theme_packs, chronos_projection_suite]
 
+  - id: projected_stadium
+    path: packages/projected_stadium
+    files:
+      - packages/projected_stadium/pubspec.yaml
+      - packages/projected_stadium/lib/projected_stadium.dart
+      - packages/projected_stadium/lib/src/tokens/stadium_tokens.dart
+      - packages/projected_stadium/lib/src/pack/stadium_slots.dart
+      - packages/projected_stadium/lib/src/pack/stadium_pack_lookup.dart
+      - packages/projected_stadium/lib/src/pack/stadium_theme_pack.dart
+      - packages/projected_stadium/lib/src/projectors/stadium_projectors.dart
+      - packages/projected_stadium/lib/src/components/stadium_live_badge.dart
+      - packages/projected_stadium/lib/src/components/stadium_odk_selector.dart
+      - packages/projected_stadium/lib/src/components/stadium_play_tag_button.dart
+      - packages/projected_stadium/lib/src/components/stadium_scoreboard_strip.dart
+      - packages/projected_stadium/lib/src/components/stadium_tally_badge.dart
+    related: [projected_core, example_gallery, tooling_and_ci]
+    tests:
+      - packages/projected_stadium/test/stadium_theme_pack_test.dart
+    contracts: [core_state_and_intent, custom_theme_packs, stadium_sports_pack]
+
   - id: projected_cli
     path: packages/projected_cli
     files:
@@ -188,11 +208,11 @@ nodes:
       - apps/example/lib/galleries/chronos_gallery.dart
       - apps/example/lib/galleries/theme_pack_gallery.dart
       - apps/example/lib/packs/neo_brutalist_pack.dart
-    related: [projected_core, projected_m3, projected_cupertino, projected_chronos]
+    related: [projected_core, projected_m3, projected_cupertino, projected_chronos, projected_stadium]
     tests:
       - apps/example/test/widget_test.dart
       - apps/example/test/screenshot_test.dart
-    contracts: [custom_theme_packs, m3_projection_suite, cupertino_projection_suite, chronos_projection_suite]
+    contracts: [custom_theme_packs, m3_projection_suite, cupertino_projection_suite, chronos_projection_suite, stadium_sports_pack]
 
   - id: tooling_and_ci
     path: tool
@@ -210,7 +230,7 @@ nodes:
       - .github/workflows/rc-autotag.yml
       - .github/rulesets/integration.json
       - .github/rulesets/main.json
-    related: [projected_core, projected_m3, projected_cupertino, projected_chronos, projected_cli, context_governance]
+    related: [projected_core, projected_m3, projected_cupertino, projected_chronos, projected_stadium, projected_cli, context_governance]
     tests:
       - tool/lint_invariants.dart
     contracts: [invariants_and_ci]
