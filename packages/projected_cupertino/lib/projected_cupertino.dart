@@ -2,6 +2,7 @@ export 'src/tokens/cupertino_tokens.dart';
 export 'src/cache/cupertino_projection_matrix.dart';
 export 'src/projectors/cupertino_projectors.dart';
 export 'src/adapters/cupertino_adapter.dart';
+export 'src/pack/cupertino_theme_pack.dart';
 export 'src/projectors/cupertino_switch_projectors.dart';
 export 'src/components/cupertino_projected_button.dart';
 export 'src/components/cupertino_projected_switch.dart';

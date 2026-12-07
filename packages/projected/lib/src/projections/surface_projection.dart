@@ -20,6 +20,26 @@ class SurfaceProjection {
     this.curve = Curves.easeInOutCubic,
   });
 
+  SurfaceProjection copyWith({
+    Decoration? decoration,
+    TextStyle? textStyle,
+    Color? contentColor,
+    EdgeInsetsGeometry? padding,
+    double? scale,
+    Duration? duration,
+    Curve? curve,
+  }) {
+    return SurfaceProjection(
+      decoration: decoration ?? this.decoration,
+      textStyle: textStyle ?? this.textStyle,
+      contentColor: contentColor ?? this.contentColor,
+      padding: padding ?? this.padding,
+      scale: scale ?? this.scale,
+      duration: duration ?? this.duration,
+      curve: curve ?? this.curve,
+    );
+  }
+
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;

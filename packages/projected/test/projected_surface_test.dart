@@ -116,5 +116,66 @@ void main() {
       expect(find.byType(CustomPaint), findsWidgets);
       expect(find.text('Flat'), findsOneWidget);
     });
+
+    testWidgets(
+      'transitions cleanly between borderRadius rectangle, BoxShape.circle, and ShapeDecoration',
+      (WidgetTester tester) async {
+        const SurfaceProjection roundedRect = SurfaceProjection(
+          decoration: BoxDecoration(
+            color: Color(0xFF2563EB),
+            borderRadius: BorderRadius.all(Radius.circular(4)),
+          ),
+        );
+        const SurfaceProjection circle = SurfaceProjection(
+          decoration: BoxDecoration(
+            color: Color(0xFF10B981),
+            shape: BoxShape.circle,
+          ),
+        );
+        const SurfaceProjection shaped = SurfaceProjection(
+          decoration: ShapeDecoration(
+            color: Color(0xFFF59E0B),
+            shape: BeveledRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(4)),
+            ),
+          ),
+        );
+
+        await tester.pumpWidget(
+          const Directionality(
+            textDirection: TextDirection.ltr,
+            child: ProjectedSurface(
+              projection: roundedRect,
+              child: SizedBox(width: 24, height: 24),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.pumpWidget(
+          const Directionality(
+            textDirection: TextDirection.ltr,
+            child: ProjectedSurface(
+              projection: circle,
+              child: SizedBox(width: 24, height: 24),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.pumpWidget(
+          const Directionality(
+            textDirection: TextDirection.ltr,
+            child: ProjectedSurface(
+              projection: shaped,
+              child: SizedBox(width: 24, height: 24),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(AnimatedContainer), findsOneWidget);
+      },
+    );
   });
 }

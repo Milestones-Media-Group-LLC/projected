@@ -139,29 +139,16 @@ extension ProjectorFluentPipeline<
   }) {
     return (TTokens tokens, TState state) {
       final SurfaceProjection base = this(tokens, state);
-      final EdgeInsetsGeometry? adaptedPadding = switch (target.input) {
-        InputModality.touch =>
-          touchPadding ??
-              _scalePadding(
-                base.padding,
-                horizontal: touchPaddingScale ?? 1.0,
-                vertical: touchPaddingScale ?? 1.25,
-              ),
-        InputModality.precisionMouse =>
-          mousePadding ??
-              _scalePadding(
-                base.padding,
-                horizontal: mousePaddingScale ?? 0.85,
-                vertical: mousePaddingScale ?? 0.80,
-              ),
-        InputModality.gamepadOrRemote =>
-          gamepadPadding ??
-              _scalePadding(
-                base.padding,
-                horizontal: gamepadPaddingScale ?? 1.20,
-                vertical: gamepadPaddingScale ?? 1.30,
-              ),
-      };
+      final EdgeInsetsGeometry? adaptedPadding = scalePaddingForPlatform(
+        base.padding,
+        target,
+        touchPadding: touchPadding,
+        mousePadding: mousePadding,
+        gamepadPadding: gamepadPadding,
+        touchPaddingScale: touchPaddingScale,
+        mousePaddingScale: mousePaddingScale,
+        gamepadPaddingScale: gamepadPaddingScale,
+      );
 
       return SurfaceProjection(
         decoration: base.decoration,
@@ -174,6 +161,41 @@ extension ProjectorFluentPipeline<
       );
     };
   }
+}
+
+EdgeInsetsGeometry? scalePaddingForPlatform(
+  EdgeInsetsGeometry? padding,
+  PlatformTarget target, {
+  EdgeInsetsGeometry? touchPadding,
+  EdgeInsetsGeometry? mousePadding,
+  EdgeInsetsGeometry? gamepadPadding,
+  double? touchPaddingScale,
+  double? mousePaddingScale,
+  double? gamepadPaddingScale,
+}) {
+  return switch (target.input) {
+    InputModality.touch =>
+      touchPadding ??
+          _scalePadding(
+            padding,
+            horizontal: touchPaddingScale ?? 1.0,
+            vertical: touchPaddingScale ?? 1.25,
+          ),
+    InputModality.precisionMouse =>
+      mousePadding ??
+          _scalePadding(
+            padding,
+            horizontal: mousePaddingScale ?? 0.85,
+            vertical: mousePaddingScale ?? 0.80,
+          ),
+    InputModality.gamepadOrRemote =>
+      gamepadPadding ??
+          _scalePadding(
+            padding,
+            horizontal: gamepadPaddingScale ?? 1.20,
+            vertical: gamepadPaddingScale ?? 1.30,
+          ),
+  };
 }
 
 EdgeInsetsGeometry? _scalePadding(
