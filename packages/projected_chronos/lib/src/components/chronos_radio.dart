@@ -8,6 +8,7 @@ class ChronosRadio<T> extends StatelessWidget {
   final T? groupValue;
   final ValueChanged<T?>? onChanged;
   final ChronosTokens tokens;
+  final String? semanticLabel;
 
   const ChronosRadio({
     super.key,
@@ -15,46 +16,59 @@ class ChronosRadio<T> extends StatelessWidget {
     required this.groupValue,
     required this.onChanged,
     required this.tokens,
+    this.semanticLabel,
   });
 
   bool get _selected => value == groupValue;
 
   @override
   Widget build(BuildContext context) {
+    final bool disableAnimations =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+
     final projector = _selected
         ? projectChronosRadioSelected
         : projectChronosRadioUnselected;
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onChanged == null),
-      onIntent: (intent) {
-        if (intent is TapIntent && !_selected) onChanged?.call(value);
-      },
-      builder: (context, state, dispatch) {
-        final projection = projector(tokens, state);
+    return Semantics(
+      container: true,
+      inMutuallyExclusiveGroup: true,
+      checked: _selected,
+      enabled: onChanged != null,
+      label: semanticLabel,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onChanged == null),
+        onIntent: (intent) {
+          if (intent is TapIntent && !_selected) onChanged?.call(value);
+        },
+        builder: (context, state, dispatch) {
+          final projection = projector(tokens, state);
 
-        return ProjectedSurface(
-          projection: projection,
-          child: SizedBox(
-            width: 24, // Chronos standard grid size
-            height: 24,
-            child: Center(
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
-                curve: Curves.easeOutCubic,
-                width: _selected ? 12 : 0,
-                height: _selected ? 12 : 0,
-                decoration: BoxDecoration(
-                  color: projection.contentColor,
-                  // Following the track's design, inner fill is also a sharp rectangle
-                  borderRadius: BorderRadius.circular(2.0),
+          return ProjectedSurface(
+            projection: projection,
+            child: SizedBox(
+              width: 24, // Chronos standard grid size
+              height: 24,
+              child: Center(
+                child: AnimatedContainer(
+                  duration: disableAnimations
+                      ? Duration.zero
+                      : const Duration(milliseconds: 150),
+                  curve: Curves.easeOutCubic,
+                  width: _selected ? 12 : 0,
+                  height: _selected ? 12 : 0,
+                  decoration: BoxDecoration(
+                    color: projection.contentColor,
+                    // Following the track's design, inner fill is also a sharp rectangle
+                    borderRadius: BorderRadius.circular(2.0),
+                  ),
                 ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

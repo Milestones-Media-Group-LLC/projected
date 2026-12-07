@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projected/projected.dart';
 import 'package:projected_m3/projected_m3.dart';
@@ -79,6 +80,71 @@ void main() {
         InteractionPhase.disabled,
       );
     });
+
+    testWidgets(
+      'exposes toggled Semantics, toggles via Space, and collapses duration on disableAnimations',
+      (WidgetTester tester) async {
+        final SemanticsHandle handle = tester.ensureSemantics();
+        try {
+          bool value = false;
+          await tester.pumpWidget(
+            wrap(
+              MediaQuery(
+                data: const MediaQueryData(disableAnimations: true),
+                child: StatefulBuilder(
+                  builder: (BuildContext context, StateSetter setState) {
+                    return M3Switch(
+                      value: value,
+                      semanticLabel: 'Dark mode',
+                      onChanged: (bool next) => setState(() => value = next),
+                    );
+                  },
+                ),
+              ),
+            ),
+          );
+
+          expect(
+            tester.getSemantics(find.byType(M3Switch)),
+            isSemantics(
+              hasToggledState: true,
+              isToggled: false,
+              hasEnabledState: true,
+              isEnabled: true,
+              hasTapAction: true,
+              label: 'Dark mode',
+            ),
+          );
+          expect(
+            tester
+                .widget<AnimatedPositioned>(find.byType(AnimatedPositioned))
+                .duration,
+            Duration.zero,
+          );
+
+          Focus.of(
+            tester.element(find.byType(ProjectedSurface).first),
+          ).requestFocus();
+          await tester.pump();
+          await tester.sendKeyEvent(LogicalKeyboardKey.space);
+          await tester.pumpAndSettle();
+
+          expect(value, isTrue);
+          expect(
+            tester.getSemantics(find.byType(M3Switch)),
+            isSemantics(
+              hasToggledState: true,
+              isToggled: true,
+              hasEnabledState: true,
+              isEnabled: true,
+              label: 'Dark mode',
+            ),
+          );
+        } finally {
+          handle.dispose();
+        }
+      },
+    );
   });
 
   group('M3Checkbox', () {
@@ -121,6 +187,59 @@ void main() {
         boundary.stateResolver(<WidgetState>{}),
         InteractionPhase.disabled,
       );
+    });
+
+    testWidgets('exposes checked Semantics and toggles via Space', (
+      WidgetTester tester,
+    ) async {
+      final SemanticsHandle handle = tester.ensureSemantics();
+      try {
+        bool value = false;
+        await tester.pumpWidget(
+          wrap(
+            StatefulBuilder(
+              builder: (BuildContext context, StateSetter setState) {
+                return M3Checkbox(
+                  value: value,
+                  semanticLabel: 'Accept terms',
+                  onChanged: (bool next) => setState(() => value = next),
+                );
+              },
+            ),
+          ),
+        );
+
+        expect(
+          tester.getSemantics(find.byType(M3Checkbox)),
+          isSemantics(
+            hasCheckedState: true,
+            isChecked: false,
+            hasEnabledState: true,
+            isEnabled: true,
+            hasTapAction: true,
+            label: 'Accept terms',
+          ),
+        );
+
+        Focus.of(tester.element(find.byType(ProjectedSurface))).requestFocus();
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        await tester.pumpAndSettle();
+
+        expect(value, isTrue);
+        expect(
+          tester.getSemantics(find.byType(M3Checkbox)),
+          isSemantics(
+            hasCheckedState: true,
+            isChecked: true,
+            hasEnabledState: true,
+            isEnabled: true,
+            label: 'Accept terms',
+          ),
+        );
+      } finally {
+        handle.dispose();
+      }
     });
   });
 
@@ -198,5 +317,77 @@ void main() {
         InteractionPhase.disabled,
       );
     });
+
+    testWidgets(
+      'exposes mutually exclusive Semantics and collapses duration on disableAnimations',
+      (WidgetTester tester) async {
+        final SemanticsHandle handle = tester.ensureSemantics();
+        try {
+          await tester.pumpWidget(
+            wrap(
+              MediaQuery(
+                data: const MediaQueryData(disableAnimations: true),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    M3Radio<String>(
+                      value: 'a',
+                      groupValue: 'a',
+                      semanticLabel: 'Option A',
+                      onChanged: (_) {},
+                    ),
+                    M3Radio<String>(
+                      value: 'b',
+                      groupValue: 'a',
+                      semanticLabel: 'Option B',
+                      onChanged: (_) {},
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+
+          expect(
+            tester.getSemantics(
+              find.byWidgetPredicate(
+                (Widget w) => w is M3Radio<String> && w.value == 'a',
+              ),
+            ),
+            isSemantics(
+              isInMutuallyExclusiveGroup: true,
+              hasCheckedState: true,
+              isChecked: true,
+              hasEnabledState: true,
+              isEnabled: true,
+              label: 'Option A',
+            ),
+          );
+          expect(
+            tester.getSemantics(
+              find.byWidgetPredicate(
+                (Widget w) => w is M3Radio<String> && w.value == 'b',
+              ),
+            ),
+            isSemantics(
+              isInMutuallyExclusiveGroup: true,
+              hasCheckedState: true,
+              isChecked: false,
+              hasEnabledState: true,
+              isEnabled: true,
+              label: 'Option B',
+            ),
+          );
+          expect(
+            tester
+                .widget<AnimatedContainer>(find.byType(AnimatedContainer).last)
+                .duration,
+            Duration.zero,
+          );
+        } finally {
+          handle.dispose();
+        }
+      },
+    );
   });
 }

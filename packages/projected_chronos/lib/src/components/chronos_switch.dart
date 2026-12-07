@@ -7,16 +7,21 @@ class ChronosSwitch extends StatelessWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;
   final ChronosTokens tokens;
+  final String? semanticLabel;
 
   const ChronosSwitch({
     super.key,
     required this.value,
     this.onChanged,
     required this.tokens,
+    this.semanticLabel,
   });
 
   @override
   Widget build(BuildContext context) {
+    final bool disableAnimations =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+
     final trackProjector = value
         ? projectChronosSwitchTrackSelected
         : projectChronosSwitchTrackUnselected;
@@ -25,40 +30,48 @@ class ChronosSwitch extends StatelessWidget {
         ? projectChronosSwitchThumbSelected
         : projectChronosSwitchThumbUnselected;
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onChanged == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onChanged?.call(!value);
-      },
-      builder: (context, state, dispatch) {
-        final trackProjection = trackProjector(tokens, state);
-        final thumbProjection = thumbProjector(tokens, state);
+    return Semantics(
+      container: true,
+      toggled: value,
+      enabled: onChanged != null,
+      label: semanticLabel,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onChanged == null),
+        onIntent: (intent) {
+          if (intent is TapIntent) onChanged?.call(!value);
+        },
+        builder: (context, state, dispatch) {
+          final trackProjection = trackProjector(tokens, state);
+          final thumbProjection = thumbProjector(tokens, state);
 
-        return ProjectedSurface(
-          projection: trackProjection,
-          child: SizedBox(
-            width: 48,
-            height: 24,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                AnimatedPositioned(
-                  duration: const Duration(milliseconds: 150),
-                  curve: Curves.easeOutCubic,
-                  left: value ? 26 : 4,
-                  width: 18,
-                  height: 16,
-                  child: ProjectedSurface(
-                    projection: thumbProjection,
-                    child: const SizedBox.expand(),
+          return ProjectedSurface(
+            projection: trackProjection,
+            child: SizedBox(
+              width: 48,
+              height: 24,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  AnimatedPositioned(
+                    duration: disableAnimations
+                        ? Duration.zero
+                        : const Duration(milliseconds: 150),
+                    curve: Curves.easeOutCubic,
+                    left: value ? 26 : 4,
+                    width: 18,
+                    height: 16,
+                    child: ProjectedSurface(
+                      projection: thumbProjection,
+                      child: const SizedBox.expand(),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

@@ -7,12 +7,14 @@ class ChronosCheckbox extends StatelessWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;
   final ChronosTokens tokens;
+  final String? semanticLabel;
 
   const ChronosCheckbox({
     super.key,
     required this.value,
     this.onChanged,
     required this.tokens,
+    this.semanticLabel,
   });
 
   @override
@@ -21,30 +23,37 @@ class ChronosCheckbox extends StatelessWidget {
         ? projectChronosCheckboxSelected
         : projectChronosCheckboxUnselected;
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onChanged == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onChanged?.call(!value);
-      },
-      builder: (context, state, dispatch) {
-        final projection = projector(tokens, state);
+    return Semantics(
+      container: true,
+      checked: value,
+      enabled: onChanged != null,
+      label: semanticLabel,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onChanged == null),
+        onIntent: (intent) {
+          if (intent is TapIntent) onChanged?.call(!value);
+        },
+        builder: (context, state, dispatch) {
+          final projection = projector(tokens, state);
 
-        return ProjectedSurface(
-          projection: projection,
-          child: SizedBox(
-            width: 18,
-            height: 18,
-            child: value
-                ? CustomPaint(
-                    painter: _ChronosCheckPainter(
-                      color: projection.contentColor ?? const Color(0xFF000000),
-                    ),
-                  )
-                : null,
-          ),
-        );
-      },
+          return ProjectedSurface(
+            projection: projection,
+            child: SizedBox(
+              width: 18,
+              height: 18,
+              child: value
+                  ? CustomPaint(
+                      painter: _ChronosCheckPainter(
+                        color:
+                            projection.contentColor ?? const Color(0xFF000000),
+                      ),
+                    )
+                  : null,
+            ),
+          );
+        },
+      ),
     );
   }
 }

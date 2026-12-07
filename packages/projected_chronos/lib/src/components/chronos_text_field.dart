@@ -10,6 +10,7 @@ class ChronosTextField extends StatefulWidget {
   final bool obscureText;
   final bool enabled;
   final ChronosTokens tokens;
+  final String? semanticLabel;
 
   const ChronosTextField({
     super.key,
@@ -19,6 +20,7 @@ class ChronosTextField extends StatefulWidget {
     this.obscureText = false,
     this.enabled = true,
     required this.tokens,
+    this.semanticLabel,
   });
 
   @override
@@ -96,47 +98,60 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
 
   @override
   Widget build(BuildContext context) {
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: !widget.enabled),
-      statesController: _statesController,
-      onIntent: (intent) {
-        if (intent is TapIntent &&
-            widget.enabled &&
-            !_effectiveFocusNode.hasFocus) {
-          _effectiveFocusNode.requestFocus();
-        }
-      },
-      builder: (context, state, dispatch) {
-        final projection = projectChronosTextField(widget.tokens, state);
+    return Semantics(
+      enabled: widget.enabled,
+      label: widget.semanticLabel,
+      hint: widget.placeholder,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        enableKeyboardActivation: false,
+        skipTraversal: true,
+        includeSemantics: false,
+        mouseCursor: widget.enabled
+            ? SystemMouseCursors.text
+            : SystemMouseCursors.basic,
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: !widget.enabled),
+        statesController: _statesController,
+        onIntent: (intent) {
+          if (intent is TapIntent &&
+              widget.enabled &&
+              !_effectiveFocusNode.hasFocus) {
+            _effectiveFocusNode.requestFocus();
+          }
+        },
+        builder: (context, state, dispatch) {
+          final projection = projectChronosTextField(widget.tokens, state);
 
-        Widget input = EditableText(
-          controller: _effectiveController,
-          focusNode: _effectiveFocusNode,
-          style: projection.textStyle ?? const TextStyle(),
-          cursorColor: widget.tokens.accent,
-          backgroundCursorColor: widget.tokens.surface,
-          obscureText: widget.obscureText,
-          readOnly: !widget.enabled,
-        );
-
-        if (widget.placeholder != null && _effectiveController.text.isEmpty) {
-          input = Stack(
-            alignment: AlignmentDirectional.centerStart,
-            children: [
-              Text(
-                widget.placeholder!,
-                style: projection.textStyle?.copyWith(
-                  color: widget.tokens.foregroundMuted,
-                ),
-              ),
-              input,
-            ],
+          Widget input = EditableText(
+            controller: _effectiveController,
+            focusNode: _effectiveFocusNode,
+            style: projection.textStyle ?? const TextStyle(),
+            cursorColor: widget.tokens.accent,
+            backgroundCursorColor: widget.tokens.surface,
+            obscureText: widget.obscureText,
+            readOnly: !widget.enabled,
           );
-        }
 
-        return ProjectedSurface(projection: projection, child: input);
-      },
+          if (widget.placeholder != null && _effectiveController.text.isEmpty) {
+            input = Stack(
+              alignment: AlignmentDirectional.centerStart,
+              children: [
+                ExcludeSemantics(
+                  child: Text(
+                    widget.placeholder!,
+                    style: projection.textStyle?.copyWith(
+                      color: widget.tokens.foregroundMuted,
+                    ),
+                  ),
+                ),
+                input,
+              ],
+            );
+          }
+
+          return ProjectedSurface(projection: projection, child: input);
+        },
+      ),
     );
   }
 }

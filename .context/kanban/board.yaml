@@ -1,6 +1,6 @@
 version: 1
 board_id: projected
-last_updated: "2026-12-06"
+last_updated: "2026-12-07"
 states:
   - BACKLOG
   - READY
@@ -36,7 +36,7 @@ tasks:
 
   - id: PROJ-001
     title: Modernize projected to MMG Pub Workspaces, Melos 8, Dart ^3.9.0, canonical .context/, GitOps CI/CD, and F002/CLI/gesture fixes
-    status: REVIEW
+    status: DONE
     owner: primary_agent
     depends_on:
       - PROJ-000
@@ -119,5 +119,126 @@ tasks:
       - working_directory: "."
         command: "verify_context.py --root . && release_tagger.py verify-versions --root . && git diff --check"
         result: "pass (3 YAML + 15 Markdown validated; all 8 manifests aligned at 0.1.0; whitespace clean)"
+      - working_directory: "."
+        command: "git log -n 1 --oneline 847da04 && git ls-remote --tags origin v0.1.0-rc.2"
+        result: "pass (landed on integration at 847da04 and promoted to main / v0.1.0-rc.2)"
     blockers: []
-    next_action: "Review and merge modernization PR into integration; switch default branch and apply .github/rulesets via gitops."
+
+  - id: PROJ-002
+    title: Accessibility, keyboard activation, reduced motion, and core interaction hardening
+    status: REVIEW
+    owner: antigravity
+    depends_on:
+      - PROJ-001
+    scope:
+      - packages/projected/lib/src/primitives/interactive_boundary.dart
+      - packages/projected/lib/src/primitives/projected_surface.dart
+      - packages/projected/test/interactive_boundary_test.dart
+      - packages/projected/test/projected_surface_test.dart
+      - packages/projected_m3/lib/src/components/m3_button.dart
+      - packages/projected_m3/lib/src/components/m3_checkbox.dart
+      - packages/projected_m3/lib/src/components/m3_radio.dart
+      - packages/projected_m3/lib/src/components/m3_slider.dart
+      - packages/projected_m3/lib/src/components/m3_switch.dart
+      - packages/projected_m3/lib/src/components/m3_text_field.dart
+      - packages/projected_m3/test/m3_button_test.dart
+      - packages/projected_m3/test/m3_controls_test.dart
+      - packages/projected_m3/test/m3_slider_test.dart
+      - packages/projected_m3/test/m3_text_field_test.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_button.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_checkbox.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_radio.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_slider.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_switch.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_text_field.dart
+      - packages/projected_cupertino/test/cupertino_controls_test.dart
+      - packages/projected_cupertino/test/cupertino_projected_slider_test.dart
+      - packages/projected_chronos/lib/src/components/chronos_checkbox.dart
+      - packages/projected_chronos/lib/src/components/chronos_radio.dart
+      - packages/projected_chronos/lib/src/components/chronos_slider.dart
+      - packages/projected_chronos/lib/src/components/chronos_switch.dart
+      - packages/projected_chronos/lib/src/components/chronos_text_field.dart
+      - packages/projected_chronos/test/chronos_controls_test.dart
+      - packages/projected_chronos/test/chronos_slider_test.dart
+      - .context/contracts/registry.yaml
+      - .context/graph/knowledge_graph.yaml
+      - .context/kanban/board.yaml
+    acceptance_criteria:
+      - "`InteractiveBoundary` binds `ActivateIntent`/`ButtonActivateIntent` to `TapIntent`, dispatches `HoverIntent` and `FocusIntent`, sets `SystemMouseCursors`, guards disabled `GestureDetector.onTap`, and exposes `includeSemantics` + `enableKeyboardActivation`"
+      - "`ProjectedSurface` and animated suite toggles collapse animation durations to `Duration.zero` under `MediaQuery.maybeDisableAnimationsOf(context)`"
+      - "All 17 interactive components across `projected_m3`, `projected_cupertino`, and `projected_chronos` expose role-appropriate `Semantics`, optional `semanticLabel`, slider `onIncrease`/`onDecrease`, and merged TextField `isTextField` semantics"
+    verification:
+      - working_directory: "."
+        command: "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants && dart run melos run test"
+        result: "pass (0 analyzer issues; 102 files formatted; INV-01..INV-05 pass; 8/8 projected_cli, 1/1 example, 27/27 projected, 15/15 projected_chronos, 16/16 projected_cupertino, 44/44 projected_m3)"
+      - working_directory: "apps/example"
+        command: "flutter build web"
+        result: "pass (Built build/web; Wasm dry run succeeded)"
+      - working_directory: "."
+        command: "verify_context.py --root . && release_tagger.py verify-versions --root . && git diff --check"
+        result: "pass (3 YAML + 15 Markdown validated; all 8 manifests aligned at 0.1.0; whitespace clean)"
+    blockers: []
+    next_action: "Review and merge PROJ-002 PR into integration; then begin PROJ-003."
+
+  - id: PROJ-003
+    title: True O(1) projection matrix memoization and PlatformTarget scope wiring
+    status: BACKLOG
+    owner: unassigned
+    depends_on:
+      - PROJ-002
+    scope:
+      - packages/projected/lib/projected.dart
+      - packages/projected/lib/src/contracts/projection_matrix.dart
+      - packages/projected/lib/src/platform/platform_target.dart
+      - packages/projected/lib/src/extensions/projector_pipeline.dart
+      - packages/projected_m3/lib/src/cache/m3_projection_matrix.dart
+      - packages/projected_cupertino/lib/projected_cupertino.dart
+      - packages/projected_chronos/lib/projected_chronos.dart
+    acceptance_criteria:
+      - "Generic memoized `ProjectionMatrix` cache avoids recomputing projections across unchanged token/projector rebuilds"
+      - "`M3ProjectionMatrix` delegates to the shared cache, and `projected_cupertino` + `projected_chronos` adopt cached matrices"
+      - "`ProjectedPlatformScope` (`InheritedWidget`) and `.forPlatform(PlatformTarget)` projector modifier adapt sizing/padding cleanly across touch and mouse targets"
+    verification: []
+    blockers: []
+
+  - id: PROJ-004
+    title: Chronos suite parity (ChronosButton, ChronosPanel, ChronosTheme) and gallery upgrade
+    status: BACKLOG
+    owner: unassigned
+    depends_on:
+      - PROJ-003
+    scope:
+      - packages/projected_chronos/lib/projected_chronos.dart
+      - packages/projected_chronos/lib/src/tokens/chronos_tokens.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_button_projector.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_panel_projector.dart
+      - apps/example/lib/main.dart
+      - apps/example/lib/galleries/chronos_gallery.dart
+    acceptance_criteria:
+      - "`ChronosTheme` `InheritedWidget` provides default `ChronosTokens` across all Chronos components"
+      - "Exported `ChronosButton` and `ChronosPanel` components replace private wrappers in `apps/example/lib/galleries/chronos_gallery.dart`"
+      - "Example gallery exposes a live 5-preset Chronos theme switcher and `PlatformTarget` modality toggle"
+    verification: []
+    blockers: []
+
+  - id: PROJ-005
+    title: Complete projected_cli W3C alias compiler/templates and automate INV-06..INV-08 linting
+    status: BACKLOG
+    owner: unassigned
+    depends_on:
+      - PROJ-004
+    scope:
+      - packages/projected_cli/bin/projected.dart
+      - packages/projected_cli/lib/projected_cli.dart
+      - packages/projected_cli/lib/src/generator/token_parser.dart
+      - packages/projected_cli/lib/src/generator/token_emitter.dart
+      - packages/projected_cli/test/cli_test.dart
+      - packages/projected_cli/test/token_compiler_test.dart
+      - tool/lint_invariants.dart
+      - .context/standards/invariants.md
+    acceptance_criteria:
+      - "`projected import` reads `projected.yaml` defaults, resolves W3C DTCG `{group.token}` aliases with cycle detection, and emits `@immutable` typed token classes"
+      - "`projected add` scaffolds analyzer-clean `InteractiveBoundary` + `ProjectedSurface` templates (`button`, `card`, `surface`, `switch`, `text_field`)"
+      - "`tool/lint_invariants.dart` enforces `INV-06..INV-08` in addition to `INV-01..INV-05`"
+    verification: []
+    blockers: []

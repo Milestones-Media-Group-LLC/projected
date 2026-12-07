@@ -26,6 +26,7 @@ nodes:
       - packages/projected/test/interactive_boundary_test.dart
       - packages/projected/test/platform_target_test.dart
       - packages/projected/test/projected_surface_painter_test.dart
+      - packages/projected/test/projected_surface_test.dart
       - packages/projected/test/projector_pipeline_test.dart
     contracts: [core_state_and_intent, platform_target_topology]
 
