@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import '../contracts/projected_state_interface.dart';
+import '../platform/platform_capabilities.dart';
+import '../platform/platform_target.dart';
 import '../projections/projector.dart';
 import '../projections/surface_projection.dart';
 
@@ -125,4 +127,76 @@ extension ProjectorFluentPipeline<
       );
     };
   }
+
+  Projector<TTokens, TState> forPlatform(
+    PlatformTarget target, {
+    EdgeInsetsGeometry? touchPadding,
+    EdgeInsetsGeometry? mousePadding,
+    EdgeInsetsGeometry? gamepadPadding,
+    double? touchPaddingScale,
+    double? mousePaddingScale,
+    double? gamepadPaddingScale,
+  }) {
+    return (TTokens tokens, TState state) {
+      final SurfaceProjection base = this(tokens, state);
+      final EdgeInsetsGeometry? adaptedPadding = switch (target.input) {
+        InputModality.touch =>
+          touchPadding ??
+              _scalePadding(
+                base.padding,
+                horizontal: touchPaddingScale ?? 1.0,
+                vertical: touchPaddingScale ?? 1.25,
+              ),
+        InputModality.precisionMouse =>
+          mousePadding ??
+              _scalePadding(
+                base.padding,
+                horizontal: mousePaddingScale ?? 0.85,
+                vertical: mousePaddingScale ?? 0.80,
+              ),
+        InputModality.gamepadOrRemote =>
+          gamepadPadding ??
+              _scalePadding(
+                base.padding,
+                horizontal: gamepadPaddingScale ?? 1.20,
+                vertical: gamepadPaddingScale ?? 1.30,
+              ),
+      };
+
+      return SurfaceProjection(
+        decoration: base.decoration,
+        textStyle: base.textStyle,
+        contentColor: base.contentColor,
+        padding: adaptedPadding,
+        scale: base.scale,
+        duration: base.duration,
+        curve: base.curve,
+      );
+    };
+  }
+}
+
+EdgeInsetsGeometry? _scalePadding(
+  EdgeInsetsGeometry? padding, {
+  required double horizontal,
+  required double vertical,
+}) {
+  if (padding == null) return null;
+  if (padding is EdgeInsets) {
+    return EdgeInsets.fromLTRB(
+      padding.left * horizontal,
+      padding.top * vertical,
+      padding.right * horizontal,
+      padding.bottom * vertical,
+    );
+  }
+  if (padding is EdgeInsetsDirectional) {
+    return EdgeInsetsDirectional.fromSTEB(
+      padding.start * horizontal,
+      padding.top * vertical,
+      padding.end * horizontal,
+      padding.bottom * vertical,
+    );
+  }
+  return padding;
 }

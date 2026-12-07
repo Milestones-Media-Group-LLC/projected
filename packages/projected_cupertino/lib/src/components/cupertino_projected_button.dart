@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:projected/projected.dart';
 import '../tokens/cupertino_tokens.dart';
+import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_projectors.dart';
 import '../adapters/cupertino_adapter.dart';
 
@@ -57,6 +58,11 @@ class CupertinoProjectedButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = CupertinoTheme.of(context).toCupertinoTokens();
+    final matrix = CupertinoProjectionMatrix.compute(
+      tokens,
+      projector,
+      platformTarget: ProjectedPlatformScope.maybeOf(context),
+    );
     final bool isEnabled = explicitState != null
         ? explicitState!.isInteractive
         : onPressed != null;
@@ -74,7 +80,7 @@ class CupertinoProjectedButton extends StatelessWidget {
           if (intent is TapIntent) onPressed?.call();
         },
         builder: (context, state, dispatch) {
-          final projection = projector(tokens, state);
+          final projection = matrix.project(tokens, state);
 
           return ProjectedSurface(
             projection: projection,

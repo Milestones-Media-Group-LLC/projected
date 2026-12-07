@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:projected/projected.dart';
+import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_checkbox_projectors.dart';
 import '../adapters/cupertino_adapter.dart';
 
@@ -22,6 +23,7 @@ class CupertinoProjectedCheckbox extends StatelessWidget {
     final projector = value
         ? projectCupertinoCheckboxSelected
         : projectCupertinoCheckboxUnselected;
+    final matrix = CupertinoProjectionMatrix.compute(tokens, projector);
 
     return Semantics(
       container: true,
@@ -35,7 +37,7 @@ class CupertinoProjectedCheckbox extends StatelessWidget {
           if (intent is TapIntent) onChanged?.call(!value);
         },
         builder: (context, state, dispatch) {
-          final projection = projector(tokens, state);
+          final projection = matrix.project(tokens, state);
 
           return ProjectedSurface(
             projection: projection,

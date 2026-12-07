@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:projected/projected.dart';
+import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_radio_projectors.dart';
 import '../adapters/cupertino_adapter.dart';
 
@@ -28,6 +29,7 @@ class CupertinoProjectedRadio<T> extends StatelessWidget {
     final projector = _selected
         ? projectCupertinoRadioSelected
         : projectCupertinoRadioUnselected;
+    final matrix = CupertinoProjectionMatrix.compute(tokens, projector);
 
     return Semantics(
       container: true,
@@ -42,7 +44,7 @@ class CupertinoProjectedRadio<T> extends StatelessWidget {
           if (intent is TapIntent && !_selected) onChanged?.call(value);
         },
         builder: (context, state, dispatch) {
-          final projection = projector(tokens, state);
+          final projection = matrix.project(tokens, state);
 
           return ProjectedSurface(
             projection: projection,

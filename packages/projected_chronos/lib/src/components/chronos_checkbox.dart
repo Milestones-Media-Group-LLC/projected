@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+import '../cache/chronos_projection_matrix.dart';
 import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_checkbox_projectors.dart';
 
@@ -22,6 +23,7 @@ class ChronosCheckbox extends StatelessWidget {
     final projector = value
         ? projectChronosCheckboxSelected
         : projectChronosCheckboxUnselected;
+    final matrix = ChronosProjectionMatrix.compute(tokens, projector);
 
     return Semantics(
       container: true,
@@ -35,7 +37,7 @@ class ChronosCheckbox extends StatelessWidget {
           if (intent is TapIntent) onChanged?.call(!value);
         },
         builder: (context, state, dispatch) {
-          final projection = projector(tokens, state);
+          final projection = matrix.project(tokens, state);
 
           return ProjectedSurface(
             projection: projection,

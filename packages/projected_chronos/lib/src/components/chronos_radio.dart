@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+import '../cache/chronos_projection_matrix.dart';
 import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_radio_projectors.dart';
 
@@ -29,6 +30,7 @@ class ChronosRadio<T> extends StatelessWidget {
     final projector = _selected
         ? projectChronosRadioSelected
         : projectChronosRadioUnselected;
+    final matrix = ChronosProjectionMatrix.compute(tokens, projector);
 
     return Semantics(
       container: true,
@@ -43,7 +45,7 @@ class ChronosRadio<T> extends StatelessWidget {
           if (intent is TapIntent && !_selected) onChanged?.call(value);
         },
         builder: (context, state, dispatch) {
-          final projection = projector(tokens, state);
+          final projection = matrix.project(tokens, state);
 
           return ProjectedSurface(
             projection: projection,

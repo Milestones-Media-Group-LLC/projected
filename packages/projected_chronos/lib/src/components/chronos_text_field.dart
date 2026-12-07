@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+import '../cache/chronos_projection_matrix.dart';
 import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_text_field_projectors.dart';
 
@@ -98,6 +99,12 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final matrix = ChronosProjectionMatrix.compute(
+      widget.tokens,
+      projectChronosTextField,
+      platformTarget: ProjectedPlatformScope.maybeOf(context),
+    );
+
     return Semantics(
       enabled: widget.enabled,
       label: widget.semanticLabel,
@@ -120,7 +127,7 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
           }
         },
         builder: (context, state, dispatch) {
-          final projection = projectChronosTextField(widget.tokens, state);
+          final projection = matrix.project(widget.tokens, state);
 
           Widget input = EditableText(
             controller: _effectiveController,

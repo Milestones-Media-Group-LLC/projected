@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:projected/projected.dart';
+import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_text_field_projectors.dart';
 import '../adapters/cupertino_adapter.dart';
 
@@ -99,6 +100,11 @@ class _CupertinoProjectedTextFieldState
   @override
   Widget build(BuildContext context) {
     final tokens = CupertinoTheme.of(context).toCupertinoTokens();
+    final matrix = CupertinoProjectionMatrix.compute(
+      tokens,
+      projectCupertinoTextField,
+      platformTarget: ProjectedPlatformScope.maybeOf(context),
+    );
 
     return Semantics(
       enabled: widget.enabled,
@@ -122,7 +128,7 @@ class _CupertinoProjectedTextFieldState
           }
         },
         builder: (context, state, dispatch) {
-          final projection = projectCupertinoTextField(tokens, state);
+          final projection = matrix.project(tokens, state);
 
           Widget input = EditableText(
             controller: _effectiveController,

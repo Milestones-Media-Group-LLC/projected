@@ -177,29 +177,73 @@ tasks:
       - working_directory: "."
         command: "verify_context.py --root . && release_tagger.py verify-versions --root . && git diff --check"
         result: "pass (3 YAML + 15 Markdown validated; all 8 manifests aligned at 0.1.0; whitespace clean)"
+      - working_directory: "."
+        command: "gh pr view 48 --json state,mergeCommit"
+        result: "pass (MERGED into integration at ba9c6db)"
     blockers: []
-    next_action: "Review and merge PROJ-002 PR into integration; then begin PROJ-003."
 
   - id: PROJ-003
     title: True O(1) projection matrix memoization and PlatformTarget scope wiring
-    status: BACKLOG
-    owner: unassigned
+    status: REVIEW
+    owner: antigravity
     depends_on:
       - PROJ-002
     scope:
       - packages/projected/lib/projected.dart
+      - packages/projected/lib/src/cache/cached_projection_matrix.dart
       - packages/projected/lib/src/contracts/projection_matrix.dart
       - packages/projected/lib/src/platform/platform_target.dart
+      - packages/projected/lib/src/platform/projected_platform_scope.dart
       - packages/projected/lib/src/extensions/projector_pipeline.dart
+      - packages/projected/test/cached_projection_matrix_test.dart
+      - packages/projected/test/platform_target_test.dart
+      - packages/projected/test/projector_pipeline_test.dart
       - packages/projected_m3/lib/src/cache/m3_projection_matrix.dart
+      - packages/projected_m3/lib/src/components/m3_button.dart
+      - packages/projected_m3/lib/src/components/m3_checkbox.dart
+      - packages/projected_m3/lib/src/components/m3_radio.dart
+      - packages/projected_m3/lib/src/components/m3_slider.dart
+      - packages/projected_m3/lib/src/components/m3_switch.dart
+      - packages/projected_m3/lib/src/components/m3_text_field.dart
+      - packages/projected_m3/test/m3_projection_matrix_test.dart
       - packages/projected_cupertino/lib/projected_cupertino.dart
+      - packages/projected_cupertino/lib/src/cache/cupertino_projection_matrix.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_button.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_checkbox.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_radio.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_slider.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_surface.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_switch.dart
+      - packages/projected_cupertino/lib/src/components/cupertino_projected_text_field.dart
+      - packages/projected_cupertino/test/cupertino_projection_matrix_test.dart
       - packages/projected_chronos/lib/projected_chronos.dart
+      - packages/projected_chronos/lib/src/tokens/chronos_tokens.dart
+      - packages/projected_chronos/lib/src/cache/chronos_projection_matrix.dart
+      - packages/projected_chronos/lib/src/components/chronos_checkbox.dart
+      - packages/projected_chronos/lib/src/components/chronos_radio.dart
+      - packages/projected_chronos/lib/src/components/chronos_slider.dart
+      - packages/projected_chronos/lib/src/components/chronos_switch.dart
+      - packages/projected_chronos/lib/src/components/chronos_text_field.dart
+      - packages/projected_chronos/test/chronos_projection_matrix_test.dart
+      - .context/contracts/registry.yaml
+      - .context/graph/knowledge_graph.yaml
+      - .context/kanban/board.yaml
     acceptance_criteria:
       - "Generic memoized `ProjectionMatrix` cache avoids recomputing projections across unchanged token/projector rebuilds"
       - "`M3ProjectionMatrix` delegates to the shared cache, and `projected_cupertino` + `projected_chronos` adopt cached matrices"
       - "`ProjectedPlatformScope` (`InheritedWidget`) and `.forPlatform(PlatformTarget)` projector modifier adapt sizing/padding cleanly across touch and mouse targets"
-    verification: []
+    verification:
+      - working_directory: "."
+        command: "dart run melos run format:check && dart analyze --fatal-infos && dart run melos run lint:invariants && dart run melos run test"
+        result: "pass (109 files formatted; 0 analyzer issues; INV-01..INV-05 pass; 8/8 projected_cli, 1/1 example, 35/35 projected, 18/18 projected_chronos, 18/18 projected_cupertino, 46/46 projected_m3)"
+      - working_directory: "apps/example"
+        command: "flutter build web"
+        result: "pass (Built build/web; Wasm dry run succeeded)"
+      - working_directory: "."
+        command: "verify_context.py --root . && release_tagger.py verify-versions --root . && git diff --check"
+        result: "pass (3 YAML + 15 Markdown validated; all 8 manifests aligned at 0.1.0; whitespace clean)"
     blockers: []
+    next_action: "Review and merge PROJ-003 PR into integration; then begin PROJ-004."
 
   - id: PROJ-004
     title: Chronos suite parity (ChronosButton, ChronosPanel, ChronosTheme) and gallery upgrade

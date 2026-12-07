@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+import '../cache/chronos_projection_matrix.dart';
 import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_slider_projectors.dart';
 
@@ -24,6 +25,18 @@ class ChronosSlider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final activeMatrix = ChronosProjectionMatrix.compute(
+      tokens,
+      projectChronosSliderActiveTrack,
+    );
+    final inactiveMatrix = ChronosProjectionMatrix.compute(
+      tokens,
+      projectChronosSliderInactiveTrack,
+    );
+    final thumbMatrix = ChronosProjectionMatrix.compute(
+      tokens,
+      projectChronosSliderThumb,
+    );
     final double fraction = (value - min) / (max - min);
     final double step = (max - min) * 0.1;
     final double increased = (value + step).clamp(min, max);
@@ -44,15 +57,9 @@ class ChronosSlider extends StatelessWidget {
         stateResolver: (states) =>
             InteractionPhase.resolve(states, disabled: onChanged == null),
         builder: (context, state, dispatch) {
-          final activeProjection = projectChronosSliderActiveTrack(
-            tokens,
-            state,
-          );
-          final inactiveProjection = projectChronosSliderInactiveTrack(
-            tokens,
-            state,
-          );
-          final thumbProjection = projectChronosSliderThumb(tokens, state);
+          final activeProjection = activeMatrix.project(tokens, state);
+          final inactiveProjection = inactiveMatrix.project(tokens, state);
+          final thumbProjection = thumbMatrix.project(tokens, state);
 
           return GestureDetector(
             behavior: HitTestBehavior.opaque,
