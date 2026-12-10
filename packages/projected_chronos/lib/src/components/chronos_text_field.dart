@@ -7,6 +7,8 @@ class ChronosTextField extends StatefulWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final String? placeholder;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
   final bool obscureText;
   final bool enabled;
   final ChronosTokens tokens;
@@ -16,6 +18,8 @@ class ChronosTextField extends StatefulWidget {
     this.controller,
     this.focusNode,
     this.placeholder,
+    this.onChanged,
+    this.onSubmitted,
     this.obscureText = false,
     this.enabled = true,
     required this.tokens,
@@ -97,6 +101,9 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
   @override
   Widget build(BuildContext context) {
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
+      cursor: widget.enabled
+          ? SystemMouseCursors.text
+          : SystemMouseCursors.basic,
       stateResolver: (states) =>
           InteractionPhase.resolve(states, disabled: !widget.enabled),
       statesController: _statesController,
@@ -118,16 +125,20 @@ class _ChronosTextFieldState extends State<ChronosTextField> {
           backgroundCursorColor: widget.tokens.surface,
           obscureText: widget.obscureText,
           readOnly: !widget.enabled,
+          onChanged: widget.onChanged,
+          onSubmitted: widget.onSubmitted,
         );
 
         if (widget.placeholder != null && _effectiveController.text.isEmpty) {
           input = Stack(
             alignment: AlignmentDirectional.centerStart,
             children: [
-              Text(
-                widget.placeholder!,
-                style: projection.textStyle?.copyWith(
-                  color: widget.tokens.foregroundMuted,
+              IgnorePointer(
+                child: Text(
+                  widget.placeholder!,
+                  style: projection.textStyle?.copyWith(
+                    color: widget.tokens.foregroundMuted,
+                  ),
                 ),
               ),
               input,

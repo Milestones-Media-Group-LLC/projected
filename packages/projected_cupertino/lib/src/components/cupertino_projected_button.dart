@@ -43,7 +43,7 @@ class CupertinoProjectedButton extends StatelessWidget {
       key: key,
       onPressed: onPressed,
       explicitState: explicitState,
-      projector: projectCupertinoGlass, // As per requirements tinted/glass
+      projector: projectCupertinoTintedButton,
       child: child,
     );
   }
@@ -62,13 +62,7 @@ class CupertinoProjectedButton extends StatelessWidget {
       builder: (context, state, dispatch) {
         final projection = projector(tokens, state);
 
-        return ProjectedSurface(
-          projection: projection,
-          child: DefaultTextStyle(
-            style: projection.textStyle ?? const TextStyle(),
-            child: child,
-          ),
-        );
+        return ProjectedSurface(projection: projection, child: child);
       },
     );
   }

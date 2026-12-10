@@ -14,7 +14,9 @@ class ProjectedSurfacePainter extends CustomPainter {
     if (decoration is BoxDecoration) {
       final path = Path();
       final borderRadius = decoration.borderRadius;
-      if (borderRadius != null && borderRadius is BorderRadius) {
+      if (decoration.shape == BoxShape.circle) {
+        path.addOval(rect);
+      } else if (borderRadius != null && borderRadius is BorderRadius) {
         path.addRRect(borderRadius.toRRect(rect));
       } else {
         path.addRect(rect);
@@ -28,7 +30,9 @@ class ProjectedSurfacePainter extends CustomPainter {
               .shift(shadow.offset)
               .inflate(shadow.spreadRadius);
           final shadowPath = Path();
-          if (borderRadius != null && borderRadius is BorderRadius) {
+          if (decoration.shape == BoxShape.circle) {
+            shadowPath.addOval(shadowRect);
+          } else if (borderRadius != null && borderRadius is BorderRadius) {
             shadowPath.addRRect(borderRadius.toRRect(shadowRect));
           } else {
             shadowPath.addRect(shadowRect);

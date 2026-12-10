@@ -10,6 +10,8 @@ class M3TextField extends StatefulWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final String? placeholder;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
   final Projector<M3ColorScheme, InteractionPhase> _baseProjector;
   final bool obscureText;
   final bool enabled;
@@ -19,6 +21,8 @@ class M3TextField extends StatefulWidget {
     this.controller,
     this.focusNode,
     this.placeholder,
+    this.onChanged,
+    this.onSubmitted,
     required Projector<M3ColorScheme, InteractionPhase> baseProjector,
     this.obscureText = false,
     this.enabled = true,
@@ -29,6 +33,8 @@ class M3TextField extends StatefulWidget {
     TextEditingController? controller,
     FocusNode? focusNode,
     String? placeholder,
+    ValueChanged<String>? onChanged,
+    ValueChanged<String>? onSubmitted,
     bool obscureText = false,
     bool enabled = true,
   }) {
@@ -37,6 +43,8 @@ class M3TextField extends StatefulWidget {
       controller: controller,
       focusNode: focusNode,
       placeholder: placeholder,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
       baseProjector: projectM3FilledTextField,
       obscureText: obscureText,
       enabled: enabled,
@@ -48,6 +56,8 @@ class M3TextField extends StatefulWidget {
     TextEditingController? controller,
     FocusNode? focusNode,
     String? placeholder,
+    ValueChanged<String>? onChanged,
+    ValueChanged<String>? onSubmitted,
     bool obscureText = false,
     bool enabled = true,
   }) {
@@ -56,6 +66,8 @@ class M3TextField extends StatefulWidget {
       controller: controller,
       focusNode: focusNode,
       placeholder: placeholder,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
       baseProjector: projectM3OutlinedTextField,
       obscureText: obscureText,
       enabled: enabled,
@@ -149,6 +161,9 @@ class _M3TextFieldState extends State<M3TextField> {
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
       statesController: _statesController,
+      cursor: widget.enabled
+          ? SystemMouseCursors.text
+          : SystemMouseCursors.basic,
       stateResolver: (states) =>
           InteractionPhase.resolve(states, disabled: !widget.enabled),
       onIntent: (intent) {
@@ -169,20 +184,24 @@ class _M3TextFieldState extends State<M3TextField> {
           backgroundCursorColor: tokens.surface,
           obscureText: widget.obscureText,
           readOnly: !widget.enabled,
+          onChanged: widget.onChanged,
+          onSubmitted: widget.onSubmitted,
         );
 
         if (widget.placeholder != null && _effectiveController.text.isEmpty) {
           input = Stack(
             alignment: AlignmentDirectional.centerStart,
             children: [
-              Text(
-                widget.placeholder!,
-                style: projection.textStyle?.copyWith(
-                  color:
-                      projection.textStyle?.color?.withAlpha(
-                        (255 * 0.6).round(),
-                      ) ??
-                      tokens.onSurface.withAlpha((255 * 0.6).round()),
+              IgnorePointer(
+                child: Text(
+                  widget.placeholder!,
+                  style: projection.textStyle?.copyWith(
+                    color:
+                        projection.textStyle?.color?.withAlpha(
+                          (255 * 0.6).round(),
+                        ) ??
+                        tokens.onSurface.withAlpha((255 * 0.6).round()),
+                  ),
                 ),
               ),
               input,

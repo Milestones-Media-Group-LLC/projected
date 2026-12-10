@@ -1,132 +1,260 @@
 import 'package:flutter/widgets.dart';
-import 'package:projected/projected.dart';
 import 'package:projected_chronos/projected_chronos.dart';
 
-class ChronosGallery extends StatelessWidget {
+class ChronosGallery extends StatefulWidget {
   const ChronosGallery({super.key});
 
   @override
+  State<ChronosGallery> createState() => _ChronosGalleryState();
+}
+
+class _ChronosGalleryState extends State<ChronosGallery> {
+  ChronosTheme _theme = ChronosTheme.lcars;
+  int _initiateCount = 0;
+  String _lastCommand = '';
+
+  static String _shortLabel(ChronosTheme theme) => switch (theme) {
+    ChronosTheme.lcars => 'LCARS',
+    ChronosTheme.tokyoNight => 'TOKYO',
+    ChronosTheme.catppuccin => 'MOCHA',
+    ChronosTheme.solarized => 'SOLAR',
+    ChronosTheme.phosphor84 => 'CRT-84',
+  };
+
+  @override
   Widget build(BuildContext context) {
-    const tokens = ChronosTokens.lcars;
+    final tokens = _theme.tokens;
+    final isLcars = _theme == ChronosTheme.lcars;
 
-    return DefaultTextStyle(
-      style: TextStyle(fontFamily: 'Courier', color: tokens.foreground),
-      child: LcarsScaffold(
-        telemetryHeader: 'SYS 49204.4 // GAL. CHRONOS',
-        stardate: '89104.3',
-        tokens: tokens,
-        navigationRail: Column(
-          children: [
-            _ChronosButtonWrap(
-              text: 'BUTTONS',
-              onPressed: () {},
-              tokens: tokens,
+    final navigationRail = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final theme in ChronosTheme.values) ...[
+          ChronosButton(
+            tokens: tokens,
+            selected: _theme == theme,
+            onPressed: () => setState(() => _theme = theme),
+            child: Text(_shortLabel(theme)),
+          ),
+          const SizedBox(height: 8),
+        ],
+      ],
+    );
+
+    final body = SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'BUTTON COMPONENTS',
+            style: TextStyle(
+              color: tokens.accent,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
             ),
-            const SizedBox(height: 8),
-            const _ChronosButtonWrap(text: 'PANELS', tokens: tokens),
-          ],
-        ),
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text(
-                'BUTTON COMPONENTS',
-                style: TextStyle(
-                  color: tokens.accent,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 16,
-                runSpacing: 16,
-                children: [
-                  _ChronosButtonWrap(
-                    text: 'INITIATE',
-                    onPressed: () {},
-                    tokens: tokens,
-                  ),
-                  const _ChronosButtonWrap(text: 'DISABLED', tokens: tokens),
-                ],
-              ),
-              const SizedBox(height: 32),
-              Text(
-                'TOGGLE COMPONENTS',
-                style: TextStyle(
-                  color: tokens.accent,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                ),
-              ),
-              const SizedBox(height: 16),
-              const _ChronosSwitchGallery(tokens: tokens),
-              const SizedBox(height: 32),
-              Text(
-                'SLIDER COMPONENTS',
-                style: TextStyle(
-                  color: tokens.accent,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                ),
-              ),
-              const SizedBox(height: 16),
-              const _ChronosSliderGallery(tokens: tokens),
-              const SizedBox(height: 32),
-
-              const SizedBox(height: 32),
-              Text(
-                'TEXT FIELDS',
-                style: TextStyle(
-                  color: tokens.accent,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                ),
-              ),
-              const SizedBox(height: 16),
-              const _ChronosTextFieldGallery(tokens: tokens),
-              const SizedBox(height: 32),
-              Text(
-                'CHECKBOX COMPONENTS',
-                style: TextStyle(
-                  color: tokens.accent,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                ),
-              ),
-              const SizedBox(height: 16),
-              const _ChronosCheckboxGallery(tokens: tokens),
-              const SizedBox(height: 32),
-              Text(
-                'RADIO COMPONENTS',
-                style: TextStyle(
-                  color: tokens.accent,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                ),
-              ),
-              const SizedBox(height: 16),
-              const _ChronosRadioGallery(tokens: tokens),
-              Text(
-                'PANEL COMPONENTS',
-                style: TextStyle(
-                  color: tokens.accent,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 18,
-                ),
-              ),
-              const SizedBox(height: 16),
-              const _ChronosPanelWrap(
+              ChronosButton(
                 tokens: tokens,
+                onPressed: () => setState(() => _initiateCount++),
                 child: Text(
-                  'DIAGNOSTIC READOUT:\n\nALL SYSTEMS NOMINAL.\nWARP CORE AT 94% CAPACITY.',
+                  _initiateCount == 0
+                      ? 'INITIATE'
+                      : 'INITIATE ($_initiateCount)',
                 ),
+              ),
+              ChronosButton(tokens: tokens, child: const Text('DISABLED')),
+              ChronosButton(
+                tokens: tokens,
+                onPressed: () {
+                  showChronosModal<void>(
+                    context: context,
+                    builder: (dialogContext) => ChronosModal(
+                      tokens: tokens,
+                      title: Text(isLcars ? 'LCARS ALERT' : 'TELEMETRY MODAL'),
+                      content: Text(
+                        'ACTIVE PALETTE: ${tokens.name.toUpperCase()}\n'
+                        'HEADLESS MODAL OVERLAY.',
+                      ),
+                      actions: [
+                        ChronosButton(
+                          tokens: tokens,
+                          onPressed: () => Navigator.of(dialogContext).pop(),
+                          child: const Text('ACKNOWLEDGE'),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+                child: const Text('OPEN MODAL'),
+              ),
+              ChronosButton(
+                tokens: tokens,
+                onPressed: () {
+                  showChronosSideSheet<void>(
+                    context: context,
+                    builder: (sheetContext) => ChronosSideSheet(
+                      tokens: tokens,
+                      title: Text(
+                        isLcars ? 'LCARS SIDE PANEL' : 'TELEMETRY DRAWER',
+                      ),
+                      footer: Align(
+                        alignment: Alignment.centerRight,
+                        child: ChronosButton(
+                          tokens: tokens,
+                          onPressed: () => Navigator.of(sheetContext).pop(),
+                          child: const Text('CLOSE'),
+                        ),
+                      ),
+                      child: Text(
+                        'LIVE SIDE SHEET FOR ${tokens.name.toUpperCase()}.\n'
+                        'ZERO MATERIAL OR CUPERTINO DEPENDENCIES.',
+                      ),
+                    ),
+                  );
+                },
+                child: const Text('SIDE SHEET'),
+              ),
+              ChronosButton(
+                tokens: tokens,
+                onPressed: () {
+                  showChronosBottomSheet<void>(
+                    context: context,
+                    builder: (sheetContext) => ChronosBottomSheet(
+                      tokens: tokens,
+                      title: Text(
+                        isLcars ? 'LCARS SUB-CONSOLE' : 'TELEMETRY SHEET',
+                      ),
+                      footer: Align(
+                        alignment: Alignment.centerRight,
+                        child: ChronosButton(
+                          tokens: tokens,
+                          onPressed: () => Navigator.of(sheetContext).pop(),
+                          child: const Text('DISMISS'),
+                        ),
+                      ),
+                      child: Text(
+                        'BOTTOM SHEET IN ${tokens.name.toUpperCase()} PALETTE.\n'
+                        'BUILT ON HEADLESS showProjectedSheet.',
+                      ),
+                    ),
+                  );
+                },
+                child: const Text('BOTTOM SHEET'),
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 32),
+          Text(
+            'TOGGLE COMPONENTS',
+            style: TextStyle(
+              color: tokens.accent,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _ChronosSwitchGallery(tokens: tokens),
+          const SizedBox(height: 32),
+          Text(
+            'SLIDER COMPONENTS',
+            style: TextStyle(
+              color: tokens.accent,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _ChronosSliderGallery(tokens: tokens),
+          const SizedBox(height: 32),
+          Text(
+            'TEXT FIELDS',
+            style: TextStyle(
+              color: tokens.accent,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _ChronosTextFieldGallery(
+            tokens: tokens,
+            onChanged: (value) => setState(() => _lastCommand = value),
+          ),
+          const SizedBox(height: 32),
+          Text(
+            'CHECKBOX COMPONENTS',
+            style: TextStyle(
+              color: tokens.accent,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _ChronosCheckboxGallery(tokens: tokens),
+          const SizedBox(height: 32),
+          Text(
+            'RADIO COMPONENTS',
+            style: TextStyle(
+              color: tokens.accent,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _ChronosRadioGallery(tokens: tokens),
+          const SizedBox(height: 32),
+          Text(
+            'PANEL COMPONENTS',
+            style: TextStyle(
+              color: tokens.accent,
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          const SizedBox(height: 16),
+          ChronosPanel(
+            tokens: tokens,
+            child: Text(
+              isLcars
+                  ? 'LCARS DIAGNOSTIC READOUT:\n\n'
+                        'ALL SYSTEMS NOMINAL.\n'
+                        'INITIATIONS: $_initiateCount\n'
+                        'LAST COMMAND: ${_lastCommand.isEmpty ? "NONE" : _lastCommand}'
+                  : 'TELEMETRY READOUT [${tokens.name.toUpperCase()}]:\n\n'
+                        'STATUS: NOMINAL\n'
+                        'ACTIONS: $_initiateCount\n'
+                        'LAST INPUT: ${_lastCommand.isEmpty ? "NONE" : _lastCommand}',
+            ),
+          ),
+        ],
       ),
+    );
+
+    return DefaultTextStyle(
+      style: TextStyle(
+        fontFamily: isLcars ? 'Courier' : 'monospace',
+        color: tokens.foreground,
+      ),
+      child: isLcars
+          ? LcarsScaffold(
+              telemetryHeader: 'SYS 49204.4 // ${tokens.name.toUpperCase()}',
+              stardate: '89104.3',
+              tokens: tokens,
+              navigationRail: navigationRail,
+              body: body,
+            )
+          : ChronosScaffold(
+              title: 'CHRONOS // ${tokens.name.toUpperCase()}',
+              subtitle: 'TELEMETRY CONSOLE',
+              tokens: tokens,
+              navigationRail: navigationRail,
+              body: body,
+            ),
     );
   }
 }
@@ -148,7 +276,7 @@ class _ChronosSliderGalleryState extends State<_ChronosSliderGallery> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'ACTIVE THRESHOLD',
+          'ACTIVE THRESHOLD (${(_value * 100).round()}%)',
           style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
         ),
         const SizedBox(height: 8),
@@ -197,7 +325,7 @@ class _ChronosSwitchGalleryState extends State<_ChronosSwitchGallery> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'ACTIVE',
+          'ACTIVE (${_switch1 ? 'ON' : 'OFF'} / ${_switch2 ? 'ON' : 'OFF'})',
           style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
         ),
         const SizedBox(height: 8),
@@ -234,66 +362,10 @@ class _ChronosSwitchGalleryState extends State<_ChronosSwitchGallery> {
   }
 }
 
-class _ChronosButtonWrap extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
-  final ChronosTokens tokens;
-
-  const _ChronosButtonWrap({
-    required this.text,
-    this.onPressed,
-    required this.tokens,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onPressed == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onPressed?.call();
-      },
-      builder: (context, state, dispatch) {
-        final projection = projectChronosButton(tokens, state);
-
-        return ProjectedSurface(
-          projection: projection,
-          child: Text(text, style: projection.textStyle),
-        );
-      },
-    );
-  }
-}
-
-class _ChronosPanelWrap extends StatelessWidget {
-  final Widget child;
-  final ChronosTokens tokens;
-
-  const _ChronosPanelWrap({required this.child, required this.tokens});
-
-  @override
-  Widget build(BuildContext context) {
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: InteractionPhase.idle, // Panels are generally static
-      stateResolver: (states) => InteractionPhase.resolve(states),
-      builder: (context, state, dispatch) {
-        final projection = projectChronosPanel(tokens, state);
-
-        return ProjectedSurface(
-          projection: projection,
-          child: DefaultTextStyle(
-            style: projection.textStyle ?? const TextStyle(),
-            child: child,
-          ),
-        );
-      },
-    );
-  }
-}
-
 class _ChronosTextFieldGallery extends StatelessWidget {
   final ChronosTokens tokens;
-  const _ChronosTextFieldGallery({required this.tokens});
+  final ValueChanged<String>? onChanged;
+  const _ChronosTextFieldGallery({required this.tokens, this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -305,7 +377,11 @@ class _ChronosTextFieldGallery extends StatelessWidget {
           style: TextStyle(color: tokens.foregroundMuted, fontSize: 14),
         ),
         const SizedBox(height: 8),
-        ChronosTextField(placeholder: 'ENTER COMMAND...', tokens: tokens),
+        ChronosTextField(
+          placeholder: 'ENTER COMMAND...',
+          tokens: tokens,
+          onChanged: onChanged,
+        ),
         const SizedBox(height: 16),
         ChronosTextField(
           placeholder: 'ACCESS DENIED',
@@ -336,7 +412,7 @@ class _ChronosCheckboxGalleryState extends State<_ChronosCheckboxGallery> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'ACTIVE',
+          'ACTIVE (${_checkbox1 ? 'CHECKED' : 'UNCHECKED'} / ${_checkbox2 ? 'CHECKED' : 'UNCHECKED'})',
           style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
         ),
         const SizedBox(height: 8),
@@ -398,7 +474,7 @@ class _ChronosRadioGalleryState extends State<_ChronosRadioGallery> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'ACTIVE',
+          'ACTIVE (CHANNEL $_radioValue)',
           style: TextStyle(color: widget.tokens.foregroundMuted, fontSize: 14),
         ),
         const SizedBox(height: 8),
