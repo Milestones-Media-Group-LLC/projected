@@ -95,4 +95,29 @@ void main() {
 
     expect(currentPhase, InteractionPhase.idle);
   });
+
+  testWidgets('InteractiveBoundary activates via keyboard ActivateIntent', (
+    WidgetTester tester,
+  ) async {
+    int taps = 0;
+
+    await tester.pumpWidget(
+      buildTestableBoundary(
+        onPressed: () => taps++,
+        builder: (context, phase, dispatch) {
+          return const SizedBox(width: 100, height: 100);
+        },
+      ),
+    );
+
+    final detector = tester.widget<FocusableActionDetector>(
+      find.byType(FocusableActionDetector),
+    );
+    expect(detector.mouseCursor, SystemMouseCursors.click);
+    expect(detector.actions?.containsKey(ActivateIntent), isTrue);
+
+    final BuildContext childContext = tester.element(find.byType(SizedBox));
+    Actions.invoke(childContext, const ActivateIntent());
+    expect(taps, 1);
+  });
 }

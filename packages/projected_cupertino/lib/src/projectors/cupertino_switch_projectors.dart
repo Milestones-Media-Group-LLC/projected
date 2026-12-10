@@ -25,11 +25,12 @@ SurfaceProjection projectCupertinoSwitchTrackUnselected(
   CupertinoTokens tokens,
   InteractionPhase phase,
 ) {
+  final isDark = tokens.background.computeLuminance() < 0.5;
   final color = switch (phase) {
-    InteractionPhase.disabled => tokens.background.withAlpha(
-      (255 * 0.12).round(),
+    InteractionPhase.disabled => tokens.onBackground.withAlpha(
+      (255 * 0.14).round(),
     ),
-    _ => const Color(0xFFE9E9EA), // Standard iOS default track color
+    _ => isDark ? const Color(0xFF39393D) : const Color(0xFFE9E9EA),
   };
 
   return SurfaceProjection(

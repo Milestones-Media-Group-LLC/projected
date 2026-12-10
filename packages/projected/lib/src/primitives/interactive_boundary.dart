@@ -15,6 +15,7 @@ class InteractiveBoundary<
   final IntentDispatcher<TIntent>? onIntent;
   final WidgetStatesController? statesController;
   final TState Function(Set<WidgetState> states) stateResolver;
+  final MouseCursor? cursor;
   final Widget Function(
     BuildContext context,
     TState state,
@@ -27,6 +28,7 @@ class InteractiveBoundary<
     this.explicitState,
     this.onIntent,
     this.statesController,
+    this.cursor,
     required this.stateResolver,
     required this.builder,
   });
@@ -48,9 +50,25 @@ class InteractiveBoundary<
       statesController: statesController,
       builder: (context, controller) {
         final state = stateResolver(controller.value);
+        final effectiveCursor =
+            cursor ??
+            (state.isInteractive
+                ? SystemMouseCursors.click
+                : SystemMouseCursors.basic);
 
         return FocusableActionDetector(
           enabled: state.isInteractive,
+          mouseCursor: effectiveCursor,
+          actions: state.isInteractive
+              ? <Type, Action<Intent>>{
+                  ActivateIntent: CallbackAction<ActivateIntent>(
+                    onInvoke: (_) {
+                      _handleTap(state);
+                      return null;
+                    },
+                  ),
+                }
+              : const <Type, Action<Intent>>{},
           onShowFocusHighlight: (v) {
             controller.update(WidgetState.focused, v);
           },
@@ -74,7 +92,7 @@ class InteractiveBoundary<
                     controller.update(WidgetState.pressed, false);
                   }
                 : null,
-            onTap: () => _handleTap(state),
+            onTap: state.isInteractive ? () => _handleTap(state) : null,
             child: builder(context, state, onIntent),
           ),
         );

@@ -20,8 +20,22 @@ class LcarsScaffold extends StatelessWidget {
     this.tokens = ChronosTokens.lcars,
   });
 
+  static double _contrastRatio(Color a, Color b) {
+    final la = a.computeLuminance();
+    final lb = b.computeLuminance();
+    final lighter = la > lb ? la : lb;
+    final darker = la > lb ? lb : la;
+    return (lighter + 0.05) / (darker + 0.05);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final bgContrast = _contrastRatio(tokens.accent, tokens.background);
+    final fgContrast = _contrastRatio(tokens.accent, tokens.foreground);
+    final headerInk = bgContrast >= fgContrast
+        ? tokens.background
+        : tokens.foreground;
+
     return Container(
       color: tokens.background,
       child: SafeArea(
@@ -53,7 +67,7 @@ class LcarsScaffold extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: 'Courier',
                             fontWeight: FontWeight.bold,
-                            color: tokens.foreground,
+                            color: headerInk,
                             fontSize: 13,
                           ),
                         ),
@@ -62,7 +76,8 @@ class LcarsScaffold extends StatelessWidget {
                             'STARDATE $stardate',
                             style: TextStyle(
                               fontFamily: 'Courier',
-                              color: tokens.accentTertiary,
+                              fontWeight: FontWeight.bold,
+                              color: headerInk.withValues(alpha: 0.85),
                               fontSize: 12,
                             ),
                           ),

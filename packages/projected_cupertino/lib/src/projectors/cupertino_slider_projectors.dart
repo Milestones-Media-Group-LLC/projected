@@ -28,13 +28,11 @@ SurfaceProjection projectCupertinoSliderInactiveTrack(
   CupertinoTokens tokens,
   InteractionPhase phase,
 ) {
-  final baseColor = tokens.background.withAlpha((255 * 0.12).round());
-
   final color = switch (phase) {
-    InteractionPhase.disabled => tokens.background.withAlpha(
-      (255 * 0.08).round(),
+    InteractionPhase.disabled => tokens.onBackground.withAlpha(
+      (255 * 0.10).round(),
     ),
-    _ => baseColor,
+    _ => tokens.onBackground.withAlpha((255 * 0.20).round()),
   };
 
   return SurfaceProjection(
@@ -52,15 +50,11 @@ SurfaceProjection projectCupertinoSliderThumb(
   CupertinoTokens tokens,
   InteractionPhase phase,
 ) {
-  final baseColor = tokens.background;
+  const baseColor = Color(0xFFFFFFFF);
 
   final color = switch (phase) {
-    InteractionPhase.disabled => tokens.background.withAlpha(
-      (255 * 0.5).round(),
-    ),
-    InteractionPhase.pressed => tokens.background.withAlpha(
-      (255 * 0.8).round(),
-    ),
+    InteractionPhase.disabled => baseColor.withAlpha((255 * 0.6).round()),
+    InteractionPhase.pressed => baseColor.withAlpha((255 * 0.9).round()),
     _ => baseColor,
   };
 
