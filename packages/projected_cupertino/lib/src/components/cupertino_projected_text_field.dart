@@ -7,6 +7,8 @@ class CupertinoProjectedTextField extends StatefulWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final String? placeholder;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
   final bool obscureText;
   final bool enabled;
 
@@ -15,6 +17,8 @@ class CupertinoProjectedTextField extends StatefulWidget {
     this.controller,
     this.focusNode,
     this.placeholder,
+    this.onChanged,
+    this.onSubmitted,
     this.obscureText = false,
     this.enabled = true,
   });
@@ -99,6 +103,9 @@ class _CupertinoProjectedTextFieldState
     final tokens = CupertinoTheme.of(context).toCupertinoTokens();
 
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
+      cursor: widget.enabled
+          ? SystemMouseCursors.text
+          : SystemMouseCursors.basic,
       stateResolver: (states) =>
           InteractionPhase.resolve(states, disabled: !widget.enabled),
       statesController: _statesController,
@@ -120,16 +127,20 @@ class _CupertinoProjectedTextFieldState
           backgroundCursorColor: tokens.background,
           obscureText: widget.obscureText,
           readOnly: !widget.enabled,
+          onChanged: widget.onChanged,
+          onSubmitted: widget.onSubmitted,
         );
 
         if (widget.placeholder != null && _effectiveController.text.isEmpty) {
           input = Stack(
             alignment: AlignmentDirectional.centerStart,
             children: [
-              Text(
-                widget.placeholder!,
-                style: projection.textStyle?.copyWith(
-                  color: tokens.onBackground.withAlpha(100),
+              IgnorePointer(
+                child: Text(
+                  widget.placeholder!,
+                  style: projection.textStyle?.copyWith(
+                    color: tokens.onBackground.withAlpha(100),
+                  ),
                 ),
               ),
               input,

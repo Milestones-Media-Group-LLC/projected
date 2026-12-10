@@ -1,4 +1,6 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart' show Theme;
+import 'package:projected/projected.dart';
 import 'package:projected_cupertino/projected_cupertino.dart';
 
 class CupertinoGallery extends StatelessWidget {
@@ -6,71 +8,92 @@ class CupertinoGallery extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CupertinoPageScaffold(
-      navigationBar: const CupertinoNavigationBar(
-        middle: Text('Projected Cupertino Gallery'),
+    final brightness = Theme.of(context).brightness;
+    final isDark = brightness == Brightness.dark;
+    final textColor = isDark ? CupertinoColors.white : CupertinoColors.black;
+    final cupertinoTheme = CupertinoThemeData(
+      brightness: brightness,
+      primaryColor: isDark
+          ? CupertinoColors.systemBlue.darkColor
+          : CupertinoColors.activeBlue,
+      scaffoldBackgroundColor: isDark
+          ? CupertinoColors.systemBackground.darkColor
+          : CupertinoColors.systemBackground.color,
+      textTheme: CupertinoTextThemeData(
+        textStyle: TextStyle(color: textColor),
+        navTitleTextStyle: TextStyle(
+          color: textColor,
+          fontWeight: FontWeight.w600,
+          fontSize: 17,
+        ),
       ),
-      child: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Buttons',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
-              ),
-              const SizedBox(height: 16),
-              const _CupertinoButtonGallery(),
-              const SizedBox(height: 32),
-              Text(
-                'Switches',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
-              ),
-              const SizedBox(height: 16),
-              const _CupertinoSwitchGallery(),
-              const SizedBox(height: 32),
-              Text(
-                'Sliders',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
-              ),
-              const SizedBox(height: 16),
-              const _CupertinoSliderGallery(),
+    );
 
-              const SizedBox(height: 32),
-              Text(
-                'Text Fields',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
-              ),
-              const SizedBox(height: 16),
-              const _CupertinoTextFieldGallery(),
-              const SizedBox(height: 32),
-              Text(
-                'Checkboxes',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
-              ),
-              const SizedBox(height: 16),
-              const _CupertinoCheckboxGallery(),
-              const SizedBox(height: 32),
-              Text(
-                'Radios',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
-              ),
-              const SizedBox(height: 16),
-              const _CupertinoRadioGallery(),
-            ],
+    return CupertinoTheme(
+      data: cupertinoTheme,
+      child: CupertinoPageScaffold(
+        backgroundColor: cupertinoTheme.scaffoldBackgroundColor,
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Buttons',
+                  style: cupertinoTheme.textTheme.navTitleTextStyle.copyWith(
+                    fontSize: 24,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const _CupertinoButtonGallery(),
+                const SizedBox(height: 32),
+                Text(
+                  'Switches',
+                  style: cupertinoTheme.textTheme.navTitleTextStyle.copyWith(
+                    fontSize: 24,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const _CupertinoSwitchGallery(),
+                const SizedBox(height: 32),
+                Text(
+                  'Sliders',
+                  style: cupertinoTheme.textTheme.navTitleTextStyle.copyWith(
+                    fontSize: 24,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const _CupertinoSliderGallery(),
+                const SizedBox(height: 32),
+                Text(
+                  'Text Fields',
+                  style: cupertinoTheme.textTheme.navTitleTextStyle.copyWith(
+                    fontSize: 24,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const _CupertinoTextFieldGallery(),
+                const SizedBox(height: 32),
+                Text(
+                  'Checkboxes',
+                  style: cupertinoTheme.textTheme.navTitleTextStyle.copyWith(
+                    fontSize: 24,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const _CupertinoCheckboxGallery(),
+                const SizedBox(height: 32),
+                Text(
+                  'Radios',
+                  style: cupertinoTheme.textTheme.navTitleTextStyle.copyWith(
+                    fontSize: 24,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const _CupertinoRadioGallery(),
+              ],
+            ),
           ),
         ),
       ),
@@ -94,7 +117,10 @@ class _CupertinoSliderGalleryState extends State<_CupertinoSliderGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(
+          'Enabled (${(_value1 * 100).round()}%)',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
         SizedBox(
           width: 300,
@@ -132,7 +158,10 @@ class _CupertinoSwitchGalleryState extends State<_CupertinoSwitchGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(
+          'Enabled (${_switch1 ? 'ON' : 'OFF'} / ${_switch2 ? 'ON' : 'OFF'})',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -162,39 +191,154 @@ class _CupertinoSwitchGalleryState extends State<_CupertinoSwitchGallery> {
   }
 }
 
-class _CupertinoButtonGallery extends StatelessWidget {
+class _CupertinoButtonGallery extends StatefulWidget {
   const _CupertinoButtonGallery();
 
   @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 16,
-      runSpacing: 16,
-      children: [
-        _CupertinoGallerySection(
-          title: 'Filled',
-          child: Column(
-            children: [
-              CupertinoProjectedButton.filled(
-                onPressed: () {},
-                child: const Text('Enabled'),
-              ),
-              const SizedBox(height: 8),
-              CupertinoProjectedButton.filled(child: const Text('Disabled')),
-            ],
+  State<_CupertinoButtonGallery> createState() =>
+      _CupertinoButtonGalleryState();
+}
+
+class _CupertinoButtonGalleryState extends State<_CupertinoButtonGallery> {
+  String _lastAction = 'Tap a button to open a modal or sheet';
+
+  Future<void> _openModal() async {
+    final result = await showCupertinoProjectedDialog<String>(
+      context: context,
+      builder: (dialogContext) => CupertinoProjectedDialog(
+        title: const Text('Cupertino Modal'),
+        content: const Text(
+          'Apple HIG dialog projected from CupertinoTokens in light and dark mode.',
+        ),
+        actions: [
+          CupertinoProjectedButton.tinted(
+            onPressed: () =>
+                Navigator.of(dialogContext).pop('Dismissed Cupertino modal'),
+            child: const Text('Cancel'),
+          ),
+          CupertinoProjectedButton.filled(
+            onPressed: () =>
+                Navigator.of(dialogContext).pop('Confirmed Cupertino modal'),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+    if (result != null && mounted) {
+      setState(() => _lastAction = result);
+    }
+  }
+
+  Future<void> _openSideSheet() async {
+    final result = await showCupertinoProjectedSheet<String>(
+      context: context,
+      side: ProjectedSheetSide.right,
+      builder: (sheetContext) => CupertinoProjectedSheet(
+        title: const Text('Inspector'),
+        side: ProjectedSheetSide.right,
+        footer: Align(
+          alignment: Alignment.centerRight,
+          child: CupertinoProjectedButton.filled(
+            onPressed: () =>
+                Navigator.of(sheetContext).pop('Closed Cupertino side sheet'),
+            child: const Text('Done'),
           ),
         ),
-        _CupertinoGallerySection(
-          title: 'Tinted',
-          child: Column(
-            children: [
-              CupertinoProjectedButton.tinted(
-                onPressed: () {},
-                child: const Text('Enabled'),
+        child: const Text('Right-edge Cupertino inspector side sheet.'),
+      ),
+    );
+    if (result != null && mounted) {
+      setState(() => _lastAction = result);
+    }
+  }
+
+  Future<void> _openBottomSheet() async {
+    final result = await showCupertinoProjectedSheet<String>(
+      context: context,
+      side: ProjectedSheetSide.bottom,
+      builder: (sheetContext) => CupertinoProjectedSheet(
+        title: const Text('Cupertino Sheet'),
+        footer: Align(
+          alignment: Alignment.centerRight,
+          child: CupertinoProjectedButton.filled(
+            onPressed: () =>
+                Navigator.of(sheetContext).pop('Closed Cupertino bottom sheet'),
+            child: const Text('Done'),
+          ),
+        ),
+        child: const Text(
+          'Projected bottom sheet built on headless showProjectedSheet.',
+        ),
+      ),
+    );
+    if (result != null && mounted) {
+      setState(() => _lastAction = result);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 16,
+          runSpacing: 16,
+          children: [
+            _CupertinoGallerySection(
+              title: 'Filled',
+              child: Column(
+                children: [
+                  CupertinoProjectedButton.filled(
+                    onPressed: _openModal,
+                    child: const Text('Open Modal'),
+                  ),
+                  const SizedBox(height: 8),
+                  CupertinoProjectedButton.filled(
+                    child: const Text('Disabled'),
+                  ),
+                ],
               ),
-              const SizedBox(height: 8),
-              CupertinoProjectedButton.tinted(child: const Text('Disabled')),
-            ],
+            ),
+            _CupertinoGallerySection(
+              title: 'Tinted',
+              child: Column(
+                children: [
+                  CupertinoProjectedButton.tinted(
+                    onPressed: _openSideSheet,
+                    child: const Text('Side Sheet'),
+                  ),
+                  const SizedBox(height: 8),
+                  CupertinoProjectedButton.tinted(
+                    child: const Text('Disabled'),
+                  ),
+                ],
+              ),
+            ),
+            _CupertinoGallerySection(
+              title: 'Sheet',
+              child: Column(
+                children: [
+                  CupertinoProjectedButton.tinted(
+                    onPressed: _openBottomSheet,
+                    child: const Text('Bottom Sheet'),
+                  ),
+                  const SizedBox(height: 8),
+                  CupertinoProjectedButton.filled(
+                    child: const Text('Disabled'),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Text(
+          'Status: $_lastAction',
+          style: TextStyle(
+            color: CupertinoTheme.of(
+              context,
+            ).textTheme.textStyle.color?.withValues(alpha: 0.7),
           ),
         ),
       ],
@@ -230,19 +374,37 @@ class _CupertinoGallerySection extends StatelessWidget {
   }
 }
 
-class _CupertinoTextFieldGallery extends StatelessWidget {
+class _CupertinoTextFieldGallery extends StatefulWidget {
   const _CupertinoTextFieldGallery();
 
   @override
+  State<_CupertinoTextFieldGallery> createState() =>
+      _CupertinoTextFieldGalleryState();
+}
+
+class _CupertinoTextFieldGalleryState
+    extends State<_CupertinoTextFieldGallery> {
+  String _text = '';
+
+  @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Default', style: TextStyle(fontWeight: FontWeight.bold)),
-        SizedBox(height: 8),
-        CupertinoProjectedTextField(placeholder: 'Enter text...'),
-        SizedBox(height: 16),
-        CupertinoProjectedTextField(placeholder: 'Disabled', enabled: false),
+        Text(
+          _text.isEmpty ? 'Default' : 'Default ("$_text")',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 8),
+        CupertinoProjectedTextField(
+          placeholder: 'Enter text...',
+          onChanged: (value) => setState(() => _text = value),
+        ),
+        const SizedBox(height: 16),
+        const CupertinoProjectedTextField(
+          placeholder: 'Disabled',
+          enabled: false,
+        ),
       ],
     );
   }
@@ -265,7 +427,10 @@ class _CupertinoCheckboxGalleryState extends State<_CupertinoCheckboxGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(
+          'Enabled (${_checkbox1 ? 'Checked' : 'Unchecked'} / ${_checkbox2 ? 'Checked' : 'Unchecked'})',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -310,7 +475,10 @@ class _CupertinoRadioGalleryState extends State<_CupertinoRadioGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(
+          'Enabled (Option $_radioValue)',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [

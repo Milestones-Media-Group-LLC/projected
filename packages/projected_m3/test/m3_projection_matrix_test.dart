@@ -36,5 +36,10 @@ void main() {
     final proj = matrix.project(tokens, InteractionPhase.idle);
     expect(proj.contentColor, equals(const Color(0xFFFFFFFF)));
     expect(computeCount, equals(5));
+
+    // Repeated compute with the same tokens and projector hits the memo cache
+    final cachedMatrix = M3ProjectionMatrix.compute(tokens, customProjector);
+    expect(identical(cachedMatrix, matrix), isTrue);
+    expect(computeCount, equals(5));
   });
 }

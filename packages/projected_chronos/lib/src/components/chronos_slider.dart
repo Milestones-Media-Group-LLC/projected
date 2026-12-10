@@ -3,7 +3,7 @@ import 'package:projected/projected.dart';
 import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_slider_projectors.dart';
 
-class ChronosSlider extends StatelessWidget {
+class ChronosSlider extends StatefulWidget {
   final double value;
   final ValueChanged<double>? onChanged;
   final double min;
@@ -21,90 +21,94 @@ class ChronosSlider extends StatelessWidget {
        assert(value >= min && value <= max);
 
   @override
+  State<ChronosSlider> createState() => _ChronosSliderState();
+}
+
+class _ChronosSliderState extends State<ChronosSlider> {
+  final WidgetStatesController _statesController = WidgetStatesController();
+
+  @override
+  void dispose() {
+    _statesController.dispose();
+    super.dispose();
+  }
+
+  void _setPressed(bool pressed) {
+    _statesController.update(WidgetState.pressed, pressed);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return InteractiveBoundary<InteractionPhase, StandardIntent>(
+      statesController: _statesController,
       stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onChanged == null),
+          InteractionPhase.resolve(states, disabled: widget.onChanged == null),
       builder: (context, state, dispatch) {
-        final activeProjection = projectChronosSliderActiveTrack(tokens, state);
-        final inactiveProjection = projectChronosSliderInactiveTrack(
-          tokens,
+        final activeProjection = projectChronosSliderActiveTrack(
+          widget.tokens,
           state,
         );
-        final thumbProjection = projectChronosSliderThumb(tokens, state);
+        final inactiveProjection = projectChronosSliderInactiveTrack(
+          widget.tokens,
+          state,
+        );
+        final thumbProjection = projectChronosSliderThumb(widget.tokens, state);
 
-        final fraction = (value - min) / (max - min);
+        final fraction =
+            (widget.value - widget.min) / (widget.max - widget.min);
+
+        void updateFromLocalPosition(Offset localPosition) {
+          if (widget.onChanged == null) return;
+          final RenderBox box = context.findRenderObject() as RenderBox;
+          final dx = localPosition.dx;
+          final double width = box.size.width - 24.0; // padding
+          if (width <= 0) return;
+
+          final double normalized = (dx - 12.0).clamp(0.0, width) / width;
+          final newValue = widget.min + (widget.max - widget.min) * normalized;
+          widget.onChanged!(newValue);
+        }
 
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onHorizontalDragUpdate: onChanged == null
+          onTapDown: widget.onChanged == null
               ? null
               : (details) {
-                  final RenderBox box = context.findRenderObject() as RenderBox;
-                  final dx = details.localPosition.dx;
-                  final double width = box.size.width - 24.0; // padding
-                  if (width <= 0) return;
-
-                  final double normalized =
-                      (dx - 12.0).clamp(0.0, width) / width;
-                  final newValue = min + (max - min) * normalized;
-                  onChanged!(newValue);
+                  _setPressed(true);
+                  updateFromLocalPosition(details.localPosition);
                 },
-          onHorizontalDragStart: onChanged == null
+          onTapUp: widget.onChanged == null ? null : (_) => _setPressed(false),
+          onTapCancel: widget.onChanged == null
+              ? null
+              : () => _setPressed(false),
+          onHorizontalDragStart: widget.onChanged == null
               ? null
               : (details) {
-                  final RenderBox box = context.findRenderObject() as RenderBox;
-                  final dx = details.localPosition.dx;
-                  final double width = box.size.width - 24.0; // padding
-                  if (width <= 0) return;
-
-                  final double normalized =
-                      (dx - 12.0).clamp(0.0, width) / width;
-                  final newValue = min + (max - min) * normalized;
-                  onChanged!(newValue);
+                  _setPressed(true);
+                  updateFromLocalPosition(details.localPosition);
                 },
+          onHorizontalDragUpdate: widget.onChanged == null
+              ? null
+              : (details) => updateFromLocalPosition(details.localPosition),
+          onHorizontalDragEnd: widget.onChanged == null
+              ? null
+              : (_) => _setPressed(false),
+          onHorizontalDragCancel: widget.onChanged == null
+              ? null
+              : () => _setPressed(false),
           child: SizedBox(
             height: 32, // LCARS style touch target height
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                // Inactive track
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                  child: ProjectedSurface(
-                    projection: inactiveProjection,
-                    child: const SizedBox(width: double.infinity, height: 8),
-                  ),
-                ),
-                // Active track
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: FractionallySizedBox(
-                      widthFactor: fraction,
-                      child: ProjectedSurface(
-                        projection: activeProjection,
-                        child: const SizedBox(height: 8),
-                      ),
-                    ),
-                  ),
-                ),
-                // Thumb
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                  child: Align(
-                    alignment: Alignment(
-                      -1.0 + (fraction * 2.0), // -1 to 1 based on fraction
-                      0.0,
-                    ),
-                    child: ProjectedSurface(
-                      projection: thumbProjection,
-                      child: const SizedBox(width: 16, height: 24),
-                    ),
-                  ),
-                ),
-              ],
+            width: double.infinity,
+            child: CustomPaint(
+              painter: ProjectedSliderPainter(
+                fraction: fraction,
+                inactiveTrack: inactiveProjection,
+                activeTrack: activeProjection,
+                thumb: thumbProjection,
+                horizontalPadding: 12.0,
+                trackHeight: 8.0,
+                thumbSize: const Size(16, 24),
+              ),
             ),
           ),
         );

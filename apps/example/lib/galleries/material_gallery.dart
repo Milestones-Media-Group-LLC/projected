@@ -11,13 +11,20 @@ class MaterialGallery extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Radios', style: Theme.of(context).textTheme.headlineMedium),
-          const SizedBox(height: 16),
-          const _RadioGallery(),
-          const SizedBox(height: 32),
           Text('Buttons', style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 16),
           const _ButtonGallery(),
+          const SizedBox(height: 32),
+          Text(
+            'Button Groups',
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          const SizedBox(height: 16),
+          const _ButtonGroupGallery(),
+          const SizedBox(height: 32),
+          Text('Radios', style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 16),
+          const _RadioGallery(),
           const SizedBox(height: 32),
           Text(
             'Text Fields',
@@ -58,7 +65,10 @@ class _SliderGalleryState extends State<_SliderGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(
+          'Enabled (${(_value1 * 100).round()}%)',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
         SizedBox(
           width: 300,
@@ -95,7 +105,10 @@ class _CheckboxGalleryState extends State<_CheckboxGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(
+          'Enabled (${_checkbox1 ? 'Checked' : 'Unchecked'} / ${_checkbox2 ? 'Checked' : 'Unchecked'})',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -141,7 +154,10 @@ class _SwitchGalleryState extends State<_SwitchGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(
+          'Enabled (${_switch1 ? 'ON' : 'OFF'} / ${_switch2 ? 'ON' : 'OFF'})',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -171,63 +187,180 @@ class _SwitchGalleryState extends State<_SwitchGallery> {
   }
 }
 
-class _ButtonGallery extends StatelessWidget {
+class _ButtonGallery extends StatefulWidget {
   const _ButtonGallery();
 
   @override
+  State<_ButtonGallery> createState() => _ButtonGalleryState();
+}
+
+class _ButtonGalleryState extends State<_ButtonGallery> {
+  int _elevatedCount = 0;
+  String _lastAction = 'Tap any button to trigger an action or overlay';
+
+  Future<void> _openModal() async {
+    final result = await showM3Dialog<String>(
+      context: context,
+      builder: (dialogContext) => M3Dialog(
+        title: const Text('Projected M3 Dialog'),
+        content: const Text(
+          'Rendered via headless showProjectedModal and M3 surface projections.',
+        ),
+        actions: [
+          M3Button.text(
+            onPressed: () => Navigator.of(dialogContext).pop('Cancelled modal'),
+            child: const Text('Cancel'),
+          ),
+          M3Button.filled(
+            onPressed: () => Navigator.of(dialogContext).pop('Confirmed modal'),
+            child: const Text('Confirm'),
+          ),
+        ],
+      ),
+    );
+    if (result != null && mounted) {
+      setState(() => _lastAction = result);
+    }
+  }
+
+  Future<void> _openSideSheet() async {
+    final result = await showM3SideSheet<String>(
+      context: context,
+      builder: (sheetContext) => M3SideSheet(
+        title: const Text('M3 Side Sheet'),
+        footer: Align(
+          alignment: Alignment.centerRight,
+          child: M3Button.filled(
+            onPressed: () => Navigator.of(sheetContext).pop('Saved side sheet'),
+            child: const Text('Done'),
+          ),
+        ),
+        child: const Text(
+          'Slide-in side panel built on showProjectedSheet without Material scaffold dependencies.',
+        ),
+      ),
+    );
+    if (result != null && mounted) {
+      setState(() => _lastAction = result);
+    }
+  }
+
+  Future<void> _openBottomSheet() async {
+    final result = await showM3BottomSheet<String>(
+      context: context,
+      builder: (sheetContext) => M3BottomSheet(
+        title: const Text('M3 Bottom Sheet'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Projected bottom sheet with drag handle and deterministic surface tokens.',
+            ),
+            const SizedBox(height: 16),
+            M3Button.tonal(
+              onPressed: () =>
+                  Navigator.of(sheetContext).pop('Closed bottom sheet'),
+              child: const Text('Close Sheet'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (result != null && mounted) {
+      setState(() => _lastAction = result);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 16,
-      runSpacing: 16,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _GallerySection(
-          title: 'Filled',
-          child: Column(
-            children: [
-              M3Button.filled(onPressed: () {}, child: const Text('Enabled')),
-              const SizedBox(height: 8),
-              M3Button.filled(child: const Text('Disabled')),
-            ],
-          ),
+        Wrap(
+          spacing: 16,
+          runSpacing: 16,
+          children: [
+            _GallerySection(
+              title: 'Filled',
+              child: Column(
+                children: [
+                  M3Button.filled(
+                    onPressed: _openModal,
+                    child: const Text('Open Modal'),
+                  ),
+                  const SizedBox(height: 8),
+                  M3Button.filled(child: const Text('Disabled')),
+                ],
+              ),
+            ),
+            _GallerySection(
+              title: 'Tonal',
+              child: Column(
+                children: [
+                  M3Button.tonal(
+                    onPressed: _openSideSheet,
+                    child: const Text('Side Sheet'),
+                  ),
+                  const SizedBox(height: 8),
+                  M3Button.tonal(child: const Text('Disabled')),
+                ],
+              ),
+            ),
+            _GallerySection(
+              title: 'Outlined',
+              child: Column(
+                children: [
+                  M3Button.outlined(
+                    onPressed: _openBottomSheet,
+                    child: const Text('Bottom Sheet'),
+                  ),
+                  const SizedBox(height: 8),
+                  M3Button.outlined(child: const Text('Disabled')),
+                ],
+              ),
+            ),
+            _GallerySection(
+              title: 'Elevated',
+              child: Column(
+                children: [
+                  M3Button.elevated(
+                    onPressed: () => setState(() {
+                      _elevatedCount++;
+                      _lastAction = 'Incremented counter to $_elevatedCount';
+                    }),
+                    child: Text(
+                      _elevatedCount == 0 ? 'Count' : 'Count ($_elevatedCount)',
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  M3Button.elevated(child: const Text('Disabled')),
+                ],
+              ),
+            ),
+            _GallerySection(
+              title: 'Text',
+              child: Column(
+                children: [
+                  M3Button.text(
+                    onPressed: () => setState(() {
+                      _elevatedCount = 0;
+                      _lastAction = 'Reset gallery state';
+                    }),
+                    child: const Text('Reset'),
+                  ),
+                  const SizedBox(height: 8),
+                  M3Button.text(child: const Text('Disabled')),
+                ],
+              ),
+            ),
+          ],
         ),
-        _GallerySection(
-          title: 'Tonal',
-          child: Column(
-            children: [
-              M3Button.tonal(onPressed: () {}, child: const Text('Enabled')),
-              const SizedBox(height: 8),
-              M3Button.tonal(child: const Text('Disabled')),
-            ],
-          ),
-        ),
-        _GallerySection(
-          title: 'Outlined',
-          child: Column(
-            children: [
-              M3Button.outlined(onPressed: () {}, child: const Text('Enabled')),
-              const SizedBox(height: 8),
-              M3Button.outlined(child: const Text('Disabled')),
-            ],
-          ),
-        ),
-        _GallerySection(
-          title: 'Elevated',
-          child: Column(
-            children: [
-              M3Button.elevated(onPressed: () {}, child: const Text('Enabled')),
-              const SizedBox(height: 8),
-              M3Button.elevated(child: const Text('Disabled')),
-            ],
-          ),
-        ),
-        _GallerySection(
-          title: 'Text',
-          child: Column(
-            children: [
-              M3Button.text(onPressed: () {}, child: const Text('Enabled')),
-              const SizedBox(height: 8),
-              M3Button.text(child: const Text('Disabled')),
-            ],
+        const SizedBox(height: 12),
+        Text(
+          'Status: $_lastAction',
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
       ],
@@ -235,23 +368,121 @@ class _ButtonGallery extends StatelessWidget {
   }
 }
 
-class _TextFieldGallery extends StatelessWidget {
+class _ButtonGroupGallery extends StatefulWidget {
+  const _ButtonGroupGallery();
+
+  @override
+  State<_ButtonGroupGallery> createState() => _ButtonGroupGalleryState();
+}
+
+class _ButtonGroupGalleryState extends State<_ButtonGroupGallery> {
+  Set<String> _view = {'day'};
+  Set<String> _formats = {'bold'};
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 24,
+      runSpacing: 16,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Single Select (${_view.first})',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            M3ButtonGroup<String>(
+              selected: _view,
+              onSelectionChanged: (next) => setState(() => _view = next),
+              items: const [
+                M3ButtonGroupItem(value: 'day', label: Text('Day')),
+                M3ButtonGroupItem(value: 'week', label: Text('Week')),
+                M3ButtonGroupItem(value: 'month', label: Text('Month')),
+              ],
+            ),
+          ],
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Multi Select (${_formats.isEmpty ? 'none' : _formats.join(', ')})',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 8),
+            M3ButtonGroup<String>(
+              selected: _formats,
+              multiSelectionEnabled: true,
+              emptySelectionAllowed: true,
+              onSelectionChanged: (next) => setState(() => _formats = next),
+              items: const [
+                M3ButtonGroupItem(value: 'bold', label: Text('Bold')),
+                M3ButtonGroupItem(value: 'italic', label: Text('Italic')),
+                M3ButtonGroupItem(value: 'underline', label: Text('Underline')),
+              ],
+            ),
+          ],
+        ),
+        const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Disabled', style: TextStyle(fontWeight: FontWeight.bold)),
+            SizedBox(height: 8),
+            M3ButtonGroup<String>(
+              selected: {'locked'},
+              onSelectionChanged: null,
+              items: [
+                M3ButtonGroupItem(value: 'locked', label: Text('Locked')),
+                M3ButtonGroupItem(value: 'off', label: Text('Off')),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _TextFieldGallery extends StatefulWidget {
   const _TextFieldGallery();
+
+  @override
+  State<_TextFieldGallery> createState() => _TextFieldGalleryState();
+}
+
+class _TextFieldGalleryState extends State<_TextFieldGallery> {
+  String _filledValue = '';
+  String _outlinedValue = '';
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Filled', style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(
+          _filledValue.isEmpty ? 'Filled' : 'Filled ("$_filledValue")',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
-        M3TextField.filled(placeholder: 'Enabled Text Field'),
+        M3TextField.filled(
+          placeholder: 'Enabled Text Field',
+          onChanged: (value) => setState(() => _filledValue = value),
+        ),
         const SizedBox(height: 8),
         M3TextField.filled(placeholder: 'Disabled Text Field', enabled: false),
         const SizedBox(height: 24),
-        const Text('Outlined', style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(
+          _outlinedValue.isEmpty ? 'Outlined' : 'Outlined ("$_outlinedValue")',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
-        M3TextField.outlined(placeholder: 'Enabled Text Field'),
+        M3TextField.outlined(
+          placeholder: 'Enabled Text Field',
+          onChanged: (value) => setState(() => _outlinedValue = value),
+        ),
         const SizedBox(height: 8),
         M3TextField.outlined(
           placeholder: 'Disabled Text Field',
@@ -270,9 +501,12 @@ class _GallerySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final cardWidth = screenWidth < 500 ? (screenWidth - 48 - 16) / 2 : 200.0;
+
     return Container(
-      width: 200,
-      padding: const EdgeInsets.all(16),
+      width: cardWidth.clamp(156.0, 220.0),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         borderRadius: BorderRadius.circular(12),
@@ -280,7 +514,7 @@ class _GallerySection extends StatelessWidget {
       child: Column(
         children: [
           Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           child,
         ],
       ),
@@ -303,7 +537,10 @@ class _RadioGalleryState extends State<_RadioGallery> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Enabled', style: TextStyle(fontWeight: FontWeight.bold)),
+        Text(
+          'Enabled (Option $_radioValue)',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [
