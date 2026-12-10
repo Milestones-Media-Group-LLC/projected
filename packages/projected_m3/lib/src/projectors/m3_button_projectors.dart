@@ -20,9 +20,9 @@ SurfaceProjection projectM3Filled(
       colors.onSurface.withAlpha((255 * 0.12).round()),
       0.0,
     ),
-    InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.08), 1.0),
-    InteractionPhase.focused => (_blend(baseColor, contentColor, 0.10), 0.0),
-    InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.10), 0.0),
+    InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.10), 1.0),
+    InteractionPhase.focused => (_blend(baseColor, contentColor, 0.12), 0.0),
+    InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.18), 0.0),
     InteractionPhase.idle => (baseColor, 0.0),
   };
 
@@ -43,6 +43,10 @@ SurfaceProjection projectM3Filled(
       fontSize: 14,
     ),
     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+    scale: phase == InteractionPhase.pressed ? 0.96 : 1.0,
+    duration: phase == InteractionPhase.pressed
+        ? const Duration(milliseconds: 70)
+        : const Duration(milliseconds: 150),
   );
 }
 
@@ -55,9 +59,9 @@ SurfaceProjection projectM3Tonal(M3ColorScheme colors, InteractionPhase phase) {
       colors.onSurface.withAlpha((255 * 0.12).round()),
       0.0,
     ),
-    InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.08), 1.0),
-    InteractionPhase.focused => (_blend(baseColor, contentColor, 0.10), 0.0),
-    InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.10), 0.0),
+    InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.10), 1.0),
+    InteractionPhase.focused => (_blend(baseColor, contentColor, 0.12), 0.0),
+    InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.18), 0.0),
     InteractionPhase.idle => (baseColor, 0.0),
   };
 
@@ -78,6 +82,10 @@ SurfaceProjection projectM3Tonal(M3ColorScheme colors, InteractionPhase phase) {
       fontSize: 14,
     ),
     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+    scale: phase == InteractionPhase.pressed ? 0.96 : 1.0,
+    duration: phase == InteractionPhase.pressed
+        ? const Duration(milliseconds: 70)
+        : const Duration(milliseconds: 150),
   );
 }
 
@@ -94,15 +102,15 @@ SurfaceProjection projectM3Outlined(
       colors.onSurface.withAlpha((255 * 0.12).round()),
     ),
     InteractionPhase.hovered => (
-      _blend(baseColor, contentColor, 0.08),
+      _blend(baseColor, contentColor, 0.10),
       colors.outline,
     ),
     InteractionPhase.focused => (
-      _blend(baseColor, contentColor, 0.10),
+      _blend(baseColor, contentColor, 0.12),
       colors.primary,
     ),
     InteractionPhase.pressed => (
-      _blend(baseColor, contentColor, 0.10),
+      _blend(baseColor, contentColor, 0.18),
       colors.outline,
     ),
     InteractionPhase.idle => (baseColor, colors.outline),
@@ -125,6 +133,10 @@ SurfaceProjection projectM3Outlined(
       fontSize: 14,
     ),
     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+    scale: phase == InteractionPhase.pressed ? 0.96 : 1.0,
+    duration: phase == InteractionPhase.pressed
+        ? const Duration(milliseconds: 70)
+        : const Duration(milliseconds: 150),
   );
 }
 
@@ -140,9 +152,9 @@ SurfaceProjection projectM3Elevated(
       colors.onSurface.withAlpha((255 * 0.12).round()),
       0.0,
     ),
-    InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.08), 2.0),
-    InteractionPhase.focused => (_blend(baseColor, contentColor, 0.10), 1.0),
-    InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.10), 1.0),
+    InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.10), 2.0),
+    InteractionPhase.focused => (_blend(baseColor, contentColor, 0.12), 1.0),
+    InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.18), 1.0),
     InteractionPhase.idle => (baseColor, 1.0),
   };
 
@@ -163,6 +175,10 @@ SurfaceProjection projectM3Elevated(
       fontSize: 14,
     ),
     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+    scale: phase == InteractionPhase.pressed ? 0.96 : 1.0,
+    duration: phase == InteractionPhase.pressed
+        ? const Duration(milliseconds: 70)
+        : const Duration(milliseconds: 150),
   );
 }
 
@@ -172,9 +188,9 @@ SurfaceProjection projectM3Text(M3ColorScheme colors, InteractionPhase phase) {
 
   final (backgroundColor, elevation) = switch (phase) {
     InteractionPhase.disabled => (const Color(0x00000000), 0.0),
-    InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.08), 0.0),
-    InteractionPhase.focused => (_blend(baseColor, contentColor, 0.10), 0.0),
-    InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.10), 0.0),
+    InteractionPhase.hovered => (_blend(baseColor, contentColor, 0.10), 0.0),
+    InteractionPhase.focused => (_blend(baseColor, contentColor, 0.12), 0.0),
+    InteractionPhase.pressed => (_blend(baseColor, contentColor, 0.18), 0.0),
     InteractionPhase.idle => (baseColor, 0.0),
   };
 
@@ -195,5 +211,9 @@ SurfaceProjection projectM3Text(M3ColorScheme colors, InteractionPhase phase) {
       fontSize: 14,
     ),
     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+    scale: phase == InteractionPhase.pressed ? 0.96 : 1.0,
+    duration: phase == InteractionPhase.pressed
+        ? const Duration(milliseconds: 70)
+        : const Duration(milliseconds: 150),
   );
 }

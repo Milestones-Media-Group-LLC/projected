@@ -6,6 +6,8 @@ export 'src/platform/platform_target.dart';
 export 'src/primitives/interactive_boundary.dart';
 export 'src/primitives/projected_surface.dart';
 export 'src/primitives/projected_surface_painter.dart';
+export 'src/primitives/projected_slider_painter.dart';
+export 'src/primitives/projected_overlay.dart';
 export 'src/projections/projector.dart';
 export 'src/projections/surface_projection.dart';
 export 'src/projections/text_projection.dart';

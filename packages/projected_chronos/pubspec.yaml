@@ -1,7 +1,8 @@
 name: projected_chronos
-description: Flagship high-density telemetry design system.
+description: Flagship high-density telemetry design system and LCARS scaffold built on projected.
 version: 0.1.0
-publish_to: 'none'
+repository: https://github.com/Milestones-Media-Group-LLC/projected
+issue_tracker: https://github.com/Milestones-Media-Group-LLC/projected/issues
 resolution: workspace
 
 environment:
@@ -11,8 +12,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  projected:
-    path: ../projected
+  projected: ^0.1.0
 
 dev_dependencies:
   flutter_test:

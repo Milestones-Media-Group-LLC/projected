@@ -36,13 +36,13 @@ void main() {
       );
       expect(
         (idle.decoration as BoxDecoration).color,
-        tokens.background.withAlpha((255 * 0.12).round()),
+        tokens.onBackground.withAlpha((255 * 0.20).round()),
       );
     });
 
     test('projectCupertinoSliderThumb handles states', () {
       final idle = projectCupertinoSliderThumb(tokens, InteractionPhase.idle);
-      expect((idle.decoration as BoxDecoration).color, tokens.background);
+      expect((idle.decoration as BoxDecoration).color, const Color(0xFFFFFFFF));
       expect(idle.scale, 1.0);
 
       final pressed = projectCupertinoSliderThumb(
@@ -57,7 +57,7 @@ void main() {
       );
       expect(
         (disabled.decoration as BoxDecoration).color,
-        tokens.background.withAlpha((255 * 0.5).round()),
+        const Color(0xFFFFFFFF).withAlpha((255 * 0.6).round()),
       );
       expect((disabled.decoration as BoxDecoration).boxShadow, isNull);
     });
