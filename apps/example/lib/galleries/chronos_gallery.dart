@@ -26,8 +26,14 @@ class _ChronosGalleryState extends State<ChronosGallery> {
     final tokens = _theme.tokens;
     final isLcars = _theme == ChronosTheme.lcars;
 
-    final navigationRail = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final compact =
+        MediaQuery.sizeOf(context).width < kChronosCompactBreakpoint;
+    final navigationRail = Flex(
+      direction: compact ? Axis.horizontal : Axis.vertical,
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: compact
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.stretch,
       children: [
         for (final theme in ChronosTheme.values) ...[
           ChronosButton(
@@ -36,7 +42,7 @@ class _ChronosGalleryState extends State<ChronosGallery> {
             onPressed: () => setState(() => _theme = theme),
             child: Text(_shortLabel(theme)),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(width: 8, height: 8),
         ],
       ],
     );

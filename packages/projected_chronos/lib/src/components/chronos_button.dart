@@ -21,21 +21,27 @@ class ChronosButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: explicitState,
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onPressed == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onPressed?.call();
-      },
-      builder: (context, state, dispatch) {
-        final effectiveState = selected && state == InteractionPhase.idle
-            ? InteractionPhase.focused
-            : state;
-        final projection = projectChronosButton(tokens, effectiveState);
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: onPressed != null,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        minTapTargetSize: const Size.square(48),
+        explicitState: explicitState,
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onPressed == null),
+        onIntent: (intent) {
+          if (intent is TapIntent) onPressed?.call();
+        },
+        builder: (context, state, dispatch) {
+          final effectiveState = selected && state == InteractionPhase.idle
+              ? InteractionPhase.focused
+              : state;
+          final projection = projectChronosButton(tokens, effectiveState);
 
-        return ProjectedSurface(projection: projection, child: child);
-      },
+          return ProjectedSurface(projection: projection, child: child);
+        },
+      ),
     );
   }
 }

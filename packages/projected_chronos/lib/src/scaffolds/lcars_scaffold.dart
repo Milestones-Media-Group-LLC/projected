@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import '../tokens/chronos_tokens.dart';
+import 'chronos_scaffold.dart';
 import 'lcars_elbow_painter.dart';
 
 class LcarsScaffold extends StatelessWidget {
@@ -35,6 +36,9 @@ class LcarsScaffold extends StatelessWidget {
     final headerInk = bgContrast >= fgContrast
         ? tokens.background
         : tokens.foreground;
+    final compact =
+        MediaQuery.sizeOf(context).width < kChronosCompactBreakpoint;
+    final railWidth = compact ? 16.0 : 160.0;
 
     return Container(
       color: tokens.background,
@@ -50,30 +54,35 @@ class LcarsScaffold extends StatelessWidget {
                     child: CustomPaint(
                       painter: LcarsElbowPainter(
                         tokens: tokens,
-                        railWidth: 160,
+                        railWidth: railWidth,
                         railHeight: 36,
                       ),
                     ),
                   ),
                   Positioned(
                     top: 8,
-                    left: 172,
+                    left: railWidth + 12,
                     right: 16,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          telemetryHeader,
-                          style: TextStyle(
-                            fontFamily: 'Courier',
-                            fontWeight: FontWeight.bold,
-                            color: headerInk,
-                            fontSize: 13,
+                        Flexible(
+                          child: Text(
+                            telemetryHeader,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'Courier',
+                              fontWeight: FontWeight.bold,
+                              color: headerInk,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
-                        if (stardate != null)
+                        if (stardate != null) ...[
+                          const SizedBox(width: 12),
                           Text(
-                            'STARDATE $stardate',
+                            compact ? 'SD $stardate' : 'STARDATE $stardate',
                             style: TextStyle(
                               fontFamily: 'Courier',
                               fontWeight: FontWeight.bold,
@@ -81,6 +90,7 @@ class LcarsScaffold extends StatelessWidget {
                               fontSize: 12,
                             ),
                           ),
+                        ],
                       ],
                     ),
                   ),
@@ -88,30 +98,42 @@ class LcarsScaffold extends StatelessWidget {
               ),
             ),
 
-            // Middle: Side Nav Column + Main Viewport
-            Expanded(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Left Navigation Column
-                  SizedBox(
-                    width: 160,
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 8.0, right: 8.0),
-                      child: navigationRail,
-                    ),
-                  ),
-
-                  // Main Body Viewport
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12.0),
-                      child: body,
-                    ),
-                  ),
-                ],
+            if (compact) ...[
+              Padding(
+                padding: EdgeInsets.only(left: railWidth),
+                child: chronosCompactNavigation(navigationRail),
               ),
-            ),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(railWidth + 12, 8, 12, 12),
+                  child: body,
+                ),
+              ),
+            ] else
+              // Middle: Side Nav Column + Main Viewport
+              Expanded(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Left Navigation Column
+                    SizedBox(
+                      width: 160,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 8.0, right: 8.0),
+                        child: navigationRail,
+                      ),
+                    ),
+
+                    // Main Body Viewport
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: body,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
 
             // Optional Bottom Command Protocol Rail
             if (bottomProtocolBar != null)

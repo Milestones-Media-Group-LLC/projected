@@ -52,18 +52,23 @@ class CupertinoProjectedButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = CupertinoTheme.of(context).toCupertinoTokens();
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      explicitState: explicitState,
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onPressed == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onPressed?.call();
-      },
-      builder: (context, state, dispatch) {
-        final projection = projector(tokens, state);
+    return Semantics(
+      button: true,
+      enabled: onPressed != null,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        minTapTargetSize: const Size.square(44),
+        explicitState: explicitState,
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onPressed == null),
+        onIntent: (intent) {
+          if (intent is TapIntent) onPressed?.call();
+        },
+        builder: (context, state, dispatch) {
+          final projection = projector(tokens, state);
 
-        return ProjectedSurface(projection: projection, child: child);
-      },
+          return ProjectedSurface(projection: projection, child: child);
+        },
+      ),
     );
   }
 }

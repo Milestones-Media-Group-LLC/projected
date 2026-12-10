@@ -42,6 +42,34 @@ void main() {
     expect(find.text('Enter text'), findsNothing);
   });
 
+  testWidgets('M3TextField keeps its input connection after the first '
+      'character hides the placeholder', (WidgetTester tester) async {
+    final changes = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: M3TextField.filled(
+            placeholder: 'Enter text',
+            onChanged: changes.add,
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.byType(M3TextField));
+    await tester.pump();
+
+    // Type one character at a time through the live connection, as a
+    // keyboard does, without re-tapping between keystrokes.
+    tester.testTextInput.enterText('h');
+    await tester.pump();
+    tester.testTextInput.enterText('hi');
+    await tester.pump();
+
+    expect(changes, ['h', 'hi']);
+    expect(find.text('Enter text'), findsNothing);
+  });
+
   testWidgets('M3TextField outlined renders', (WidgetTester tester) async {
     await tester.pumpWidget(
       MaterialApp(
