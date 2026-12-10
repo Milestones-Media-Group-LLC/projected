@@ -120,4 +120,63 @@ void main() {
     Actions.invoke(childContext, const ActivateIntent());
     expect(taps, 1);
   });
+
+  testWidgets(
+    'minTapTargetSize grows the hit area without resizing the child',
+    (WidgetTester tester) async {
+      var taps = 0;
+      const childKey = Key('child');
+
+      Widget boundary({required Widget child}) =>
+          InteractiveBoundary<InteractionPhase, StandardIntent>(
+            minTapTargetSize: const Size.square(48),
+            stateResolver: (states) => InteractionPhase.resolve(states),
+            onIntent: (intent) => taps++,
+            builder: (context, phase, dispatch) => child,
+          );
+
+      // A small child keeps its size, centered inside a 48x48 hit area.
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: boundary(
+              child: const SizedBox(key: childKey, width: 18, height: 18),
+            ),
+          ),
+        ),
+      );
+
+      final center = tester.getCenter(find.byKey(childKey));
+      expect(tester.getSize(find.byKey(childKey)), const Size(18, 18));
+
+      await tester.tapAt(center + const Offset(20, 0));
+      expect(taps, 1, reason: 'inside the 48px target, outside the 18px child');
+
+      await tester.tapAt(center + const Offset(0, -30));
+      expect(taps, 1, reason: 'outside the 48px target');
+
+      // A tight width still stretches the child; only the height grows.
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 200,
+              child: boundary(child: const SizedBox(key: childKey, height: 10)),
+            ),
+          ),
+        ),
+      );
+
+      expect(tester.getSize(find.byKey(childKey)), const Size(200, 10));
+      expect(
+        tester.getSize(
+          find.byType(InteractiveBoundary<InteractionPhase, StandardIntent>),
+        ),
+        const Size(200, 48),
+      );
+    },
+  );
 }

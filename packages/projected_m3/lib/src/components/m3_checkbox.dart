@@ -24,32 +24,37 @@ class M3Checkbox extends StatelessWidget {
     SurfaceProjection cachedProjector(M3ColorScheme t, InteractionPhase s) =>
         matrix.project(t, s);
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onChanged == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onChanged?.call(!value);
-      },
-      builder: (context, state, dispatch) {
-        final projection = cachedProjector(tokens, state);
+    return Semantics(
+      checked: value,
+      enabled: onChanged != null,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        minTapTargetSize: const Size.square(48),
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onChanged == null),
+        onIntent: (intent) {
+          if (intent is TapIntent) onChanged?.call(!value);
+        },
+        builder: (context, state, dispatch) {
+          final projection = cachedProjector(tokens, state);
 
-        return ProjectedSurface(
-          projection: projection,
-          child: SizedBox(
-            width: 18,
-            height: 18,
-            child: value
-                ? IconTheme(
-                    data: IconThemeData(
-                      color: projection.contentColor,
-                      size: 14,
-                    ),
-                    child: const _CheckIcon(),
-                  )
-                : null,
-          ),
-        );
-      },
+          return ProjectedSurface(
+            projection: projection,
+            child: SizedBox(
+              width: 18,
+              height: 18,
+              child: value
+                  ? IconTheme(
+                      data: IconThemeData(
+                        color: projection.contentColor,
+                        size: 14,
+                      ),
+                      child: const _CheckIcon(),
+                    )
+                  : null,
+            ),
+          );
+        },
+      ),
     );
   }
 }
