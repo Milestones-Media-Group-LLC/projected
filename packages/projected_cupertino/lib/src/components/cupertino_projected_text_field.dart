@@ -131,15 +131,21 @@ class _CupertinoProjectedTextFieldState
           onSubmitted: widget.onSubmitted,
         );
 
-        if (widget.placeholder != null && _effectiveController.text.isEmpty) {
+        // Keep the placeholder in the tree and only toggle its visibility:
+        // swapping the Stack in and out would recreate EditableText and drop
+        // the input connection after the first keystroke.
+        if (widget.placeholder != null) {
           input = Stack(
             alignment: AlignmentDirectional.centerStart,
             children: [
-              IgnorePointer(
-                child: Text(
-                  widget.placeholder!,
-                  style: projection.textStyle?.copyWith(
-                    color: tokens.onBackground.withAlpha(100),
+              Visibility(
+                visible: _effectiveController.text.isEmpty,
+                child: IgnorePointer(
+                  child: Text(
+                    widget.placeholder!,
+                    style: projection.textStyle?.copyWith(
+                      color: tokens.onBackground.withAlpha(100),
+                    ),
                   ),
                 ),
               ),
@@ -148,7 +154,10 @@ class _CupertinoProjectedTextFieldState
           );
         }
 
-        return ProjectedSurface(projection: projection, child: input);
+        return ProjectedSurface(
+          projection: projection,
+          child: Semantics(enabled: widget.enabled, child: input),
+        );
       },
     );
   }

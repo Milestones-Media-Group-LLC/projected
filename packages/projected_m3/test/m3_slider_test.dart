@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsAction;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projected_m3/projected_m3.dart';
@@ -36,5 +38,32 @@ void main() {
 
     // The value should be updated
     expect(sliderValue < 0.5, isTrue);
+  });
+
+  testWidgets('M3Slider exposes slider semantics with 10% steps', (
+    WidgetTester tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final changes = <double>[];
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: M3Slider(value: 50, min: 0, max: 200, onChanged: changes.add),
+        ),
+      ),
+    );
+
+    final node = tester.getSemantics(find.byType(M3Slider));
+    expect(node.value, '25%');
+    expect(node.increasedValue, '35%');
+    expect(node.decreasedValue, '15%');
+
+    final owner = tester.binding.pipelineOwner.semanticsOwner!;
+    owner.performAction(node.id, SemanticsAction.increase);
+    owner.performAction(node.id, SemanticsAction.decrease);
+    expect(changes, [70, 30]);
+
+    semantics.dispose();
   });
 }

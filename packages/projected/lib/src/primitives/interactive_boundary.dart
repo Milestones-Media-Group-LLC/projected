@@ -16,6 +16,11 @@ class InteractiveBoundary<
   final WidgetStatesController? statesController;
   final TState Function(Set<WidgetState> states) stateResolver;
   final MouseCursor? cursor;
+
+  /// Minimum hit-test area around the built child. The child keeps its own
+  /// size and is centered; taps anywhere inside the larger area activate it.
+  /// Defaults to [Size.zero], which adds no padding.
+  final Size minTapTargetSize;
   final Widget Function(
     BuildContext context,
     TState state,
@@ -29,6 +34,7 @@ class InteractiveBoundary<
     this.onIntent,
     this.statesController,
     this.cursor,
+    this.minTapTargetSize = Size.zero,
     required this.stateResolver,
     required this.builder,
   });
@@ -93,10 +99,42 @@ class InteractiveBoundary<
                   }
                 : null,
             onTap: state.isInteractive ? () => _handleTap(state) : null,
-            child: builder(context, state, onIntent),
+            child: minTapTargetSize == Size.zero
+                ? builder(context, state, onIntent)
+                : _MinTapTarget(
+                    minSize: minTapTargetSize,
+                    child: builder(context, state, onIntent),
+                  ),
           ),
         );
       },
+    );
+  }
+}
+
+/// Grows its size to at least [minSize] while passing the incoming
+/// constraints to [child] unchanged, so a stretched child stays stretched and
+/// a small child keeps its size, centered inside the larger hit area.
+class _MinTapTarget extends StatelessWidget {
+  final Size minSize;
+  final Widget child;
+
+  const _MinTapTarget({required this.minSize, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      alignment: Alignment.center,
+      fit: StackFit.passthrough,
+      children: [
+        ConstrainedBox(
+          constraints: BoxConstraints(
+            minWidth: minSize.width,
+            minHeight: minSize.height,
+          ),
+        ),
+        child,
+      ],
     );
   }
 }
