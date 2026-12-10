@@ -21,30 +21,35 @@ class CupertinoProjectedCheckbox extends StatelessWidget {
         ? projectCupertinoCheckboxSelected
         : projectCupertinoCheckboxUnselected;
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onChanged == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onChanged?.call(!value);
-      },
-      builder: (context, state, dispatch) {
-        final projection = projector(tokens, state);
+    return Semantics(
+      checked: value,
+      enabled: onChanged != null,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        minTapTargetSize: const Size.square(44),
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onChanged == null),
+        onIntent: (intent) {
+          if (intent is TapIntent) onChanged?.call(!value);
+        },
+        builder: (context, state, dispatch) {
+          final projection = projector(tokens, state);
 
-        return ProjectedSurface(
-          projection: projection,
-          child: SizedBox(
-            width: 24,
-            height: 24,
-            child: value
-                ? Icon(
-                    CupertinoIcons.checkmark,
-                    color: projection.contentColor,
-                    size: 16,
-                  )
-                : null,
-          ),
-        );
-      },
+          return ProjectedSurface(
+            projection: projection,
+            child: SizedBox(
+              width: 24,
+              height: 24,
+              child: value
+                  ? Icon(
+                      CupertinoIcons.checkmark,
+                      color: projection.contentColor,
+                      size: 16,
+                    )
+                  : null,
+            ),
+          );
+        },
+      ),
     );
   }
 }

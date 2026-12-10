@@ -36,40 +36,45 @@ class M3Switch extends StatelessWidget {
       InteractionPhase s,
     ) => thumbMatrix.project(t, s);
 
-    return InteractiveBoundary<InteractionPhase, StandardIntent>(
-      stateResolver: (states) =>
-          InteractionPhase.resolve(states, disabled: onChanged == null),
-      onIntent: (intent) {
-        if (intent is TapIntent) onChanged?.call(!value);
-      },
-      builder: (context, state, dispatch) {
-        final trackProjection = cachedTrackProjector(tokens, state);
-        final thumbProjection = cachedThumbProjector(tokens, state);
+    return Semantics(
+      toggled: value,
+      enabled: onChanged != null,
+      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
+        minTapTargetSize: const Size.square(48),
+        stateResolver: (states) =>
+            InteractionPhase.resolve(states, disabled: onChanged == null),
+        onIntent: (intent) {
+          if (intent is TapIntent) onChanged?.call(!value);
+        },
+        builder: (context, state, dispatch) {
+          final trackProjection = cachedTrackProjector(tokens, state);
+          final thumbProjection = cachedThumbProjector(tokens, state);
 
-        return ProjectedSurface(
-          projection: trackProjection,
-          child: SizedBox(
-            width: 52,
-            height: 32,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                AnimatedPositioned(
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeInOutCubic,
-                  left: value ? 24 : 4,
-                  width: value ? 24 : 16,
-                  height: value ? 24 : 16,
-                  child: ProjectedSurface(
-                    projection: thumbProjection,
-                    child: const SizedBox.expand(),
+          return ProjectedSurface(
+            projection: trackProjection,
+            child: SizedBox(
+              width: 52,
+              height: 32,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  AnimatedPositioned(
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeInOutCubic,
+                    left: value ? 24 : 4,
+                    width: value ? 24 : 16,
+                    height: value ? 24 : 16,
+                    child: ProjectedSurface(
+                      projection: thumbProjection,
+                      child: const SizedBox.expand(),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
