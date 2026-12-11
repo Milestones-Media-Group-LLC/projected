@@ -19,13 +19,23 @@ tasks:
     cmds:
       - dart analyze --fatal-infos
 
+  fmt:
+    desc: Verify Dart formatting across packages, apps, and tool without modifying files
+    cmds:
+      - task: format:check
+
+  fmt:fix:
+    desc: Format all Dart files in packages, apps, and tool in place
+    cmds:
+      - task: format
+
   format:
-    desc: Format all Dart files in packages, apps, and tool
+    desc: "Format all Dart files in packages, apps, and tool (alias for fmt:fix)"
     cmds:
       - dart format packages apps tool
 
   format:check:
-    desc: Verify Dart formatting across packages, apps, and tool
+    desc: "Verify Dart formatting across packages, apps, and tool (alias for fmt)"
     cmds:
       - dart run melos run format:check
 
@@ -61,9 +71,9 @@ tasks:
       - flutter build web
 
   check:
-    desc: Run full local verification gate (analyze, format:check, lint:invariants, test)
+    desc: Run full local verification gate (analyze, fmt, lint:invariants, test)
     cmds:
       - task: analyze
-      - task: format:check
+      - task: fmt
       - task: lint:invariants
       - task: test
