@@ -1,7 +1,10 @@
 name: Auto-Tag Release Candidates on Main
 
-# Automatic trigger paused until the layered-pipeline flow is proven; manual dispatch only.
 on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
