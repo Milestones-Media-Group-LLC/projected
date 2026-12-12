@@ -18,9 +18,18 @@ concurrency:
 permissions:
   contents: read
   packages: read
+  pull-requests: read
 
 jobs:
+  tree:
+    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-tree-gate.yml@integration
+    with:
+      name: projected-ci-heavy
+      enabled: ${{ vars.LAYERED_CI == 'true' }}
+
   flutter:
+    needs: tree
+    if: needs.tree.outputs.hit != 'true' && (github.event_name != 'pull_request' || needs.tree.outputs.code == 'true')
     uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-flutter-check.yml@integration
     with:
       use_melos: true
@@ -30,6 +39,8 @@ jobs:
     secrets: inherit
 
   context:
+    needs: tree
+    if: needs.tree.outputs.hit != 'true'
     uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-context-version.yml@integration
     with:
       root: "."
@@ -39,6 +50,8 @@ jobs:
 
   invariants:
     name: Invariants, Format & Web Build
+    needs: tree
+    if: needs.tree.outputs.hit != 'true' && (github.event_name != 'pull_request' || needs.tree.outputs.code == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
@@ -70,6 +83,7 @@ jobs:
     name: All Quality Gates Passed
     if: always()
     needs:
+      - tree
       - flutter
       - context
       - invariants
@@ -85,4 +99,18 @@ jobs:
         uses: Milestones-Media-Group-LLC/gitops/actions/ci-gate@integration
         with:
           results_json: ${{ toJSON(needs) }}
-          allow_skipped: "false"
+          allow_skipped: "true"
+
+  record:
+    needs: [tree, flutter, context, invariants, gate]
+    if: >-
+      vars.LAYERED_CI == 'true' && needs.tree.outputs.hit != 'true' &&
+      needs.gate.result == 'success' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
+    permissions:
+      contents: write
+    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-tree-gate-record.yml@integration
+    with:
+      name: projected-ci-heavy
+      enabled: ${{ vars.LAYERED_CI == 'true' }}
