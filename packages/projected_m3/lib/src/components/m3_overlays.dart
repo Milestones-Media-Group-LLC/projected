@@ -23,44 +23,21 @@ class M3Dialog extends StatelessWidget {
     final tokens = Theme.of(context).colorScheme.toM3Tokens();
     final projection = projectM3Dialog(tokens, InteractionPhase.idle);
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: maxWidth, minWidth: 280),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: ProjectedSurface(
-          projection: projection,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (title != null) ...[
-                DefaultTextStyle(
-                  style: TextStyle(
-                    color: tokens.onSurface,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  child: title!,
-                ),
-                const SizedBox(height: 16),
-              ],
-              content,
-              if (actions.isNotEmpty) ...[
-                const SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    for (int i = 0; i < actions.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 8),
-                      actions[i],
-                    ],
-                  ],
-                ),
-              ],
-            ],
-          ),
-        ),
+    return ProjectedDialog(
+      projection: projection,
+      title: title,
+      titleStyle: TextStyle(
+        color: tokens.onSurface,
+        fontSize: 22,
+        fontWeight: FontWeight.w500,
       ),
+      content: content,
+      actions: actions,
+      minWidth: 280,
+      maxWidth: maxWidth,
+      titleSpacing: 16,
+      actionsTopSpacing: 24,
+      actionSpacing: 8,
     );
   }
 }
@@ -90,35 +67,20 @@ class M3SideSheet extends StatelessWidget {
       side: side,
     );
 
-    final maxSheetWidth = MediaQuery.sizeOf(context).width * 0.85;
-    final effectiveWidth = width < maxSheetWidth ? width : maxSheetWidth;
-
-    return SizedBox(
-      width: effectiveWidth,
-      height: double.infinity,
-      child: ProjectedSurface(
-        projection: projection,
-        child: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (title != null) ...[
-                DefaultTextStyle(
-                  style: TextStyle(
-                    color: tokens.onSurface,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  child: title!,
-                ),
-                const SizedBox(height: 16),
-              ],
-              Expanded(child: SingleChildScrollView(child: child)),
-              if (footer != null) ...[const SizedBox(height: 16), footer!],
-            ],
-          ),
-        ),
+    return ProjectedSheet(
+      projection: projection,
+      side: side,
+      width: width,
+      title: title,
+      titleStyle: TextStyle(
+        color: tokens.onSurface,
+        fontSize: 20,
+        fontWeight: FontWeight.w500,
       ),
+      titleSpacing: 16,
+      scrollable: true,
+      footer: footer,
+      child: child,
     );
   }
 }
@@ -140,49 +102,31 @@ class M3BottomSheet extends StatelessWidget {
     final tokens = Theme.of(context).colorScheme.toM3Tokens();
     final projection = projectM3BottomSheet(tokens, InteractionPhase.idle);
 
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 640),
-      child: SizedBox(
-        width: double.infinity,
-        child: ProjectedSurface(
-          projection: projection,
-          child: SafeArea(
-            top: false,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (showDragHandle)
-                  Center(
-                    child: Container(
-                      width: 32,
-                      height: 4,
-                      margin: const EdgeInsets.only(bottom: 16),
-                      decoration: BoxDecoration(
-                        color: tokens.onSurfaceVariant.withAlpha(
-                          (255 * 0.4).round(),
-                        ),
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ),
-                if (title != null) ...[
-                  DefaultTextStyle(
-                    style: TextStyle(
-                      color: tokens.onSurface,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    child: title!,
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                child,
-              ],
-            ),
-          ),
-        ),
+    return ProjectedSheet(
+      projection: projection,
+      side: ProjectedSheetSide.bottom,
+      maxWidth: 640,
+      dragHandle: showDragHandle
+          ? Center(
+              child: Container(
+                width: 32,
+                height: 4,
+                margin: const EdgeInsets.only(bottom: 16),
+                decoration: BoxDecoration(
+                  color: tokens.onSurfaceVariant.withAlpha((255 * 0.4).round()),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            )
+          : null,
+      title: title,
+      titleStyle: TextStyle(
+        color: tokens.onSurface,
+        fontSize: 20,
+        fontWeight: FontWeight.w500,
       ),
+      titleSpacing: 12,
+      child: child,
     );
   }
 }

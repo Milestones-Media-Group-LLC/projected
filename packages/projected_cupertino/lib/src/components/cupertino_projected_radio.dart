@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:projected/projected.dart';
-import '../projectors/cupertino_radio_projectors.dart';
 import '../adapters/cupertino_adapter.dart';
+import '../projectors/cupertino_radio_projectors.dart';
 
 class CupertinoProjectedRadio<T> extends StatelessWidget {
   final T value;
@@ -25,41 +25,17 @@ class CupertinoProjectedRadio<T> extends StatelessWidget {
         ? projectCupertinoRadioSelected
         : projectCupertinoRadioUnselected;
 
-    return Semantics(
-      checked: _selected,
-      inMutuallyExclusiveGroup: true,
-      enabled: onChanged != null,
-      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
-        minTapTargetSize: const Size.square(44),
-        stateResolver: (states) =>
-            InteractionPhase.resolve(states, disabled: onChanged == null),
-        onIntent: (intent) {
-          if (intent is TapIntent && !_selected) onChanged?.call(value);
-        },
-        builder: (context, state, dispatch) {
-          final projection = projector(tokens, state);
-
-          return ProjectedSurface(
-            projection: projection,
-            child: SizedBox(
-              width: 24, // Standard iOS radio/checkbox size
-              height: 24,
-              child: Center(
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeOut,
-                  width: _selected ? 10 : 0,
-                  height: _selected ? 10 : 0,
-                  decoration: BoxDecoration(
-                    color: projection.contentColor,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
+    return ProjectedRadio<T>(
+      value: value,
+      groupValue: groupValue,
+      onChanged: onChanged,
+      minTapTargetSize: const Size.square(44),
+      outerSize: const Size.square(24),
+      indicatorSize: 10,
+      indicatorShape: BoxShape.circle,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOut,
+      surface: (state) => projector(tokens, state),
     );
   }
 }

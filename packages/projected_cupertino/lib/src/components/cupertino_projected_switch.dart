@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:projected/projected.dart';
-import '../projectors/cupertino_switch_projectors.dart';
 import '../adapters/cupertino_adapter.dart';
+import '../projectors/cupertino_switch_projectors.dart';
 
 class CupertinoProjectedSwitch extends StatelessWidget {
   final bool value;
@@ -21,45 +21,17 @@ class CupertinoProjectedSwitch extends StatelessWidget {
         ? projectCupertinoSwitchTrackSelected
         : projectCupertinoSwitchTrackUnselected;
 
-    return Semantics(
-      toggled: value,
-      enabled: onChanged != null,
-      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
-        minTapTargetSize: const Size.square(44),
-        stateResolver: (states) =>
-            InteractionPhase.resolve(states, disabled: onChanged == null),
-        onIntent: (intent) {
-          if (intent is TapIntent) onChanged?.call(!value);
-        },
-        builder: (context, state, dispatch) {
-          final trackProjection = trackProjector(tokens, state);
-          final thumbProjection = projectCupertinoSwitchThumb(tokens, state);
-
-          return ProjectedSurface(
-            projection: trackProjection,
-            child: SizedBox(
-              width: 51,
-              height: 31,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  AnimatedPositioned(
-                    duration: const Duration(milliseconds: 200),
-                    curve: Curves.easeInOutCubic,
-                    left: value ? 22 : 2,
-                    width: 27,
-                    height: 27,
-                    child: ProjectedSurface(
-                      projection: thumbProjection,
-                      child: const SizedBox.expand(),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
+    return ProjectedSwitch(
+      value: value,
+      onChanged: onChanged,
+      minTapTargetSize: const Size.square(44),
+      trackSize: const Size(51, 31),
+      thumbSize: const Size(27, 27),
+      thumbLeft: value ? 22 : 2,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeInOutCubic,
+      track: (state) => trackProjector(tokens, state),
+      thumb: (state) => projectCupertinoSwitchThumb(tokens, state),
     );
   }
 }
