@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
-import '../tokens/chronos_tokens.dart';
 import '../projectors/chronos_checkbox_projectors.dart';
+import '../tokens/chronos_tokens.dart';
 
 class ChronosCheckbox extends StatelessWidget {
   final bool value;
@@ -21,63 +21,13 @@ class ChronosCheckbox extends StatelessWidget {
         ? projectChronosCheckboxSelected
         : projectChronosCheckboxUnselected;
 
-    return Semantics(
-      checked: value,
-      enabled: onChanged != null,
-      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
-        minTapTargetSize: const Size.square(48),
-        stateResolver: (states) =>
-            InteractionPhase.resolve(states, disabled: onChanged == null),
-        onIntent: (intent) {
-          if (intent is TapIntent) onChanged?.call(!value);
-        },
-        builder: (context, state, dispatch) {
-          final projection = projector(tokens, state);
-
-          return ProjectedSurface(
-            projection: projection,
-            child: SizedBox(
-              width: 18,
-              height: 18,
-              child: value
-                  ? CustomPaint(
-                      painter: _ChronosCheckPainter(
-                        color:
-                            projection.contentColor ?? const Color(0xFF000000),
-                      ),
-                    )
-                  : null,
-            ),
-          );
-        },
-      ),
+    return ProjectedCheckbox(
+      value: value,
+      onChanged: onChanged,
+      size: const Size.square(18),
+      minTapTargetSize: const Size.square(48),
+      fallbackIndicatorColor: const Color(0xFF000000),
+      surface: (state) => projector(tokens, state),
     );
-  }
-}
-
-class _ChronosCheckPainter extends CustomPainter {
-  final Color color;
-
-  _ChronosCheckPainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 2.0
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.square;
-
-    final path = Path();
-    path.moveTo(size.width * 0.2, size.height * 0.5);
-    path.lineTo(size.width * 0.45, size.height * 0.75);
-    path.lineTo(size.width * 0.8, size.height * 0.3);
-
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _ChronosCheckPainter oldDelegate) {
-    return color != oldDelegate.color;
   }
 }

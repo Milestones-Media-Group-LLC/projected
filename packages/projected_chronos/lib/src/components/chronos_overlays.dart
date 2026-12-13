@@ -23,46 +23,23 @@ class ChronosModal extends StatelessWidget {
   Widget build(BuildContext context) {
     final projection = projectChronosModal(tokens, InteractionPhase.idle);
 
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: maxWidth, minWidth: 280),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: ProjectedSurface(
-          projection: projection,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (title != null) ...[
-                DefaultTextStyle(
-                  style: TextStyle(
-                    fontFamily: 'monospace',
-                    color: tokens.accent,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2,
-                  ),
-                  child: title!,
-                ),
-                const SizedBox(height: 12),
-              ],
-              content,
-              if (actions.isNotEmpty) ...[
-                const SizedBox(height: 20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    for (int i = 0; i < actions.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 10),
-                      actions[i],
-                    ],
-                  ],
-                ),
-              ],
-            ],
-          ),
-        ),
+    return ProjectedDialog(
+      projection: projection,
+      title: title,
+      titleStyle: TextStyle(
+        fontFamily: 'monospace',
+        color: tokens.accent,
+        fontSize: 16,
+        fontWeight: FontWeight.bold,
+        letterSpacing: 1.2,
       ),
+      content: content,
+      actions: actions,
+      minWidth: 280,
+      maxWidth: maxWidth,
+      titleSpacing: 12,
+      actionsTopSpacing: 20,
+      actionSpacing: 10,
     );
   }
 }
@@ -93,37 +70,21 @@ class ChronosSideSheet extends StatelessWidget {
       side: side,
     );
 
-    final maxSheetWidth = MediaQuery.sizeOf(context).width * 0.85;
-    final effectiveWidth = width < maxSheetWidth ? width : maxSheetWidth;
-
-    return SizedBox(
-      width: effectiveWidth,
-      height: double.infinity,
-      child: ProjectedSurface(
-        projection: projection,
-        child: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (title != null) ...[
-                DefaultTextStyle(
-                  style: TextStyle(
-                    fontFamily: 'monospace',
-                    color: tokens.accent,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2,
-                  ),
-                  child: title!,
-                ),
-                const SizedBox(height: 16),
-              ],
-              Expanded(child: child),
-              if (footer != null) ...[const SizedBox(height: 16), footer!],
-            ],
-          ),
-        ),
+    return ProjectedSheet(
+      projection: projection,
+      side: side,
+      width: width,
+      title: title,
+      titleStyle: TextStyle(
+        fontFamily: 'monospace',
+        color: tokens.accent,
+        fontSize: 16,
+        fontWeight: FontWeight.bold,
+        letterSpacing: 1.2,
       ),
+      titleSpacing: 16,
+      footer: footer,
+      child: child,
     );
   }
 }
@@ -148,47 +109,31 @@ class ChronosBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final projection = projectChronosBottomSheet(tokens, InteractionPhase.idle);
 
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 680),
-      child: SizedBox(
-        width: double.infinity,
-        child: ProjectedSurface(
-          projection: projection,
-          child: SafeArea(
-            top: false,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (showHandle)
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 3,
-                      margin: const EdgeInsets.only(bottom: 14),
-                      color: tokens.accent,
-                    ),
-                  ),
-                if (title != null) ...[
-                  DefaultTextStyle(
-                    style: TextStyle(
-                      fontFamily: 'monospace',
-                      color: tokens.accent,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1.2,
-                    ),
-                    child: title!,
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                child,
-                if (footer != null) ...[const SizedBox(height: 16), footer!],
-              ],
-            ),
-          ),
-        ),
+    return ProjectedSheet(
+      projection: projection,
+      side: ProjectedSheetSide.bottom,
+      maxWidth: 680,
+      dragHandle: showHandle
+          ? Center(
+              child: Container(
+                width: 40,
+                height: 3,
+                margin: const EdgeInsets.only(bottom: 14),
+                color: tokens.accent,
+              ),
+            )
+          : null,
+      title: title,
+      titleStyle: TextStyle(
+        fontFamily: 'monospace',
+        color: tokens.accent,
+        fontSize: 16,
+        fontWeight: FontWeight.bold,
+        letterSpacing: 1.2,
       ),
+      titleSpacing: 12,
+      footer: footer,
+      child: child,
     );
   }
 }
