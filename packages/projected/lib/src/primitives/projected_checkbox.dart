@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../intents/standard_intents.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
@@ -7,12 +8,15 @@ import 'projected_surface.dart';
 
 /// Resolves a [SurfaceProjection] for a checkbox given the current
 /// [InteractionPhase].
-typedef ProjectedCheckboxSurfaceResolver =
-    SurfaceProjection Function(InteractionPhase state);
+typedef ProjectedCheckboxSurfaceResolver = SurfaceProjection Function(
+  InteractionPhase state,
+);
 
 /// Builds a custom checked indicator widget for [ProjectedCheckbox].
-typedef ProjectedCheckboxIndicatorBuilder =
-    Widget Function(BuildContext context, SurfaceProjection projection);
+typedef ProjectedCheckboxIndicatorBuilder = Widget Function(
+  BuildContext context,
+  SurfaceProjection projection,
+);
 
 /// Headless checkbox primitive managing semantics, tap target sizing,
 /// interaction states, and optional checked indicator rendering.

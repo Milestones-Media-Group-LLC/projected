@@ -60,9 +60,8 @@ void main() {
     });
 
     test('reports when projected.yaml already exists', () {
-      File(
-        p.join(tempDir.path, 'projected.yaml'),
-      ).writeAsStringSync('existing');
+      File(p.join(tempDir.path, 'projected.yaml'))
+          .writeAsStringSync('existing');
       final result = runCli(['init']);
       expect(result.exitCode, equals(0));
       expect(result.stdout, contains('projected.yaml already exists.'));

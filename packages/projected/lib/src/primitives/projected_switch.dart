@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../intents/standard_intents.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
@@ -7,8 +8,9 @@ import 'projected_surface.dart';
 
 /// Resolves a [SurfaceProjection] for a switch part given the current
 /// [InteractionPhase].
-typedef ProjectedSwitchPartResolver =
-    SurfaceProjection Function(InteractionPhase state);
+typedef ProjectedSwitchPartResolver = SurfaceProjection Function(
+  InteractionPhase state,
+);
 
 /// Headless switch primitive managing toggle semantics, tap target sizing,
 /// track/thumb projection resolution, and animated thumb positioning.

@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../contracts/projected_state_interface.dart';
 import '../contracts/projected_intent_interface.dart';
 import '../intents/standard_intents.dart';

@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../contracts/projected_state_interface.dart';
 import '../projections/projector.dart';
 import '../projections/surface_projection.dart';

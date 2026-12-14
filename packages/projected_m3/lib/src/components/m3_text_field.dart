@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' show Theme;
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+
 import '../adapters/m3_adapter.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../projectors/m3_text_field_projectors.dart';
@@ -23,10 +24,10 @@ class M3TextField extends StatelessWidget {
     this.placeholder,
     this.onChanged,
     this.onSubmitted,
-    required Projector<M3ColorScheme, InteractionPhase> baseProjector,
+    required this._baseProjector,
     this.obscureText = false,
     this.enabled = true,
-  }) : _baseProjector = baseProjector;
+  });
 
   factory M3TextField.filled({
     Key? key,
