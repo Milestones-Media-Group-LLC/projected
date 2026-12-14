@@ -42,9 +42,8 @@ class TokenEmitter {
 
     final emitter = DartEmitter(allocator: Allocator.simplePrefixing());
     final source = library.accept(emitter).toString();
-    return DartFormatter(
-      languageVersion: DartFormatter.latestLanguageVersion,
-    ).format(source);
+    return DartFormatter(languageVersion: DartFormatter.latestLanguageVersion)
+        .format(source);
   }
 
   String _parseColor(String color) {

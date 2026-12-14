@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:projected/projected.dart';
+
 import '../adapters/cupertino_adapter.dart';
 import '../projectors/cupertino_switch_projectors.dart';
 

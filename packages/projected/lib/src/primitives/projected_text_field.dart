@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../intents/standard_intents.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
@@ -7,8 +8,9 @@ import 'projected_surface.dart';
 
 /// Resolves a [SurfaceProjection] for a text field given the current
 /// [InteractionPhase].
-typedef ProjectedTextFieldSurfaceResolver =
-    SurfaceProjection Function(InteractionPhase state);
+typedef ProjectedTextFieldSurfaceResolver = SurfaceProjection Function(
+  InteractionPhase state,
+);
 
 /// Headless text field primitive managing internal/external
 /// [TextEditingController], [FocusNode], and [WidgetStatesController]

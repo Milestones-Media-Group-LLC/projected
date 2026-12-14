@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../intents/standard_intents.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
@@ -7,8 +8,9 @@ import 'projected_surface.dart';
 
 /// Resolves a [SurfaceProjection] for a radio control given the current
 /// [InteractionPhase].
-typedef ProjectedRadioSurfaceResolver =
-    SurfaceProjection Function(InteractionPhase state);
+typedef ProjectedRadioSurfaceResolver = SurfaceProjection Function(
+  InteractionPhase state,
+);
 
 /// Headless radio primitive managing mutually exclusive group semantics,
 /// tap target sizing, unselected-only tap dispatch, and animated inner

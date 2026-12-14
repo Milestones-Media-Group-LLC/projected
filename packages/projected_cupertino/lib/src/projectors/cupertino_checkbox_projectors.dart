@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+
 import '../tokens/cupertino_tokens.dart';
 
 SurfaceProjection projectCupertinoCheckboxSelected(
@@ -15,8 +16,7 @@ SurfaceProjection projectCupertinoCheckboxSelected(
   return SurfaceProjection(
     decoration: BoxDecoration(
       color: tokens.primary.withValues(alpha: alpha),
-      shape: BoxShape
-          .circle, // Cupertino often uses circle for check/radio depending on context, or rounded rect
+      shape: BoxShape.circle, // Cupertino often uses circle for check/radio depending on context, or rounded rect
     ),
     contentColor: tokens.onPrimary,
     textStyle: const TextStyle(),

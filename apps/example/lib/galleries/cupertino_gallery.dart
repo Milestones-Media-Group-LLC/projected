@@ -336,9 +336,8 @@ class _CupertinoButtonGalleryState extends State<_CupertinoButtonGallery> {
         Text(
           'Status: $_lastAction',
           style: TextStyle(
-            color: CupertinoTheme.of(
-              context,
-            ).textTheme.textStyle.color?.withValues(alpha: 0.7),
+            color: CupertinoTheme.of(context).textTheme.textStyle.color
+                ?.withValues(alpha: 0.7),
           ),
         ),
       ],
