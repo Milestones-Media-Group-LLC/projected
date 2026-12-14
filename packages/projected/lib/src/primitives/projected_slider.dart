@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../intents/standard_intents.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
@@ -7,8 +8,9 @@ import 'projected_slider_painter.dart';
 
 /// Resolves a [SurfaceProjection] for a slider part given the current
 /// [InteractionPhase].
-typedef ProjectedSliderPartResolver =
-    SurfaceProjection Function(InteractionPhase state);
+typedef ProjectedSliderPartResolver = SurfaceProjection Function(
+  InteractionPhase state,
+);
 
 /// Headless slider primitive managing interaction states, semantics, pointer
 /// normalization, and painting via [ProjectedSliderPainter].

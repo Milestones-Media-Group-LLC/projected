@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+
 import '../projectors/m3_slider_projectors.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../adapters/m3_adapter.dart';
+
 import 'package:flutter/material.dart' show Theme;
 
 class M3Slider extends StatelessWidget {

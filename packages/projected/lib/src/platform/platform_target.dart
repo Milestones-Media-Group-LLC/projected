@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter/foundation.dart';
+
 import 'platform_capabilities.dart';
 
 sealed class PlatformTarget {

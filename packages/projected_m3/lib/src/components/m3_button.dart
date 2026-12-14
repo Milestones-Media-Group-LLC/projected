@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+
 import '../tokens/m3_color_scheme.dart';
 import '../projectors/m3_button_projectors.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../adapters/m3_adapter.dart';
+
 import 'package:flutter/material.dart' show Theme;
 
 class M3Button extends StatelessWidget {
@@ -18,9 +20,9 @@ class M3Button extends StatelessWidget {
     required this.child,
     this.icon,
     this.onPressed,
-    required Projector<M3ColorScheme, InteractionPhase> baseProjector,
+    required this._baseProjector,
     this.explicitState,
-  }) : _baseProjector = baseProjector;
+  });
 
   factory M3Button.filled({
     Key? key,

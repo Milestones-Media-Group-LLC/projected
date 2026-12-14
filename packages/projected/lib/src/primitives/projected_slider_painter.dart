@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../projections/surface_projection.dart';
 import 'projected_surface_painter.dart';
 
@@ -35,9 +36,8 @@ class ProjectedSliderPainter extends CustomPainter {
     // 1. Inactive track
     canvas.save();
     canvas.translate(horizontalPadding, trackTop);
-    ProjectedSurfacePainter(
-      inactiveTrack,
-    ).paint(canvas, Size(trackWidth, trackHeight));
+    ProjectedSurfacePainter(inactiveTrack)
+        .paint(canvas, Size(trackWidth, trackHeight));
     canvas.restore();
 
     // 2. Active track
@@ -45,9 +45,8 @@ class ProjectedSliderPainter extends CustomPainter {
     if (activeWidth > 0) {
       canvas.save();
       canvas.translate(horizontalPadding, trackTop);
-      ProjectedSurfacePainter(
-        activeTrack,
-      ).paint(canvas, Size(activeWidth, trackHeight));
+      ProjectedSurfacePainter(activeTrack)
+          .paint(canvas, Size(activeWidth, trackHeight));
       canvas.restore();
     }
 
