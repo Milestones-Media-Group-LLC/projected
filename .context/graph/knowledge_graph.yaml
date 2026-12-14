@@ -1,4 +1,6 @@
 version: 1
+graph_id: projected
+path_base: repository_root
 workspace: projected
 nodes:
   - id: projected_core
