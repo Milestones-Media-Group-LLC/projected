@@ -1,9 +1,10 @@
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:projected/projected.dart';
-import '../projectors/m3_switch_projectors.dart';
-import '../cache/m3_projection_matrix.dart';
+
 import '../adapters/m3_adapter.dart';
-import 'package:flutter/material.dart' show Theme;
+import '../cache/m3_projection_matrix.dart';
+import '../projectors/m3_switch_projectors.dart';
 
 class M3Switch extends StatelessWidget {
   final bool value;
@@ -20,10 +21,7 @@ class M3Switch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).colorScheme.toM3Tokens();
-    final bool disableAnimations =
-        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
-    // We compute two matrices: one for the track, one for the thumb
     final trackProjector = value
         ? projectM3SwitchTrackSelected
         : projectM3SwitchTrackUnselected;
@@ -34,48 +32,18 @@ class M3Switch extends StatelessWidget {
     final trackMatrix = M3ProjectionMatrix.compute(tokens, trackProjector);
     final thumbMatrix = M3ProjectionMatrix.compute(tokens, thumbProjector);
 
-    return Semantics(
-      container: true,
-      toggled: value,
-      enabled: onChanged != null,
-      label: semanticLabel,
-      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
-        stateResolver: (states) =>
-            InteractionPhase.resolve(states, disabled: onChanged == null),
-        onIntent: (intent) {
-          if (intent is TapIntent) onChanged?.call(!value);
-        },
-        builder: (context, state, dispatch) {
-          final trackProjection = trackMatrix.project(tokens, state);
-          final thumbProjection = thumbMatrix.project(tokens, state);
-
-          return ProjectedSurface(
-            projection: trackProjection,
-            child: SizedBox(
-              width: 52,
-              height: 32,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  AnimatedPositioned(
-                    duration: disableAnimations
-                        ? Duration.zero
-                        : const Duration(milliseconds: 200),
-                    curve: Curves.easeInOutCubic,
-                    left: value ? 24 : 4,
-                    width: value ? 24 : 16,
-                    height: value ? 24 : 16,
-                    child: ProjectedSurface(
-                      projection: thumbProjection,
-                      child: const SizedBox.expand(),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
+    return ProjectedSwitchPrimitive(
+      value: value,
+      onChanged: onChanged,
+      minTapTargetSize: const Size.square(48),
+      trackSize: const Size(52, 32),
+      thumbSize: value ? const Size(24, 24) : const Size(16, 16),
+      thumbLeft: value ? 24 : 4,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeInOutCubic,
+      semanticLabel: semanticLabel,
+      track: (state) => trackMatrix.project(tokens, state),
+      thumb: (state) => thumbMatrix.project(tokens, state),
     );
   }
 }

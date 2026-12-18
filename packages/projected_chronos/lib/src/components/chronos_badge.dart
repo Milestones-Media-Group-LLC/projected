@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+
 import '../projectors/chronos_badge_projector.dart';
 import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';

@@ -1,10 +1,11 @@
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:projected/projected.dart';
+
 import '../tokens/m3_color_scheme.dart';
 import '../projectors/m3_button_projectors.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../adapters/m3_adapter.dart';
-import 'package:flutter/material.dart' show Theme;
 
 class M3Button extends StatelessWidget {
   final Widget child;
@@ -19,10 +20,10 @@ class M3Button extends StatelessWidget {
     required this.child,
     this.icon,
     this.onPressed,
-    required Projector<M3ColorScheme, InteractionPhase> baseProjector,
+    required this._baseProjector,
     this.explicitState,
     this.semanticLabel,
-  }) : _baseProjector = baseProjector;
+  });
 
   factory M3Button.filled({
     Key? key,
@@ -138,6 +139,7 @@ class M3Button extends StatelessWidget {
       label: semanticLabel,
       child: InteractiveBoundary<InteractionPhase, StandardIntent>(
         explicitState: explicitState,
+        minTapTargetSize: const Size.square(48),
         stateResolver: (states) =>
             InteractionPhase.resolve(states, disabled: onPressed == null),
         onIntent: (intent) {
