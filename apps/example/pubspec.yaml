@@ -5,13 +5,15 @@ version: 0.1.0
 resolution: workspace
 
 environment:
-  sdk: "^3.9.0"
-  flutter: ">=3.41.0"
+  sdk: "^3.14.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
+  cupertino_ui: ^1.1.8
+  material_ui: ^1.13.0
   projected:
     path: ../../packages/projected
   projected_chronos:

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../tokens/m3_color_scheme.dart';
 
 extension M3ColorSchemeExtension on ColorScheme {

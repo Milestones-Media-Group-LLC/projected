@@ -90,9 +90,8 @@ void main() {
             Duration.zero,
           );
 
-          Focus.of(
-            tester.element(find.byType(ProjectedSurface).first),
-          ).requestFocus();
+          Focus.of(tester.element(find.byType(ProjectedSurface).first))
+              .requestFocus();
           await tester.pump();
           await tester.sendKeyEvent(LogicalKeyboardKey.space);
           await tester.pumpAndSettle();

@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import 'platform_target.dart';
 
 class ProjectedPlatformScope extends InheritedWidget {

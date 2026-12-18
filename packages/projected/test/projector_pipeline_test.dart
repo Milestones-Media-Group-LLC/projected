@@ -77,81 +77,78 @@ void main() {
       );
     });
 
-    test(
-      'scales EdgeInsetsDirectional, honors explicit overrides, and preserves null padding',
-      () {
-        SurfaceProjection directionalProjector(
-          int tokens,
-          InteractionPhase state,
-        ) {
-          return const SurfaceProjection(
-            padding: EdgeInsetsDirectional.fromSTEB(20, 10, 16, 12),
-          );
-        }
-
-        SurfaceProjection nullPaddingProjector(
-          int tokens,
-          InteractionPhase state,
-        ) {
-          return const SurfaceProjection();
-        }
-
-        const PlatformTarget mouse = WindowsTarget(
-          input: InputModality.precisionMouse,
-          windowClass: WindowClass.medium,
-          textScaleFactor: 1.0,
+    test('scales EdgeInsetsDirectional, honors explicit overrides, and preserves null padding', () {
+      SurfaceProjection directionalProjector(
+        int tokens,
+        InteractionPhase state,
+      ) {
+        return const SurfaceProjection(
+          padding: EdgeInsetsDirectional.fromSTEB(20, 10, 16, 12),
         );
-        const PlatformTarget touch = AppleTarget(
-          input: InputModality.touch,
-          windowClass: WindowClass.compact,
-          textScaleFactor: 1.0,
-        );
+      }
 
-        expect(
-          directionalProjector
-              .forPlatform(mouse)(1, InteractionPhase.idle)
-              .padding,
-          isA<EdgeInsetsDirectional>()
-              .having(
-                (EdgeInsetsDirectional e) => e.start,
-                'start',
-                closeTo(17.0, 1e-6),
-              )
-              .having(
-                (EdgeInsetsDirectional e) => e.top,
-                'top',
-                closeTo(8.0, 1e-6),
-              )
-              .having(
-                (EdgeInsetsDirectional e) => e.end,
-                'end',
-                closeTo(13.6, 1e-6),
-              )
-              .having(
-                (EdgeInsetsDirectional e) => e.bottom,
-                'bottom',
-                closeTo(9.6, 1e-6),
-              ),
-        );
+      SurfaceProjection nullPaddingProjector(
+        int tokens,
+        InteractionPhase state,
+      ) {
+        return const SurfaceProjection();
+      }
 
-        const EdgeInsets customTouchPadding = EdgeInsets.all(32);
-        expect(
-          directionalProjector
-              .forPlatform(touch, touchPadding: customTouchPadding)(
-                1,
-                InteractionPhase.idle,
-              )
-              .padding,
-          customTouchPadding,
-        );
+      const PlatformTarget mouse = WindowsTarget(
+        input: InputModality.precisionMouse,
+        windowClass: WindowClass.medium,
+        textScaleFactor: 1.0,
+      );
+      const PlatformTarget touch = AppleTarget(
+        input: InputModality.touch,
+        windowClass: WindowClass.compact,
+        textScaleFactor: 1.0,
+      );
 
-        expect(
-          nullPaddingProjector
-              .forPlatform(touch)(1, InteractionPhase.idle)
-              .padding,
-          isNull,
-        );
-      },
-    );
+      expect(
+        directionalProjector
+            .forPlatform(mouse)(1, InteractionPhase.idle)
+            .padding,
+        isA<EdgeInsetsDirectional>()
+            .having(
+              (EdgeInsetsDirectional e) => e.start,
+              'start',
+              closeTo(17.0, 1e-6),
+            )
+            .having(
+              (EdgeInsetsDirectional e) => e.top,
+              'top',
+              closeTo(8.0, 1e-6),
+            )
+            .having(
+              (EdgeInsetsDirectional e) => e.end,
+              'end',
+              closeTo(13.6, 1e-6),
+            )
+            .having(
+              (EdgeInsetsDirectional e) => e.bottom,
+              'bottom',
+              closeTo(9.6, 1e-6),
+            ),
+      );
+
+      const EdgeInsets customTouchPadding = EdgeInsets.all(32);
+      expect(
+        directionalProjector
+            .forPlatform(touch, touchPadding: customTouchPadding)(
+              1,
+              InteractionPhase.idle,
+            )
+            .padding,
+        customTouchPadding,
+      );
+
+      expect(
+        nullPaddingProjector
+            .forPlatform(touch)(1, InteractionPhase.idle)
+            .padding,
+        isNull,
+      );
+    });
   });
 }

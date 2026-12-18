@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+
 import '../tokens/chronos_tokens.dart';
 
 class ChronosThemeScope extends StatelessWidget {
