@@ -439,57 +439,54 @@ void main() {
       },
     );
 
-    test(
-      'supports heterogeneous fallback across different TTokens and throws ProjectedMissingSlotError when missing',
-      () {
-        final TypedProjectedThemePack<_PackBTokens> baseB = _buildPackB();
-        final TypedProjectedThemePack<_PackATokens> packAWithFallback =
-            _buildPackA(fallback: baseB);
+    test('supports heterogeneous fallback across different TTokens and throws ProjectedMissingSlotError when missing', () {
+      final TypedProjectedThemePack<_PackBTokens> baseB = _buildPackB();
+      final TypedProjectedThemePack<_PackATokens> packAWithFallback =
+          _buildPackA(fallback: baseB);
 
-        // Local slot wins over fallback.
-        final SurfaceProjection primary = packAWithFallback.project(
-          ProjectedSlots.buttonPrimary,
-          InteractionPhase.idle,
-        );
-        expect(
-          (primary.decoration as BoxDecoration).color,
-          const Color(0xFF2563EB),
-        );
+      // Local slot wins over fallback.
+      final SurfaceProjection primary = packAWithFallback.project(
+        ProjectedSlots.buttonPrimary,
+        InteractionPhase.idle,
+      );
+      expect(
+        (primary.decoration as BoxDecoration).color,
+        const Color(0xFF2563EB),
+      );
 
-        // Slot registered only in PackB<_PackBTokens> resolves seamlessly from PackA<_PackATokens>.
-        expect(packAWithFallback.hasSlot(_onlyBaseSlot), isTrue);
-        final SurfaceProjection baseOnly = packAWithFallback.project(
-          _onlyBaseSlot,
-          InteractionPhase.idle,
-        );
-        expect(
-          (baseOnly.decoration as BoxDecoration).color,
-          const Color(0xFF064E3B),
-        );
+      // Slot registered only in PackB<_PackBTokens> resolves seamlessly from PackA<_PackATokens>.
+      expect(packAWithFallback.hasSlot(_onlyBaseSlot), isTrue);
+      final SurfaceProjection baseOnly = packAWithFallback.project(
+        _onlyBaseSlot,
+        InteractionPhase.idle,
+      );
+      expect(
+        (baseOnly.decoration as BoxDecoration).color,
+        const Color(0xFF064E3B),
+      );
 
-        // Extensions fall back across heterogeneous packs too.
-        expect(packAWithFallback.extension<_DensityExt>()?.mode, 'compact');
-        expect(packAWithFallback.extension<_OtherExt>()?.columns, 12);
+      // Extensions fall back across heterogeneous packs too.
+      expect(packAWithFallback.extension<_DensityExt>()?.mode, 'compact');
+      expect(packAWithFallback.extension<_OtherExt>()?.columns, 12);
 
-        // tokensAs can resolve either local or fallback token type.
-        expect(packAWithFallback.tokensAs<_PackATokens>(), isNotNull);
-        expect(packAWithFallback.tokensAs<_PackBTokens>(), isNotNull);
+      // tokensAs can resolve either local or fallback token type.
+      expect(packAWithFallback.tokensAs<_PackATokens>(), isNotNull);
+      expect(packAWithFallback.tokensAs<_PackBTokens>(), isNotNull);
 
-        // Unregistered slot without matching fallback throws descriptive error.
-        const ProjectedSlot<InteractionPhase> missing =
-            ProjectedSlot<InteractionPhase>('unknown.slot');
-        expect(
-          () => baseB.resolve<InteractionPhase>(missing),
-          throwsA(
-            isA<ProjectedMissingSlotError>().having(
-              (ProjectedMissingSlotError e) => e.message,
-              'message',
-              contains('unknown.slot'),
-            ),
+      // Unregistered slot without matching fallback throws descriptive error.
+      const ProjectedSlot<InteractionPhase> missing =
+          ProjectedSlot<InteractionPhase>('unknown.slot');
+      expect(
+        () => baseB.resolve<InteractionPhase>(missing),
+        throwsA(
+          isA<ProjectedMissingSlotError>().having(
+            (ProjectedMissingSlotError e) => e.message,
+            'message',
+            contains('unknown.slot'),
           ),
-        );
-      },
-    );
+        ),
+      );
+    });
 
     test('customize() clones pack cleanly and overrides requested fields', () {
       final TypedProjectedThemePack<_PackATokens> base = _buildPackA();
@@ -533,54 +530,48 @@ void main() {
       expect(forked.extension<_OtherExt>()?.columns, 4);
     });
 
-    test(
-      'ProjectedPlatformAdapters.standard adapts padding without mutating null padding',
-      () {
-        const SurfaceProjection withPad = SurfaceProjection(
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        );
-        const SurfaceProjection noPad = SurfaceProjection();
-        const PlatformTarget mouse = LinuxTarget(
-          input: InputModality.precisionMouse,
-          windowClass: WindowClass.expanded,
-          textScaleFactor: 1.0,
-        );
-        const PlatformTarget touch = AndroidTarget(
-          input: InputModality.touch,
-          windowClass: WindowClass.compact,
-          textScaleFactor: 1.0,
-        );
+    test('ProjectedPlatformAdapters.standard adapts padding without mutating null padding', () {
+      const SurfaceProjection withPad = SurfaceProjection(
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      );
+      const SurfaceProjection noPad = SurfaceProjection();
+      const PlatformTarget mouse = LinuxTarget(
+        input: InputModality.precisionMouse,
+        windowClass: WindowClass.expanded,
+        textScaleFactor: 1.0,
+      );
+      const PlatformTarget touch = AndroidTarget(
+        input: InputModality.touch,
+        windowClass: WindowClass.compact,
+        textScaleFactor: 1.0,
+      );
 
-        final SurfaceProjection adaptedMouse =
-            ProjectedPlatformAdapters.standard(
-              withPad,
-              mouse,
-              ProjectedSlots.buttonPrimary,
-            );
-        final SurfaceProjection adaptedTouch =
-            ProjectedPlatformAdapters.standard(
-              withPad,
-              touch,
-              ProjectedSlots.buttonPrimary,
-            );
-        final SurfaceProjection adaptedNull =
-            ProjectedPlatformAdapters.standard(
-              noPad,
-              mouse,
-              ProjectedSlots.surface,
-            );
+      final SurfaceProjection adaptedMouse = ProjectedPlatformAdapters.standard(
+        withPad,
+        mouse,
+        ProjectedSlots.buttonPrimary,
+      );
+      final SurfaceProjection adaptedTouch = ProjectedPlatformAdapters.standard(
+        withPad,
+        touch,
+        ProjectedSlots.buttonPrimary,
+      );
+      final SurfaceProjection adaptedNull = ProjectedPlatformAdapters.standard(
+        noPad,
+        mouse,
+        ProjectedSlots.surface,
+      );
 
-        expect(
-          adaptedMouse.padding,
-          const EdgeInsets.symmetric(horizontal: 17, vertical: 8),
-        );
-        expect(
-          adaptedTouch.padding,
-          const EdgeInsets.symmetric(horizontal: 20, vertical: 12.5),
-        );
-        expect(adaptedNull.padding, isNull);
-      },
-    );
+      expect(
+        adaptedMouse.padding,
+        const EdgeInsets.symmetric(horizontal: 17, vertical: 8),
+      );
+      expect(
+        adaptedTouch.padding,
+        const EdgeInsets.symmetric(horizontal: 20, vertical: 12.5),
+      );
+      expect(adaptedNull.padding, isNull);
+    });
   });
 
   group('ProjectedThemePackScope & Pack-Agnostic Projected* widgets', () {

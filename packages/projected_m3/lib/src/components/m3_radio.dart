@@ -1,9 +1,10 @@
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:projected/projected.dart';
-import '../projectors/m3_radio_projectors.dart';
-import '../cache/m3_projection_matrix.dart';
+
 import '../adapters/m3_adapter.dart';
-import 'package:flutter/material.dart' show Theme;
+import '../cache/m3_projection_matrix.dart';
+import '../projectors/m3_radio_projectors.dart';
 
 class M3Radio<T> extends StatelessWidget {
   final T value;
@@ -24,52 +25,24 @@ class M3Radio<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).colorScheme.toM3Tokens();
-    final bool disableAnimations =
-        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
     final projector = _selected
         ? projectM3RadioSelected
         : projectM3RadioUnselected;
     final matrix = M3ProjectionMatrix.compute(tokens, projector);
 
-    return Semantics(
-      container: true,
-      inMutuallyExclusiveGroup: true,
-      checked: _selected,
-      enabled: onChanged != null,
-      label: semanticLabel,
-      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
-        stateResolver: (states) =>
-            InteractionPhase.resolve(states, disabled: onChanged == null),
-        onIntent: (intent) {
-          if (intent is TapIntent && !_selected) onChanged?.call(value);
-        },
-        builder: (context, state, dispatch) {
-          final projection = matrix.project(tokens, state);
-
-          return ProjectedSurface(
-            projection: projection,
-            child: SizedBox(
-              width: 20, // Outer diameter
-              height: 20,
-              child: Center(
-                child: AnimatedContainer(
-                  duration: disableAnimations
-                      ? Duration.zero
-                      : const Duration(milliseconds: 200),
-                  curve: Curves.easeOut,
-                  width: _selected ? 10 : 0,
-                  height: _selected ? 10 : 0,
-                  decoration: BoxDecoration(
-                    color: projection.contentColor,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
+    return ProjectedRadioPrimitive<T>(
+      value: value,
+      groupValue: groupValue,
+      onChanged: onChanged,
+      minTapTargetSize: const Size.square(48),
+      outerSize: const Size.square(20),
+      indicatorSize: 10,
+      indicatorShape: BoxShape.circle,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOut,
+      semanticLabel: semanticLabel,
+      surface: (state) => matrix.project(tokens, state),
     );
   }
 }

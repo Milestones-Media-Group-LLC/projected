@@ -47,12 +47,11 @@ class ProjectedMotionPolicy {
   int get hashCode => Object.hash(duration, curve, overrideProjectorMotion);
 }
 
-typedef PlatformProjectionAdapter =
-    SurfaceProjection Function(
-      SurfaceProjection projection,
-      PlatformTarget target,
-      ProjectedSlot<ProjectedStateInterface> slot,
-    );
+typedef PlatformProjectionAdapter = SurfaceProjection Function(
+  SurfaceProjection projection,
+  PlatformTarget target,
+  ProjectedSlot<ProjectedStateInterface> slot,
+);
 
 abstract final class ProjectedPlatformAdapters {
   static SurfaceProjection standard(

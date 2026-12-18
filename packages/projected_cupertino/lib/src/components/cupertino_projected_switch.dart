@@ -1,8 +1,9 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:projected/projected.dart';
+
+import '../adapters/cupertino_adapter.dart';
 import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_switch_projectors.dart';
-import '../adapters/cupertino_adapter.dart';
 
 class CupertinoProjectedSwitch extends StatelessWidget {
   final bool value;
@@ -19,8 +20,6 @@ class CupertinoProjectedSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = CupertinoTheme.of(context).toCupertinoTokens();
-    final bool disableAnimations =
-        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
     final trackProjector = value
         ? projectCupertinoSwitchTrackSelected
@@ -34,48 +33,18 @@ class CupertinoProjectedSwitch extends StatelessWidget {
       projectCupertinoSwitchThumb,
     );
 
-    return Semantics(
-      container: true,
-      toggled: value,
-      enabled: onChanged != null,
-      label: semanticLabel,
-      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
-        stateResolver: (states) =>
-            InteractionPhase.resolve(states, disabled: onChanged == null),
-        onIntent: (intent) {
-          if (intent is TapIntent) onChanged?.call(!value);
-        },
-        builder: (context, state, dispatch) {
-          final trackProjection = trackMatrix.project(tokens, state);
-          final thumbProjection = thumbMatrix.project(tokens, state);
-
-          return ProjectedSurface(
-            projection: trackProjection,
-            child: SizedBox(
-              width: 51,
-              height: 31,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  AnimatedPositioned(
-                    duration: disableAnimations
-                        ? Duration.zero
-                        : const Duration(milliseconds: 200),
-                    curve: Curves.easeInOutCubic,
-                    left: value ? 22 : 2,
-                    width: 27,
-                    height: 27,
-                    child: ProjectedSurface(
-                      projection: thumbProjection,
-                      child: const SizedBox.expand(),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
+    return ProjectedSwitchPrimitive(
+      value: value,
+      onChanged: onChanged,
+      minTapTargetSize: const Size.square(44),
+      trackSize: const Size(51, 31),
+      thumbSize: const Size(27, 27),
+      thumbLeft: value ? 22 : 2,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeInOutCubic,
+      semanticLabel: semanticLabel,
+      track: (state) => trackMatrix.project(tokens, state),
+      thumb: (state) => thumbMatrix.project(tokens, state),
     );
   }
 }

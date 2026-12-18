@@ -16,3 +16,5 @@ export 'src/components/cupertino_projected_text_field.dart';
 export 'src/projectors/cupertino_radio_projectors.dart';
 export 'src/projectors/cupertino_checkbox_projectors.dart';
 export 'src/projectors/cupertino_text_field_projectors.dart';
+export 'src/components/cupertino_projected_overlays.dart';
+export 'src/projectors/cupertino_overlay_projectors.dart';

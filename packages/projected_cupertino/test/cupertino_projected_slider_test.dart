@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projected_cupertino/projected_cupertino.dart';
@@ -78,7 +78,10 @@ void main() {
           ),
         );
 
-        final semanticsOwner = tester.binding.pipelineOwner.semanticsOwner!;
+        final semanticsOwner = tester
+            .renderObject(find.byType(CupertinoProjectedSlider))
+            .owner!
+            .semanticsOwner!;
         semanticsOwner.performAction(node.id, SemanticsAction.increase);
         await tester.pumpAndSettle();
         expect(sliderValue, closeTo(0.6, 1e-9));
