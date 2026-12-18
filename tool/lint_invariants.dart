@@ -111,6 +111,26 @@ void main() {
     }
   }
 
+  // INV-08: Use separated UI libraries (material_ui / cupertino_ui) instead of legacy bundled Flutter UI libraries.
+  const legacyBundledUiPatterns = [
+    'package:flutter/material.dart',
+    'package:flutter/cupertino.dart',
+    'package:flutter/src/material/',
+    'package:flutter/src/cupertino/',
+  ];
+  _scanImports(
+    Directory('${root.path}/packages'),
+    forbidden: legacyBundledUiPatterns,
+    ruleId: 'INV-08',
+    violations: violations,
+  );
+  _scanImports(
+    Directory('${root.path}/apps'),
+    forbidden: legacyBundledUiPatterns,
+    ruleId: 'INV-08',
+    violations: violations,
+  );
+
   if (violations.isNotEmpty) {
     stderr.writeln(
       'Invariant check failed with ${violations.length} violation(s):',
@@ -122,7 +142,9 @@ void main() {
     return;
   }
 
-  stdout.writeln('All architectural invariants passed (INV-01..INV-05).');
+  stdout.writeln(
+    'All architectural invariants passed (INV-01..INV-05, INV-08).',
+  );
 }
 
 void _scanImports(
@@ -142,6 +164,9 @@ void _scanImports(
   for (final entity in entities) {
     if (entity is! File || !entity.path.endsWith('.dart')) continue;
     final relPath = entity.path.replaceFirst('${Directory.current.path}/', '');
+    if (relPath.contains('/.dart_tool/') || relPath.contains('/build/')) {
+      continue;
+    }
     final lines = entity.readAsLinesSync();
     for (var i = 0; i < lines.length; i++) {
       final line = lines[i].trim();

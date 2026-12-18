@@ -1,15 +1,18 @@
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:projected/projected.dart';
-import '../tokens/m3_color_scheme.dart';
-import '../projectors/m3_text_field_projectors.dart';
-import '../cache/m3_projection_matrix.dart';
-import '../adapters/m3_adapter.dart';
-import 'package:flutter/material.dart' show Theme;
 
-class M3TextField extends StatefulWidget {
+import '../adapters/m3_adapter.dart';
+import '../cache/m3_projection_matrix.dart';
+import '../projectors/m3_text_field_projectors.dart';
+import '../tokens/m3_color_scheme.dart';
+
+class M3TextField extends StatelessWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final String? placeholder;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
   final Projector<M3ColorScheme, InteractionPhase> _baseProjector;
   final bool obscureText;
   final bool enabled;
@@ -20,17 +23,21 @@ class M3TextField extends StatefulWidget {
     this.controller,
     this.focusNode,
     this.placeholder,
-    required Projector<M3ColorScheme, InteractionPhase> baseProjector,
+    this.onChanged,
+    this.onSubmitted,
+    required this._baseProjector,
     this.obscureText = false,
     this.enabled = true,
     this.semanticLabel,
-  }) : _baseProjector = baseProjector;
+  });
 
   factory M3TextField.filled({
     Key? key,
     TextEditingController? controller,
     FocusNode? focusNode,
     String? placeholder,
+    ValueChanged<String>? onChanged,
+    ValueChanged<String>? onSubmitted,
     bool obscureText = false,
     bool enabled = true,
     String? semanticLabel,
@@ -40,6 +47,8 @@ class M3TextField extends StatefulWidget {
       controller: controller,
       focusNode: focusNode,
       placeholder: placeholder,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
       baseProjector: projectM3FilledTextField,
       obscureText: obscureText,
       enabled: enabled,
@@ -52,6 +61,8 @@ class M3TextField extends StatefulWidget {
     TextEditingController? controller,
     FocusNode? focusNode,
     String? placeholder,
+    ValueChanged<String>? onChanged,
+    ValueChanged<String>? onSubmitted,
     bool obscureText = false,
     bool enabled = true,
     String? semanticLabel,
@@ -61,6 +72,8 @@ class M3TextField extends StatefulWidget {
       controller: controller,
       focusNode: focusNode,
       placeholder: placeholder,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
       baseProjector: projectM3OutlinedTextField,
       obscureText: obscureText,
       enabled: enabled,
@@ -69,147 +82,28 @@ class M3TextField extends StatefulWidget {
   }
 
   @override
-  State<M3TextField> createState() => _M3TextFieldState();
-}
-
-class _M3TextFieldState extends State<M3TextField> {
-  TextEditingController? _internalController;
-  FocusNode? _internalFocusNode;
-  final WidgetStatesController _statesController = WidgetStatesController();
-
-  TextEditingController get _effectiveController =>
-      widget.controller ?? _internalController!;
-  FocusNode get _effectiveFocusNode => widget.focusNode ?? _internalFocusNode!;
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.controller == null) {
-      _internalController = TextEditingController();
-    }
-    if (widget.focusNode == null) {
-      _internalFocusNode = FocusNode();
-    }
-    _effectiveController.addListener(_handleTextChange);
-    _effectiveFocusNode.addListener(_handleFocusChange);
-    if (!widget.enabled) {
-      _statesController.update(WidgetState.disabled, true);
-    }
-  }
-
-  void _handleTextChange() {
-    setState(() {}); // Rebuild when text changes to hide/show placeholder
-  }
-
-  @override
-  void didUpdateWidget(M3TextField oldWidget) {
-    super.didUpdateWidget(oldWidget);
-
-    if (widget.controller != oldWidget.controller) {
-      (oldWidget.controller ?? _internalController)?.removeListener(
-        _handleTextChange,
-      );
-      if (widget.controller == null) {
-        _internalController ??= TextEditingController();
-      }
-      _effectiveController.addListener(_handleTextChange);
-    }
-
-    if (widget.focusNode != oldWidget.focusNode) {
-      (oldWidget.focusNode ?? _internalFocusNode)?.removeListener(
-        _handleFocusChange,
-      );
-      if (widget.focusNode == null) {
-        _internalFocusNode ??= FocusNode();
-      }
-      _effectiveFocusNode.addListener(_handleFocusChange);
-    }
-
-    if (widget.enabled != oldWidget.enabled) {
-      _statesController.update(WidgetState.disabled, !widget.enabled);
-    }
-  }
-
-  void _handleFocusChange() {
-    _statesController.update(WidgetState.focused, _effectiveFocusNode.hasFocus);
-  }
-
-  @override
-  void dispose() {
-    _effectiveFocusNode.removeListener(_handleFocusChange);
-    _effectiveController.removeListener(_handleTextChange);
-    _internalController?.dispose();
-    _internalFocusNode?.dispose();
-    _statesController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).colorScheme.toM3Tokens();
     final matrix = M3ProjectionMatrix.compute(
       tokens,
-      widget._baseProjector,
+      _baseProjector,
       platformTarget: ProjectedPlatformScope.maybeOf(context),
     );
 
-    return Semantics(
-      enabled: widget.enabled,
-      label: widget.semanticLabel,
-      hint: widget.placeholder,
-      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
-        statesController: _statesController,
-        enableKeyboardActivation: false,
-        skipTraversal: true,
-        includeSemantics: false,
-        mouseCursor: widget.enabled
-            ? SystemMouseCursors.text
-            : SystemMouseCursors.basic,
-        stateResolver: (states) =>
-            InteractionPhase.resolve(states, disabled: !widget.enabled),
-        onIntent: (intent) {
-          if (intent is TapIntent &&
-              widget.enabled &&
-              !_effectiveFocusNode.hasFocus) {
-            _effectiveFocusNode.requestFocus();
-          }
-        },
-        builder: (context, state, dispatch) {
-          final projection = matrix.project(tokens, state);
-
-          Widget input = EditableText(
-            controller: _effectiveController,
-            focusNode: _effectiveFocusNode,
-            style: projection.textStyle ?? const TextStyle(),
-            cursorColor: tokens.primary,
-            backgroundCursorColor: tokens.surface,
-            obscureText: widget.obscureText,
-            readOnly: !widget.enabled,
-          );
-
-          if (widget.placeholder != null && _effectiveController.text.isEmpty) {
-            input = Stack(
-              alignment: AlignmentDirectional.centerStart,
-              children: [
-                ExcludeSemantics(
-                  child: Text(
-                    widget.placeholder!,
-                    style: projection.textStyle?.copyWith(
-                      color:
-                          projection.textStyle?.color?.withAlpha(
-                            (255 * 0.6).round(),
-                          ) ??
-                          tokens.onSurface.withAlpha((255 * 0.6).round()),
-                    ),
-                  ),
-                ),
-                input,
-              ],
-            );
-          }
-
-          return ProjectedSurface(projection: projection, child: input);
-        },
+    return ProjectedTextField(
+      controller: controller,
+      focusNode: focusNode,
+      placeholder: placeholder,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
+      obscureText: obscureText,
+      enabled: enabled,
+      semanticLabel: semanticLabel,
+      surface: (state) => matrix.project(tokens, state),
+      cursorColor: tokens.primary,
+      backgroundCursorColor: tokens.surface,
+      placeholderStyle: TextStyle(
+        color: tokens.onSurface.withAlpha((255 * 0.6).round()),
       ),
     );
   }

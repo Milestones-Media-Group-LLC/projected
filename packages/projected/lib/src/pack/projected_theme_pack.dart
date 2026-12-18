@@ -9,8 +9,11 @@ import '../projections/surface_projection.dart';
 import 'projected_pack_policy.dart';
 import 'projected_slot.dart';
 
-typedef ProjectedPartBuilder<TTokens, TData> =
-    Widget Function(BuildContext context, TTokens tokens, TData data);
+typedef ProjectedPartBuilder<TTokens, TData> = Widget Function(
+  BuildContext context,
+  TTokens tokens,
+  TData data,
+);
 
 class ProjectedSlotRegistry<TTokens> {
   final Map<ProjectedSlot<ProjectedStateInterface>, _SlotEntry<TTokens>>
@@ -214,13 +217,10 @@ class TypedProjectedThemePack<TTokens extends Object>
     required this.motion,
     required this.platformAdapter,
     required this.fallback,
-    required Map<ProjectedSlot<ProjectedStateInterface>, _SlotEntry<TTokens>>
-    slots,
-    required Map<ProjectedPartSlot<Object?>, _PartEntry<TTokens>> parts,
-    required Map<Type, ProjectedPackExtension> extensions,
-  }) : _slots = slots,
-       _parts = parts,
-       _extensions = extensions;
+    required this._slots,
+    required this._parts,
+    required this._extensions,
+  });
 
   @override
   Set<ProjectedSlot<ProjectedStateInterface>> get registeredSlots {

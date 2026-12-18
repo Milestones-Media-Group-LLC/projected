@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+
 import '../cache/chronos_projection_matrix.dart';
 import '../projectors/chronos_button_projector.dart';
 import '../theme/chronos_theme_scope.dart';
@@ -101,6 +102,7 @@ class ChronosButton extends StatelessWidget {
       label: semanticLabel,
       child: InteractiveBoundary<InteractionPhase, StandardIntent>(
         explicitState: explicitState,
+        minTapTargetSize: const Size.square(48),
         stateResolver: (Set<WidgetState> states) =>
             InteractionPhase.resolve(states, disabled: onPressed == null),
         onIntent: (StandardIntent intent) {

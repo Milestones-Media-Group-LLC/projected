@@ -1,8 +1,9 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:projected/projected.dart';
+
+import '../adapters/cupertino_adapter.dart';
 import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_checkbox_projectors.dart';
-import '../adapters/cupertino_adapter.dart';
 
 class CupertinoProjectedCheckbox extends StatelessWidget {
   final bool value;
@@ -25,35 +26,17 @@ class CupertinoProjectedCheckbox extends StatelessWidget {
         : projectCupertinoCheckboxUnselected;
     final matrix = CupertinoProjectionMatrix.compute(tokens, projector);
 
-    return Semantics(
-      container: true,
-      checked: value,
-      enabled: onChanged != null,
-      label: semanticLabel,
-      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
-        stateResolver: (states) =>
-            InteractionPhase.resolve(states, disabled: onChanged == null),
-        onIntent: (intent) {
-          if (intent is TapIntent) onChanged?.call(!value);
-        },
-        builder: (context, state, dispatch) {
-          final projection = matrix.project(tokens, state);
-
-          return ProjectedSurface(
-            projection: projection,
-            child: SizedBox(
-              width: 24,
-              height: 24,
-              child: value
-                  ? Icon(
-                      CupertinoIcons.checkmark,
-                      color: projection.contentColor,
-                      size: 16,
-                    )
-                  : null,
-            ),
-          );
-        },
+    return ProjectedCheckboxPrimitive(
+      value: value,
+      onChanged: onChanged,
+      size: const Size.square(24),
+      minTapTargetSize: const Size.square(44),
+      semanticLabel: semanticLabel,
+      surface: (state) => matrix.project(tokens, state),
+      indicatorBuilder: (context, projection) => Icon(
+        CupertinoIcons.checkmark,
+        color: projection.contentColor,
+        size: 16,
       ),
     );
   }

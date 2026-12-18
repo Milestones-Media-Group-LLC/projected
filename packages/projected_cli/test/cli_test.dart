@@ -60,9 +60,8 @@ void main() {
     });
 
     test('reports when projected.yaml already exists', () {
-      File(
-        p.join(tempDir.path, 'projected.yaml'),
-      ).writeAsStringSync('existing');
+      File(p.join(tempDir.path, 'projected.yaml'))
+          .writeAsStringSync('existing');
       final result = runCli(['init']);
       expect(result.exitCode, equals(0));
       expect(result.stdout, contains('projected.yaml already exists.'));
@@ -195,19 +194,16 @@ void main() {
       expect(forcedAttempt.exitCode, equals(0));
     });
 
-    test(
-      'rejects missing, invalid, and path-traversal pack names with exit code 64',
-      () {
-        final missing = runCli(['create-pack']);
-        expect(missing.exitCode, equals(64));
-        expect(missing.stderr, contains('Please specify a theme pack name'));
+    test('rejects missing, invalid, and path-traversal pack names with exit code 64', () {
+      final missing = runCli(['create-pack']);
+      expect(missing.exitCode, equals(64));
+      expect(missing.stderr, contains('Please specify a theme pack name'));
 
-        for (final badName in ['../escape', 'foo/bar', r'foo\bar', 'BadPack']) {
-          final bad = runCli(['create-pack', badName, '-o', 'lib/packs']);
-          expect(bad.exitCode, equals(64));
-          expect(bad.stderr, contains('Invalid pack name'));
-        }
-      },
-    );
+      for (final badName in ['../escape', 'foo/bar', r'foo\bar', 'BadPack']) {
+        final bad = runCli(['create-pack', badName, '-o', 'lib/packs']);
+        expect(bad.exitCode, equals(64));
+        expect(bad.stderr, contains('Invalid pack name'));
+      }
+    });
   });
 }

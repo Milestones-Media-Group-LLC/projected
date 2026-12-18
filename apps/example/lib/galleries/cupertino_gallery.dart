@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:projected_cupertino/projected_cupertino.dart';
 
 class CupertinoGallery extends StatelessWidget {
@@ -18,27 +18,24 @@ class CupertinoGallery extends StatelessWidget {
             children: [
               Text(
                 'Buttons',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle
+                    .copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoButtonGallery(),
               const SizedBox(height: 32),
               Text(
                 'Switches',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle
+                    .copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoSwitchGallery(),
               const SizedBox(height: 32),
               Text(
                 'Sliders',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle
+                    .copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoSliderGallery(),
@@ -46,27 +43,24 @@ class CupertinoGallery extends StatelessWidget {
               const SizedBox(height: 32),
               Text(
                 'Text Fields',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle
+                    .copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoTextFieldGallery(),
               const SizedBox(height: 32),
               Text(
                 'Checkboxes',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle
+                    .copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoCheckboxGallery(),
               const SizedBox(height: 32),
               Text(
                 'Radios',
-                style: CupertinoTheme.of(
-                  context,
-                ).textTheme.navTitleTextStyle.copyWith(fontSize: 24),
+                style: CupertinoTheme.of(context).textTheme.navTitleTextStyle
+                    .copyWith(fontSize: 24),
               ),
               const SizedBox(height: 16),
               const _CupertinoRadioGallery(),

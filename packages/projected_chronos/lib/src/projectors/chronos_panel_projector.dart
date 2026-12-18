@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+
 import '../tokens/chronos_tokens.dart';
 import '../shapes/chronos_bracket_border.dart';
 
@@ -17,9 +18,8 @@ SurfaceProjection projectChronosPanel(
   return SurfaceProjection(
     decoration: ShapeDecoration(
       color: tokens.surfaceVariant,
-      shape: const ChronosBracketBorder(
-        asymmetric: true,
-      ).copyWith(side: BorderSide(color: tokens.borderMuted, width: 1.0)),
+      shape: const ChronosBracketBorder(asymmetric: true)
+          .copyWith(side: BorderSide(color: tokens.borderMuted, width: 1.0)),
     ),
     textStyle: baseTextStyle.copyWith(color: tokens.foregroundMuted),
     contentColor: tokens.foregroundMuted,

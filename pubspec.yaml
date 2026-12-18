@@ -5,7 +5,7 @@ publish_to: 'none'
 repository: https://github.com/Milestones-Media-Group-LLC/projected
 
 environment:
-  sdk: "^3.9.0"
+  sdk: "^3.14.0"
 
 workspace:
   - packages/projected
@@ -17,10 +17,14 @@ workspace:
   - apps/example
 
 dev_dependencies:
-  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-  melos: ^8.0.0
+  melos: ^8.10.2
+  mmg_lints:
+    git:
+      url: https://github.com/Milestones-Media-Group-LLC/facetd.git
+      ref: c35e54070f459a7b484749d1613b42dcfbde074a
+      path: packages/mmg_lints
 
 melos:
   scripts:
@@ -47,4 +51,4 @@ melos:
       description: Regenerate golden screenshot reference images.
     lint:invariants:
       run: dart run tool/lint_invariants.dart
-      description: Verify architectural isolation and hygiene invariants (INV-01..INV-05).
+      description: Verify architectural isolation and hygiene invariants (INV-01..INV-05, INV-08).

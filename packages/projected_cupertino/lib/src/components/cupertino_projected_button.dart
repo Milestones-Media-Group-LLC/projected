@@ -1,5 +1,6 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:projected/projected.dart';
+
 import '../tokens/cupertino_tokens.dart';
 import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_projectors.dart';
@@ -74,6 +75,7 @@ class CupertinoProjectedButton extends StatelessWidget {
       label: semanticLabel,
       child: InteractiveBoundary<InteractionPhase, StandardIntent>(
         explicitState: explicitState,
+        minTapTargetSize: const Size.square(44),
         stateResolver: (states) =>
             InteractionPhase.resolve(states, disabled: onPressed == null),
         onIntent: (intent) {

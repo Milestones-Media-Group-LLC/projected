@@ -5,34 +5,31 @@ import 'package:projected_chronos/projected_chronos.dart';
 
 void main() {
   group('ChronosPanelProjector Tests', () {
-    test(
-      'projectChronosPanel returns expected projection for all interaction phases',
-      () {
-        const tokens = ChronosTokens.lcars;
+    test('projectChronosPanel returns expected projection for all interaction phases', () {
+      const tokens = ChronosTokens.lcars;
 
-        for (final phase in InteractionPhase.values) {
-          final projection = projectChronosPanel(tokens, phase);
+      for (final phase in InteractionPhase.values) {
+        final projection = projectChronosPanel(tokens, phase);
 
-          expect(projection.decoration, isA<ShapeDecoration>());
-          final decoration = projection.decoration as ShapeDecoration;
-          expect(decoration.color, equals(tokens.surfaceVariant));
-          expect(decoration.shape, isA<ChronosBracketBorder>());
-          final border = decoration.shape as ChronosBracketBorder;
-          expect(border.asymmetric, isTrue);
-          expect(border.side.color, equals(tokens.borderMuted));
-          expect(border.side.width, equals(1.0));
+        expect(projection.decoration, isA<ShapeDecoration>());
+        final decoration = projection.decoration as ShapeDecoration;
+        expect(decoration.color, equals(tokens.surfaceVariant));
+        expect(decoration.shape, isA<ChronosBracketBorder>());
+        final border = decoration.shape as ChronosBracketBorder;
+        expect(border.asymmetric, isTrue);
+        expect(border.side.color, equals(tokens.borderMuted));
+        expect(border.side.width, equals(1.0));
 
-          expect(projection.contentColor, equals(tokens.foregroundMuted));
+        expect(projection.contentColor, equals(tokens.foregroundMuted));
 
-          expect(projection.textStyle, isNotNull);
-          expect(projection.textStyle!.color, equals(tokens.foregroundMuted));
-          expect(projection.textStyle!.fontFamily, equals('monospace'));
-          expect(projection.textStyle!.fontSize, equals(12.0));
-          expect(projection.textStyle!.letterSpacing, equals(1.0));
+        expect(projection.textStyle, isNotNull);
+        expect(projection.textStyle!.color, equals(tokens.foregroundMuted));
+        expect(projection.textStyle!.fontFamily, equals('monospace'));
+        expect(projection.textStyle!.fontSize, equals(12.0));
+        expect(projection.textStyle!.letterSpacing, equals(1.0));
 
-          expect(projection.padding, equals(const EdgeInsets.all(16.0)));
-        }
-      },
-    );
+        expect(projection.padding, equals(const EdgeInsets.all(16.0)));
+      }
+    });
   });
 }
