@@ -78,7 +78,10 @@ void main() {
           ),
         );
 
-        final semanticsOwner = tester.binding.pipelineOwner.semanticsOwner!;
+        final semanticsOwner = tester
+            .renderObject(find.byType(ChronosSlider))
+            .owner!
+            .semanticsOwner!;
         semanticsOwner.performAction(node.id, SemanticsAction.increase);
         await tester.pumpAndSettle();
         expect(sliderValue, closeTo(0.6, 1e-9));

@@ -1,9 +1,10 @@
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:projected/projected.dart';
-import '../projectors/m3_checkbox_projectors.dart';
-import '../cache/m3_projection_matrix.dart';
+
 import '../adapters/m3_adapter.dart';
-import 'package:flutter/material.dart' show Theme;
+import '../cache/m3_projection_matrix.dart';
+import '../projectors/m3_checkbox_projectors.dart';
 
 class M3Checkbox extends StatelessWidget {
   final bool value;
@@ -26,82 +27,14 @@ class M3Checkbox extends StatelessWidget {
         : projectM3CheckboxUnselected;
     final matrix = M3ProjectionMatrix.compute(tokens, projector);
 
-    return Semantics(
-      container: true,
-      checked: value,
-      enabled: onChanged != null,
-      label: semanticLabel,
-      child: InteractiveBoundary<InteractionPhase, StandardIntent>(
-        stateResolver: (states) =>
-            InteractionPhase.resolve(states, disabled: onChanged == null),
-        onIntent: (intent) {
-          if (intent is TapIntent) onChanged?.call(!value);
-        },
-        builder: (context, state, dispatch) {
-          final projection = matrix.project(tokens, state);
-
-          return ProjectedSurface(
-            projection: projection,
-            child: SizedBox(
-              width: 18,
-              height: 18,
-              child: value
-                  ? IconTheme(
-                      data: IconThemeData(
-                        color: projection.contentColor,
-                        size: 14,
-                      ),
-                      child: const _CheckIcon(),
-                    )
-                  : null,
-            ),
-          );
-        },
-      ),
+    return ProjectedCheckboxPrimitive(
+      value: value,
+      onChanged: onChanged,
+      size: const Size.square(18),
+      minTapTargetSize: const Size.square(48),
+      fallbackIndicatorColor: const Color(0xFFFFFFFF),
+      semanticLabel: semanticLabel,
+      surface: (state) => matrix.project(tokens, state),
     );
-  }
-}
-
-// A simple stateless check icon
-class _CheckIcon extends StatelessWidget {
-  const _CheckIcon();
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomPaint(
-      painter: _CheckPainter(
-        color: IconTheme.of(context).color ?? const Color(0xFFFFFFFF),
-      ),
-    );
-  }
-}
-
-class _CheckPainter extends CustomPainter {
-  final Color color;
-
-  _CheckPainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 2.0
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.square;
-
-    final path = Path();
-    // Start slightly from left middle
-    path.moveTo(size.width * 0.2, size.height * 0.5);
-    // Go down to bottom middle
-    path.lineTo(size.width * 0.45, size.height * 0.75);
-    // Go up to right top
-    path.lineTo(size.width * 0.8, size.height * 0.3);
-
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _CheckPainter oldDelegate) {
-    return color != oldDelegate.color;
   }
 }

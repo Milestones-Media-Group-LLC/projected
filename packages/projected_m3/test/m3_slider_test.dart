@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projected_m3/projected_m3.dart';
@@ -81,7 +81,10 @@ void main() {
           ),
         );
 
-        final semanticsOwner = tester.binding.pipelineOwner.semanticsOwner!;
+        final semanticsOwner = tester
+            .renderObject(find.byType(M3Slider))
+            .owner!
+            .semanticsOwner!;
         semanticsOwner.performAction(node.id, SemanticsAction.increase);
         await tester.pumpAndSettle();
         expect(sliderValue, closeTo(0.6, 1e-9));

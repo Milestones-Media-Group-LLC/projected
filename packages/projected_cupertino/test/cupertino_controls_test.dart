@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projected/projected.dart';
@@ -68,9 +68,8 @@ void main() {
             ),
           );
 
-          Focus.of(
-            tester.element(find.byType(ProjectedSurface)),
-          ).requestFocus();
+          Focus.of(tester.element(find.byType(ProjectedSurface)))
+              .requestFocus();
           await tester.pump();
           await tester.sendKeyEvent(LogicalKeyboardKey.enter);
           await tester.pump();
@@ -182,9 +181,8 @@ void main() {
             Duration.zero,
           );
 
-          Focus.of(
-            tester.element(find.byType(ProjectedSurface).first),
-          ).requestFocus();
+          Focus.of(tester.element(find.byType(ProjectedSurface).first))
+              .requestFocus();
           await tester.pump();
           await tester.sendKeyEvent(LogicalKeyboardKey.space);
           await tester.pumpAndSettle();

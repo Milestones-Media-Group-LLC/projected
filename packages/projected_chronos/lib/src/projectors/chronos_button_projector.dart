@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
+
 import '../tokens/chronos_tokens.dart';
 import '../shapes/chronos_bracket_border.dart';
 
@@ -32,9 +33,7 @@ SurfaceProjection projectChronosButton(
       return SurfaceProjection(
         decoration: ShapeDecoration(
           color: Color.alphaBlend(
-            tokens.accent.withValues(
-              alpha: 0.15,
-            ), // ignore: deprecated_member_use
+            tokens.accent.withValues(alpha: 0.15),
             tokens.surface,
           ),
           shape: const ChronosBracketBorder().copyWith(
@@ -77,22 +76,18 @@ SurfaceProjection projectChronosButton(
     case InteractionPhase.disabled:
       return SurfaceProjection(
         decoration: ShapeDecoration(
-          color: tokens.surface.withValues(
-            alpha: 0.35,
-          ), // ignore: deprecated_member_use
+          color: tokens.surface.withValues(alpha: 0.35),
           shape: const ChronosBracketBorder().copyWith(
             side: BorderSide(
               color: tokens.borderMuted.withValues(alpha: 0.35),
               width: 1.0,
-            ), // ignore: deprecated_member_use
+            ),
           ),
         ),
         textStyle: baseTextStyle.copyWith(
           color: tokens.foregroundMuted.withValues(alpha: 0.35),
-        ), // ignore: deprecated_member_use
-        contentColor: tokens.foregroundMuted.withValues(
-          alpha: 0.35,
-        ), // ignore: deprecated_member_use
+        ),
+        contentColor: tokens.foregroundMuted.withValues(alpha: 0.35),
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
         scale: 1.0,
       );
