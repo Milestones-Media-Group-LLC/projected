@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "file": "apps/example/lib/galleries/material_gallery.dart",
+      "rule": "ux.heavy_type",
+      "count": 11
+    },
+    {
+      "file": "apps/example/lib/main.dart",
+      "rule": "ux.purple_seed",
+      "count": 2
+    },
+    {
+      "file": "packages/projected_cupertino/lib/src/projectors/cupertino_text_field_projectors.dart",
+      "rule": "ux.cupertino.system_color",
+      "count": 1
+    }
+  ]
+}
