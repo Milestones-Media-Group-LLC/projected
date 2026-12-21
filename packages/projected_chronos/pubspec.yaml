@@ -1,6 +1,7 @@
 name: projected_chronos
 description: Flagship high-density telemetry design system and LCARS scaffold built on projected.
 version: 0.1.0
+publish_to: none
 repository: https://github.com/Milestones-Media-Group-LLC/projected
 issue_tracker: https://github.com/Milestones-Media-Group-LLC/projected/issues
 resolution: workspace
