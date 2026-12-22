@@ -2,8 +2,8 @@
 # fleet-manifest: gitops-fleet.yaml
 # fleet-repo: Milestones-Media-Group-LLC/projected
 # fleet-workflow: notify-monorepo.yml
-# fleet-gitops-version: v0.1.0-rc.9
-# fleet-sha256: a1978fe9c4eedcc218795ad5a1869faa6ea0400de4f1eb82ecd930db9e06bdb2
+# fleet-gitops-version: v0.1.0-rc.12
+# fleet-sha256: f18e5dae5f0fa950c648a60f57f9c3ef6bfa47f08b9d149eb869534fbf542394
 name: "Notify Monorepo on Target Branch Push"
 
 on:
@@ -21,7 +21,8 @@ permissions:
 
 jobs:
   notify:
-    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-notify-monorepo.yml@v0.1.0-rc.9
+    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-notify-monorepo.yml@v0.1.0-rc.12
     with:
       runs_on: '["self-hosted", "linux", "x64", "gcp-spot"]'
+      image_registry: "us-east1-docker.pkg.dev/mmg-ci-runners/ci-images"
     secrets: inherit
