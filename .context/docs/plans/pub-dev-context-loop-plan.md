@@ -14,7 +14,7 @@ Ship **`projected`** as an open-source **Milestones Media Group LLC** Flutter pa
 | `projected_cupertino` | **Wave 2 (`pub.dev`)** | Apple HIG Cupertino theme pack & projectors over `cupertino_ui` | Depends on separated `cupertino_ui` (`INV-08`) |
 | `projected_stadium` | **Wave 2 / Sports Pack** | High-contrast broadcast/sideline sports theme pack (4 lighting presets + WCAG `withTeamColors`) | Scrub internal product names ("RIVET", "DNA OS") from public copy before open-sourcing, or keep internal until scrubbed |
 | `projected_benchmark` | **Wave 2 (`dev_dependency`)** | Reusable microbenchmark & `WidgetTester` UI/X testbed for `projected` and consuming apps (`ProjectionBenchmarkSuite`, `ThemePackBenchmarkSuite`, `WidgetTreeBenchmarkSuite`, Markdown/JSON reports & budgets) | Pure headless `lib/` (`INV-02`); `dev_dependencies` dogfood all suites + `material_ui` baseline |
-| `projected_cli` | **Wave 3 (Deferred)** | Pure-Dart `create-pack` scaffolder (`INV-03`) | Do **not** publish until stubbed `add` command is replaced with real templates and redundant `import` command is either dropped (in favor of `facetd_tokens_core`) or upgraded to full W3C DTCG |
+| `projected_cli` | **Wave 3 (Deferred)** | Pure-Dart `create-pack` scaffolder + `benchmark` runner/regression gate (`INV-03`) | Do **not** publish until stubbed `add` command is replaced with real templates and redundant `import` command is either dropped (in favor of `facetd_tokens_core`) or upgraded to full W3C DTCG |
 
 ---
 
@@ -100,7 +100,7 @@ git diff origin/integration | nfrd --enable barberism run barberism.diff-audit -
 
 ---
 
-### Loop 3 — CLI Decision & Open-Source Release Trigger (`PROJ-011`, `PROJ-012`)
+### Loop 3 — CLI Decision & Open-Source Release Trigger (`PROJ-010`)
 **Goal:** Pull the open-source trigger cleanly with automated OIDC publishing and zero manual token handling.
 - **Slice 3A (`projected_cli` Ponytail Resolution):**
   - Either implement real ejected templates for `projected add` and delete the stubbed `import` command (delegating DTCG to `facetd_tokens_core`), or scope `projected_cli` strictly to `create-pack` before publishing in Wave 3.

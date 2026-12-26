@@ -25,12 +25,27 @@ void main() {
     );
 
     final BenchmarkReport combined = packReport.merge(uiReport);
-    // Emit Markdown table for PRs/docs or JSON for CI regression tracking.
-    // ignore: avoid_print
-    print(combined.toMarkdown());
+    // Prints a Markdown table plus a JSON line parsed by `projected benchmark`.
+    combined.emit();
   });
 }
 ```
+
+Tag benchmark files with `@Tags(['benchmark'])` so they stay out of your default `flutter test` run.
+
+## CLI: Baselines and Regression Gates
+
+The pure-Dart `projected_cli` package wraps this harness:
+
+```sh
+dart pub global activate projected_cli
+projected benchmark --init                       # scaffold test/projected_benchmark_test.dart
+projected benchmark                              # run `flutter test --tags benchmark`
+projected benchmark --save benchmark.json        # persist a baseline
+projected benchmark --compare benchmark.json --max-regression 15%
+```
+
+`--compare` prints a p50/p95/ns-per-op delta table and exits with code 1 when any entry regresses past the threshold.
 
 ## License
 
