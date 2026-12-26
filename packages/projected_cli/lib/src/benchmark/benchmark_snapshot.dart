@@ -117,6 +117,45 @@ final class BenchmarkSnapshot {
     );
   }
 
+  /// Selects the lowest-latency entry per benchmark across [runs] using [rankBy].
+  ///
+  /// Preserves real measurements from individual runs without averaging away
+  /// schema fields; useful on noisy/shared CI runners where GC or preemption
+  /// spikes individual benchmarks.
+  static BenchmarkSnapshot bestOf(
+    List<BenchmarkSnapshot> runs, {
+    BenchmarkMetric rankBy = BenchmarkMetric.p50,
+  }) {
+    if (runs.isEmpty) {
+      throw ArgumentError.value(runs, 'runs', 'Provide at least one run.');
+    }
+    if (runs.length == 1) return runs.single;
+    final List<SnapshotEntry> best = <SnapshotEntry>[
+      for (final SnapshotEntry first in runs.first.entries)
+        _pickBest(first, runs, rankBy),
+    ];
+    return BenchmarkSnapshot(title: runs.first.title, entries: best);
+  }
+
+  static SnapshotEntry _pickBest(
+    SnapshotEntry seed,
+    List<BenchmarkSnapshot> runs,
+    BenchmarkMetric rankBy,
+  ) {
+    SnapshotEntry winner = seed;
+    double? bestValue = seed.metric(rankBy);
+    for (final BenchmarkSnapshot run in runs.skip(1)) {
+      final SnapshotEntry? candidate = run.byId(seed.id);
+      final double? value = candidate?.metric(rankBy);
+      if (candidate == null || value == null) continue;
+      if (bestValue == null || value < bestValue) {
+        winner = candidate;
+        bestValue = value;
+      }
+    }
+    return winner;
+  }
+
   /// Finds the entry with [id], or `null`.
   SnapshotEntry? byId(String id) {
     for (final SnapshotEntry entry in entries) {
