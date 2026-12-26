@@ -5,6 +5,8 @@ import '../contracts/projection_matrix.dart';
 import '../projections/projector.dart';
 import '../projections/surface_projection.dart';
 
+/// Precomputed [ProjectionMatrix] that memoizes [SurfaceProjection] values
+/// across a finite set of states for O(1) lookup at build time.
 class CachedProjectionMatrix<TTokens, TState extends ProjectedStateInterface>
     implements ProjectionMatrix<TTokens, TState> {
   final TTokens _tokens;
@@ -70,6 +72,8 @@ class CachedProjectionMatrix<TTokens, TState extends ProjectedStateInterface>
   }
 }
 
+/// Shared LRU/identity cache of [CachedProjectionMatrix] instances keyed by
+/// tokens, projector identity, and optional platform variant.
 class ProjectionMatrixCache {
   static final ProjectionMatrixCache shared = ProjectionMatrixCache();
 

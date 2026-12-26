@@ -1,200 +1,157 @@
 import 'package:flutter/widgets.dart';
 
+import '../cache/cached_projection_matrix.dart';
 import '../contracts/projected_state_interface.dart';
 import '../platform/platform_capabilities.dart';
 import '../platform/platform_target.dart';
 import '../projections/projector.dart';
 import '../projections/surface_projection.dart';
 
+part 'projector_modifiers.dart';
+
+/// Value-equatable transform applied on top of a base [Projector] so
+/// decorated pipelines retain deterministic O(1) hits in [ProjectionMatrixCache].
+@immutable
+abstract class ProjectorModifier {
+  const ProjectorModifier();
+
+  SurfaceProjection apply(
+    SurfaceProjection base,
+    ProjectedStateInterface state,
+  );
+}
+
+/// Value-equatable pairing of a base [Projector] and ordered [modifiers].
+///
+/// Unlike anonymous closures, two [ComposedProjector] instances constructed
+/// with equal [base] tear-offs and equal [modifiers] compare equal and share
+/// cached entries in [ProjectionMatrixCache] via [resolveMatrix].
+@immutable
+class ComposedProjector<TTokens, TState extends ProjectedStateInterface> {
+  final Projector<TTokens, TState> base;
+  final List<ProjectorModifier> modifiers;
+
+  const ComposedProjector(
+    this.base, [
+    this.modifiers = const <ProjectorModifier>[],
+  ]);
+
+  SurfaceProjection call(TTokens tokens, TState state) {
+    SurfaceProjection result = base(tokens, state);
+    for (final ProjectorModifier modifier in modifiers) {
+      result = modifier.apply(result, state);
+    }
+    return result;
+  }
+
+  ComposedProjector<TTokens, TState> withModifier(ProjectorModifier modifier) {
+    return ComposedProjector<TTokens, TState>(base, <ProjectorModifier>[
+      ...modifiers,
+      modifier,
+    ]);
+  }
+
+  CachedProjectionMatrix<TTokens, TState> resolveMatrix({
+    required TTokens tokens,
+    required Iterable<TState> states,
+    Object? variantKey,
+    ProjectionMatrixCache? cache,
+  }) {
+    return CachedProjectionMatrix.resolve<TTokens, TState>(
+      tokens: tokens,
+      projector: base,
+      states: states,
+      variantKey: (this, variantKey),
+      cache: cache,
+      projectorBuilder: () => call,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ComposedProjector<TTokens, TState> || other.base != base) {
+      return false;
+    }
+    if (other.modifiers.length != modifiers.length) return false;
+    for (int i = 0; i < modifiers.length; i++) {
+      if (other.modifiers[i] != modifiers[i]) return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode => Object.hash(base, Object.hashAll(modifiers));
+}
+
+/// Fluent modifier chaining helpers for [Projector] functions.
 extension ProjectorFluentPipeline<
   TTokens,
   TState extends ProjectedStateInterface
 >
     on Projector<TTokens, TState> {
+  ComposedProjector<TTokens, TState> compose([
+    List<ProjectorModifier> modifiers = const <ProjectorModifier>[],
+  ]) => ComposedProjector<TTokens, TState>(this, modifiers);
+
   Projector<TTokens, TState> asDense({
     EdgeInsetsGeometry? padding,
     double? fontSize,
-  }) {
-    return (TTokens tokens, TState state) {
-      final base = this(tokens, state);
-      return SurfaceProjection(
-        decoration: base.decoration,
-        textStyle:
-            base.textStyle?.copyWith(
-              fontSize:
-                  fontSize ??
-                  (base.textStyle?.fontSize != null
-                      ? base.textStyle!.fontSize! - 2
-                      : null),
-            ) ??
-            (fontSize != null ? TextStyle(fontSize: fontSize) : null),
-        contentColor: base.contentColor,
-        padding:
-            padding ?? const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        scale: base.scale,
-        duration: base.duration,
-        curve: base.curve,
-      );
-    };
-  }
+  }) => ComposedProjector<TTokens, TState>(this, <ProjectorModifier>[
+    DenseModifier(padding: padding, fontSize: fontSize),
+  ]).call;
 
-  Projector<TTokens, TState> asDanger({Color? customDangerColor}) {
-    return (TTokens tokens, TState state) {
-      final base = this(tokens, state);
-      // Determine danger color (try to infer from common palette structures, fallback to standard red if needed,
-      // but since we don't know TTokens, we rely on the override parameter or modify the hue).
-      // Without token knowledge, we apply the custom color or fallback to a standard error color.
-      final dangerColor =
-          customDangerColor ?? const Color(0xFFBA1A1A); // M3 error fallback
+  Projector<TTokens, TState> asDanger({Color? customDangerColor}) =>
+      ComposedProjector<TTokens, TState>(this, <ProjectorModifier>[
+        DangerModifier(
+          customDangerColor: customDangerColor ?? const Color(0xFFBA1A1A),
+        ),
+      ]).call;
 
-      Decoration newDecoration = base.decoration;
-      if (newDecoration is BoxDecoration) {
-        if (newDecoration.color != null && newDecoration.color!.a > 0) {
-          // It's a filled button, change the fill color
-          // A simple approach: replace base color with danger color.
-          // Wait, better to just let customDangerColor override it.
-          // Let's just override background and content color.
-          newDecoration = newDecoration.copyWith(
-            color: newDecoration.color!.a > 0.1
-                ? dangerColor
-                : newDecoration.color,
-            border: newDecoration.border != null
-                ? Border.all(color: dangerColor)
-                : null,
-          );
-        } else if (newDecoration.border != null) {
-          // Outlined button
-          newDecoration = newDecoration.copyWith(
-            border: Border.all(color: dangerColor),
-          );
-        }
-      }
+  Projector<TTokens, TState> withRadius(double radius) =>
+      ComposedProjector<TTokens, TState>(this, <ProjectorModifier>[
+        RadiusModifier(radius),
+      ]).call;
 
-      Color? newContentColor = base.contentColor;
-      if (newDecoration is BoxDecoration &&
-          newDecoration.color != null &&
-          newDecoration.color!.a > 0.5) {
-        newContentColor = const Color(0xFFFFFFFF); // On error
-      } else {
-        newContentColor = dangerColor;
-      }
-
-      return SurfaceProjection(
-        decoration: newDecoration,
-        textStyle:
-            base.textStyle?.copyWith(color: newContentColor) ??
-            TextStyle(color: newContentColor),
-        contentColor: newContentColor,
-        padding: base.padding,
-        scale: base.scale,
-        duration: base.duration,
-        curve: base.curve,
-      );
-    };
-  }
-
-  Projector<TTokens, TState> withRadius(double radius) {
-    return (TTokens tokens, TState state) {
-      final base = this(tokens, state);
-      Decoration newDecoration = base.decoration;
-      if (newDecoration is BoxDecoration) {
-        newDecoration = newDecoration.copyWith(
-          borderRadius: BorderRadius.circular(radius),
-        );
-      }
-      return SurfaceProjection(
-        decoration: newDecoration,
-        textStyle: base.textStyle,
-        contentColor: base.contentColor,
-        padding: base.padding,
-        scale: base.scale,
-        duration: base.duration,
-        curve: base.curve,
-      );
-    };
-  }
-
-  Projector<TTokens, TState> withScale(double pressedScale) {
-    return (TTokens tokens, TState state) {
-      final base = this(tokens, state);
-      return SurfaceProjection(
-        decoration: base.decoration,
-        textStyle: base.textStyle,
-        contentColor: base.contentColor,
-        padding: base.padding,
-        scale: state.stateName == 'pressed' ? pressedScale : base.scale,
-        duration: base.duration,
-        curve: base.curve,
-      );
-    };
-  }
+  Projector<TTokens, TState> withScale(double pressedScale) =>
+      ComposedProjector<TTokens, TState>(this, <ProjectorModifier>[
+        PressedScaleModifier(pressedScale),
+      ]).call;
 
   Projector<TTokens, TState> forPlatform(
     PlatformTarget target, {
-    EdgeInsetsGeometry? touchPadding,
-    EdgeInsetsGeometry? mousePadding,
-    EdgeInsetsGeometry? gamepadPadding,
-    double? touchPaddingScale,
-    double? mousePaddingScale,
-    double? gamepadPaddingScale,
-  }) {
-    return (TTokens tokens, TState state) {
-      final SurfaceProjection base = this(tokens, state);
-      final EdgeInsetsGeometry? adaptedPadding = scalePaddingForPlatform(
-        base.padding,
-        target,
-        touchPadding: touchPadding,
-        mousePadding: mousePadding,
-        gamepadPadding: gamepadPadding,
-        touchPaddingScale: touchPaddingScale,
-        mousePaddingScale: mousePaddingScale,
-        gamepadPaddingScale: gamepadPaddingScale,
-      );
-
-      return SurfaceProjection(
-        decoration: base.decoration,
-        textStyle: base.textStyle,
-        contentColor: base.contentColor,
-        padding: adaptedPadding,
-        scale: base.scale,
-        duration: base.duration,
-        curve: base.curve,
-      );
-    };
-  }
+    PlatformPaddingConfig config = const PlatformPaddingConfig(),
+  }) => ComposedProjector<TTokens, TState>(this, <ProjectorModifier>[
+    PlatformModifier(target, config: config),
+  ]).call;
 }
 
 EdgeInsetsGeometry? scalePaddingForPlatform(
   EdgeInsetsGeometry? padding,
   PlatformTarget target, {
-  EdgeInsetsGeometry? touchPadding,
-  EdgeInsetsGeometry? mousePadding,
-  EdgeInsetsGeometry? gamepadPadding,
-  double? touchPaddingScale,
-  double? mousePaddingScale,
-  double? gamepadPaddingScale,
+  PlatformPaddingConfig config = const PlatformPaddingConfig(),
 }) {
   return switch (target.input) {
     InputModality.touch =>
-      touchPadding ??
+      config.touchPadding ??
           _scalePadding(
             padding,
-            horizontal: touchPaddingScale ?? 1.0,
-            vertical: touchPaddingScale ?? 1.25,
+            horizontal: config.touchPaddingScale ?? 1.0,
+            vertical: config.touchPaddingScale ?? 1.25,
           ),
     InputModality.precisionMouse =>
-      mousePadding ??
+      config.mousePadding ??
           _scalePadding(
             padding,
-            horizontal: mousePaddingScale ?? 0.85,
-            vertical: mousePaddingScale ?? 0.80,
+            horizontal: config.mousePaddingScale ?? 0.85,
+            vertical: config.mousePaddingScale ?? 0.80,
           ),
     InputModality.gamepadOrRemote =>
-      gamepadPadding ??
+      config.gamepadPadding ??
           _scalePadding(
             padding,
-            horizontal: gamepadPaddingScale ?? 1.20,
-            vertical: gamepadPaddingScale ?? 1.30,
+            horizontal: config.gamepadPaddingScale ?? 1.20,
+            vertical: config.gamepadPaddingScale ?? 1.30,
           ),
   };
 }

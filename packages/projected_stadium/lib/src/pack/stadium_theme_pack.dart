@@ -8,6 +8,22 @@ import '../tokens/stadium_tokens.dart';
 const Duration _kStadiumMotionDuration = Duration(milliseconds: 110);
 const Curve _kStadiumMotionCurve = Curves.easeOutCubic;
 
+final Set<ProjectedSlot<ProjectedStateInterface>> _kInteractiveStadiumSlots =
+    <ProjectedSlot<ProjectedStateInterface>>{
+      ProjectedSlots.buttonPrimary,
+      ProjectedSlots.buttonSecondary,
+      ProjectedSlots.buttonOutlined,
+      ProjectedSlots.buttonGhost,
+      ProjectedSlots.buttonDanger,
+      ProjectedSlots.buttonSelected,
+      ProjectedSlots.segmentSelected,
+      ProjectedSlots.segmentUnselected,
+      StadiumSlots.odkActive,
+      StadiumSlots.odkInactive,
+      StadiumSlots.playTag,
+      StadiumSlots.playTagSelected,
+    };
+
 /// Adapts [StadiumTokens] slot projections to sideline touch ergonomics vs
 /// press-box mouse density.
 SurfaceProjection stadiumPlatformAdapter(
@@ -15,21 +31,7 @@ SurfaceProjection stadiumPlatformAdapter(
   PlatformTarget target,
   ProjectedSlot<ProjectedStateInterface> slot,
 ) {
-  final bool isInteractiveControl =
-      slot == ProjectedSlots.buttonPrimary ||
-      slot == ProjectedSlots.buttonSecondary ||
-      slot == ProjectedSlots.buttonOutlined ||
-      slot == ProjectedSlots.buttonGhost ||
-      slot == ProjectedSlots.buttonDanger ||
-      slot == ProjectedSlots.buttonSelected ||
-      slot == ProjectedSlots.segmentSelected ||
-      slot == ProjectedSlots.segmentUnselected ||
-      slot == StadiumSlots.odkActive ||
-      slot == StadiumSlots.odkInactive ||
-      slot == StadiumSlots.playTag ||
-      slot == StadiumSlots.playTagSelected;
-
-  if (!isInteractiveControl || projection.padding == null) {
+  if (!_kInteractiveStadiumSlots.contains(slot) || projection.padding == null) {
     return projection;
   }
 
@@ -37,8 +39,10 @@ SurfaceProjection stadiumPlatformAdapter(
     padding: scalePaddingForPlatform(
       projection.padding,
       target,
-      touchPaddingScale: 1.25,
-      mousePaddingScale: 0.9,
+      config: const PlatformPaddingConfig(
+        touchPaddingScale: 1.25,
+        mousePaddingScale: 0.9,
+      ),
     ),
   );
 }
@@ -71,14 +75,17 @@ TypedProjectedThemePack<StadiumTokens> stadiumThemePack(
 
   return ProjectedThemePack.define<StadiumTokens>(
     id: id,
-    displayName: displayName ?? 'Stadium · ${tokens.name}',
     tokens: tokens,
-    motion: motion,
-    platformAdapter: platformAdapter,
-    extensions: resolvedExtensions,
-    fallback: fallback,
     registerSlots: _registerStadiumSlots,
     registerParts: _registerStadiumParts,
+    options: ProjectedPackOptions(
+      displayName: displayName ?? 'Stadium · ${tokens.name}',
+      motion: motion,
+      platformAdapter: platformAdapter,
+      clearPlatformAdapter: platformAdapter == null,
+      extensions: resolvedExtensions,
+      fallback: fallback,
+    ),
   );
 }
 
@@ -109,6 +116,14 @@ TypedProjectedThemePack<StadiumTokens> stadiumThemePackPreset(
 }
 
 void _registerStadiumSlots(ProjectedSlotRegistry<StadiumTokens> slots) {
+  _registerStadiumButtonAndSurfaceSlots(slots);
+  _registerStadiumControlSlots(slots);
+  _registerStadiumSportsSlots(slots);
+}
+
+void _registerStadiumButtonAndSurfaceSlots(
+  ProjectedSlotRegistry<StadiumTokens> slots,
+) {
   slots
     ..register<InteractionPhase>(
       ProjectedSlots.buttonPrimary,
@@ -149,7 +164,11 @@ void _registerStadiumSlots(ProjectedSlotRegistry<StadiumTokens> slots) {
     ..register<InteractionPhase>(ProjectedSlots.surface, projectStadiumSurface)
     ..register<InteractionPhase>(ProjectedSlots.panel, projectStadiumPanel)
     ..register<InteractionPhase>(ProjectedSlots.card, projectStadiumCard)
-    ..register<ProjectedTone>(ProjectedSlots.badge, projectStadiumBadge)
+    ..register<ProjectedTone>(ProjectedSlots.badge, projectStadiumBadge);
+}
+
+void _registerStadiumControlSlots(ProjectedSlotRegistry<StadiumTokens> slots) {
+  slots
     ..register<InteractionPhase>(
       ProjectedSlots.switchTrackSelected,
       projectStadiumSwitchTrackSelected,
@@ -209,7 +228,11 @@ void _registerStadiumSlots(ProjectedSlotRegistry<StadiumTokens> slots) {
     ..register<InteractionPhase>(
       ProjectedSlots.textField,
       projectStadiumTextField,
-    )
+    );
+}
+
+void _registerStadiumSportsSlots(ProjectedSlotRegistry<StadiumTokens> slots) {
+  slots
     ..register<StadiumOdkPhase>(StadiumSlots.odkActive, projectStadiumOdkActive)
     ..register<StadiumOdkPhase>(
       StadiumSlots.odkInactive,

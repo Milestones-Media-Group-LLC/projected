@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 @immutable
+/// Immutable visual state snapshot describing decoration, padding, foreground color, text style, opacity, and transform.
 class SurfaceProjection {
   final Decoration decoration;
   final TextStyle? textStyle;

@@ -4,6 +4,7 @@ import 'package:projected/projected.dart';
 import '../tokens/chronos_tokens.dart';
 import '../shapes/chronos_bracket_border.dart';
 
+/// Projects a selected [ChronosRadio] indicator surface.
 SurfaceProjection projectChronosRadioSelected(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -33,6 +34,7 @@ SurfaceProjection projectChronosRadioSelected(
   );
 }
 
+/// Projects an unselected [ChronosRadio] indicator surface.
 SurfaceProjection projectChronosRadioUnselected(
   ChronosTokens tokens,
   InteractionPhase phase,

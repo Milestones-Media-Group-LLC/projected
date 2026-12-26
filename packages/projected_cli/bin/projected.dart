@@ -231,7 +231,8 @@ Future<void> main(List<String> args) async {
         ..addCommand(ImportCommand())
         ..addCommand(AddCommand())
         ..addCommand(InitCommand())
-        ..addCommand(CreatePackCommand());
+        ..addCommand(CreatePackCommand())
+        ..addCommand(BenchmarkCommand());
 
   try {
     await runner.run(args);

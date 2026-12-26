@@ -1,98 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:projected/projected.dart';
 
-import '../tokens/chronos_tokens.dart';
 import '../shapes/chronos_bracket_border.dart';
-
-SurfaceProjection projectChronosButton(
-  ChronosTokens tokens,
-  InteractionPhase phase,
-) {
-  const TextStyle baseTextStyle = TextStyle(
-    fontFamily: 'monospace',
-    fontWeight: FontWeight.w600,
-    fontSize: 14.0,
-    letterSpacing: 1.2,
-  );
-
-  switch (phase) {
-    case InteractionPhase.idle:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.surface,
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderMuted, width: 1.0),
-          ),
-        ),
-        textStyle: baseTextStyle.copyWith(color: tokens.foreground),
-        contentColor: tokens.foreground,
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      );
-
-    case InteractionPhase.hovered:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: Color.alphaBlend(
-            tokens.accent.withValues(alpha: 0.15),
-            tokens.surface,
-          ),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderBright, width: 1.0),
-          ),
-        ),
-        textStyle: baseTextStyle.copyWith(color: tokens.foreground),
-        contentColor: tokens.foreground,
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      );
-
-    case InteractionPhase.pressed:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.accent,
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderBright, width: 1.0),
-          ),
-        ),
-        textStyle: baseTextStyle.copyWith(color: tokens.background),
-        contentColor: tokens.background,
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-        scale: 0.97,
-        duration: const Duration(milliseconds: 50),
-      );
-
-    case InteractionPhase.focused:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.surface,
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderBright, width: 2.0),
-          ),
-        ),
-        textStyle: baseTextStyle.copyWith(color: tokens.foreground),
-        contentColor: tokens.foreground,
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      );
-
-    case InteractionPhase.disabled:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.surface.withValues(alpha: 0.35),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(
-              color: tokens.borderMuted.withValues(alpha: 0.35),
-              width: 1.0,
-            ),
-          ),
-        ),
-        textStyle: baseTextStyle.copyWith(
-          color: tokens.foregroundMuted.withValues(alpha: 0.35),
-        ),
-        contentColor: tokens.foregroundMuted.withValues(alpha: 0.35),
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-        scale: 1.0,
-      );
-  }
-}
+import '../tokens/chronos_tokens.dart';
 
 const TextStyle _chronosButtonBaseTextStyle = TextStyle(
   fontFamily: 'monospace',
@@ -101,442 +11,272 @@ const TextStyle _chronosButtonBaseTextStyle = TextStyle(
   letterSpacing: 1.2,
 );
 
+const EdgeInsets _chronosButtonPadding = EdgeInsets.symmetric(
+  horizontal: 16.0,
+  vertical: 8.0,
+);
+
+const int _kDisabledAlpha = 89; // (255 * 0.35).round()
+
+SurfaceProjection _chronosButtonSurface({
+  required Color fill,
+  required Color foreground,
+  BorderSide? borderSide,
+  bool pressed = false,
+}) {
+  final OutlinedBorder shape = borderSide == null
+      ? const ChronosBracketBorder()
+      : const ChronosBracketBorder().copyWith(side: borderSide);
+  return SurfaceProjection(
+    decoration: ShapeDecoration(color: fill, shape: shape),
+    textStyle: _chronosButtonBaseTextStyle.copyWith(color: foreground),
+    contentColor: foreground,
+    padding: _chronosButtonPadding,
+    scale: pressed ? 0.97 : 1.0,
+    duration: pressed
+        ? const Duration(milliseconds: 50)
+        : const Duration(milliseconds: 200),
+  );
+}
+
+/// Projects an outlined Chronos button surface for [phase].
+SurfaceProjection projectChronosButton(
+  ChronosTokens tokens,
+  InteractionPhase phase,
+) {
+  return switch (phase) {
+    InteractionPhase.idle => _chronosButtonSurface(
+      fill: tokens.surface,
+      foreground: tokens.foreground,
+      borderSide: BorderSide(color: tokens.borderMuted, width: 1.0),
+    ),
+    InteractionPhase.hovered => _chronosButtonSurface(
+      fill: Color.alphaBlend(
+        tokens.accent.withValues(alpha: 0.15),
+        tokens.surface,
+      ),
+      foreground: tokens.foreground,
+      borderSide: BorderSide(color: tokens.borderBright, width: 1.0),
+    ),
+    InteractionPhase.pressed => _chronosButtonSurface(
+      fill: tokens.accent,
+      foreground: tokens.background,
+      borderSide: BorderSide(color: tokens.borderBright, width: 1.0),
+      pressed: true,
+    ),
+    InteractionPhase.focused => _chronosButtonSurface(
+      fill: tokens.surface,
+      foreground: tokens.foreground,
+      borderSide: BorderSide(color: tokens.borderBright, width: 2.0),
+    ),
+    InteractionPhase.disabled => _chronosButtonSurface(
+      fill: tokens.surface.withValues(alpha: 0.35),
+      foreground: tokens.foregroundMuted.withValues(alpha: 0.35),
+      borderSide: BorderSide(
+        color: tokens.borderMuted.withValues(alpha: 0.35),
+        width: 1.0,
+      ),
+    ),
+  };
+}
+
+/// Projects a filled primary Chronos button surface for [phase].
 SurfaceProjection projectChronosFilledButton(
   ChronosTokens tokens,
   InteractionPhase phase,
 ) {
-  final int disabledAlpha = (255 * 0.35).round();
-  const EdgeInsets padding = EdgeInsets.symmetric(
-    horizontal: 16.0,
-    vertical: 8.0,
-  );
-
-  switch (phase) {
-    case InteractionPhase.idle:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.accent,
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderBright, width: 1.0),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.background,
-        ),
-        contentColor: tokens.background,
-        padding: padding,
-      );
-
-    case InteractionPhase.hovered:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: Color.alphaBlend(
-            tokens.foreground.withAlpha((255 * 0.16).round()),
-            tokens.accent,
-          ),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.foreground, width: 1.0),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.background,
-        ),
-        contentColor: tokens.background,
-        padding: padding,
-      );
-
-    case InteractionPhase.pressed:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.accentSecondary,
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.foreground, width: 1.5),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.background,
-        ),
-        contentColor: tokens.background,
-        padding: padding,
-        scale: 0.97,
-        duration: const Duration(milliseconds: 50),
-      );
-
-    case InteractionPhase.focused:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.accent,
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.foreground, width: 2.0),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.background,
-        ),
-        contentColor: tokens.background,
-        padding: padding,
-      );
-
-    case InteractionPhase.disabled:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.accent.withAlpha(disabledAlpha),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(
-              color: tokens.borderMuted.withAlpha(disabledAlpha),
-              width: 1.0,
-            ),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foregroundMuted.withAlpha(disabledAlpha),
-        ),
-        contentColor: tokens.foregroundMuted.withAlpha(disabledAlpha),
-        padding: padding,
-      );
-  }
+  return switch (phase) {
+    InteractionPhase.idle => _chronosButtonSurface(
+      fill: tokens.accent,
+      foreground: tokens.background,
+      borderSide: BorderSide(color: tokens.borderBright, width: 1.0),
+    ),
+    InteractionPhase.hovered => _chronosButtonSurface(
+      fill: Color.alphaBlend(
+        tokens.foreground.withAlpha((255 * 0.16).round()),
+        tokens.accent,
+      ),
+      foreground: tokens.background,
+      borderSide: BorderSide(color: tokens.foreground, width: 1.0),
+    ),
+    InteractionPhase.pressed => _chronosButtonSurface(
+      fill: tokens.accentSecondary,
+      foreground: tokens.background,
+      borderSide: BorderSide(color: tokens.foreground, width: 1.5),
+      pressed: true,
+    ),
+    InteractionPhase.focused => _chronosButtonSurface(
+      fill: tokens.accent,
+      foreground: tokens.background,
+      borderSide: BorderSide(color: tokens.foreground, width: 2.0),
+    ),
+    InteractionPhase.disabled => _chronosButtonSurface(
+      fill: tokens.accent.withAlpha(_kDisabledAlpha),
+      foreground: tokens.foregroundMuted.withAlpha(_kDisabledAlpha),
+      borderSide: BorderSide(
+        color: tokens.borderMuted.withAlpha(_kDisabledAlpha),
+        width: 1.0,
+      ),
+    ),
+  };
 }
 
+/// Projects a borderless ghost Chronos button surface for [phase].
 SurfaceProjection projectChronosGhostButton(
   ChronosTokens tokens,
   InteractionPhase phase,
 ) {
-  final int disabledAlpha = (255 * 0.35).round();
-  const EdgeInsets padding = EdgeInsets.symmetric(
-    horizontal: 16.0,
-    vertical: 8.0,
-  );
-
-  switch (phase) {
-    case InteractionPhase.idle:
-      return SurfaceProjection(
-        decoration: const ShapeDecoration(
-          color: Color(0x00000000),
-          shape: ChronosBracketBorder(),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foreground,
-        ),
-        contentColor: tokens.foreground,
-        padding: padding,
-      );
-
-    case InteractionPhase.hovered:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: Color.alphaBlend(
-            tokens.accent.withAlpha((255 * 0.14).round()),
-            tokens.surface,
-          ),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderMuted, width: 1.0),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foreground,
-        ),
-        contentColor: tokens.foreground,
-        padding: padding,
-      );
-
-    case InteractionPhase.pressed:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: Color.alphaBlend(
-            tokens.accent.withAlpha((255 * 0.28).round()),
-            tokens.surface,
-          ),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderBright, width: 1.0),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foreground,
-        ),
-        contentColor: tokens.foreground,
-        padding: padding,
-        scale: 0.97,
-        duration: const Duration(milliseconds: 50),
-      );
-
-    case InteractionPhase.focused:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.surface.withAlpha((255 * 0.5).round()),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderBright, width: 1.5),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foreground,
-        ),
-        contentColor: tokens.foreground,
-        padding: padding,
-      );
-
-    case InteractionPhase.disabled:
-      return SurfaceProjection(
-        decoration: const ShapeDecoration(
-          color: Color(0x00000000),
-          shape: ChronosBracketBorder(),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foregroundMuted.withAlpha(disabledAlpha),
-        ),
-        contentColor: tokens.foregroundMuted.withAlpha(disabledAlpha),
-        padding: padding,
-      );
-  }
+  return switch (phase) {
+    InteractionPhase.idle => _chronosButtonSurface(
+      fill: const Color(0x00000000),
+      foreground: tokens.foreground,
+    ),
+    InteractionPhase.hovered => _chronosButtonSurface(
+      fill: Color.alphaBlend(
+        tokens.accent.withAlpha((255 * 0.14).round()),
+        tokens.surface,
+      ),
+      foreground: tokens.foreground,
+      borderSide: BorderSide(color: tokens.borderMuted, width: 1.0),
+    ),
+    InteractionPhase.pressed => _chronosButtonSurface(
+      fill: Color.alphaBlend(
+        tokens.accent.withAlpha((255 * 0.28).round()),
+        tokens.surface,
+      ),
+      foreground: tokens.foreground,
+      borderSide: BorderSide(color: tokens.borderBright, width: 1.0),
+      pressed: true,
+    ),
+    InteractionPhase.focused => _chronosButtonSurface(
+      fill: tokens.surface.withAlpha((255 * 0.5).round()),
+      foreground: tokens.foreground,
+      borderSide: BorderSide(color: tokens.borderBright, width: 1.5),
+    ),
+    InteractionPhase.disabled => _chronosButtonSurface(
+      fill: const Color(0x00000000),
+      foreground: tokens.foregroundMuted.withAlpha(_kDisabledAlpha),
+    ),
+  };
 }
 
+/// Projects a destructive danger Chronos button surface for [phase].
 SurfaceProjection projectChronosDangerButton(
   ChronosTokens tokens,
   InteractionPhase phase,
 ) {
-  final int disabledAlpha = (255 * 0.35).round();
-  const EdgeInsets padding = EdgeInsets.symmetric(
-    horizontal: 16.0,
-    vertical: 8.0,
-  );
-
-  switch (phase) {
-    case InteractionPhase.idle:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: Color.alphaBlend(
-            tokens.accentDanger.withAlpha((255 * 0.14).round()),
-            tokens.surface,
-          ),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.accentDanger, width: 1.0),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.accentDanger,
-        ),
-        contentColor: tokens.accentDanger,
-        padding: padding,
-      );
-
-    case InteractionPhase.hovered:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: Color.alphaBlend(
-            tokens.accentDanger.withAlpha((255 * 0.28).round()),
-            tokens.surface,
-          ),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.accentDanger, width: 1.5),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foreground,
-        ),
-        contentColor: tokens.foreground,
-        padding: padding,
-      );
-
-    case InteractionPhase.pressed:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.accentDanger,
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.foreground, width: 1.5),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.background,
-        ),
-        contentColor: tokens.background,
-        padding: padding,
-        scale: 0.97,
-        duration: const Duration(milliseconds: 50),
-      );
-
-    case InteractionPhase.focused:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: Color.alphaBlend(
-            tokens.accentDanger.withAlpha((255 * 0.22).round()),
-            tokens.surface,
-          ),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.accentDanger, width: 2.0),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.accentDanger,
-        ),
-        contentColor: tokens.accentDanger,
-        padding: padding,
-      );
-
-    case InteractionPhase.disabled:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.surface.withAlpha(disabledAlpha),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(
-              color: tokens.accentDanger.withAlpha(disabledAlpha),
-              width: 1.0,
-            ),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foregroundMuted.withAlpha(disabledAlpha),
-        ),
-        contentColor: tokens.foregroundMuted.withAlpha(disabledAlpha),
-        padding: padding,
-      );
-  }
+  return switch (phase) {
+    InteractionPhase.idle => _chronosButtonSurface(
+      fill: Color.alphaBlend(
+        tokens.accentDanger.withAlpha((255 * 0.14).round()),
+        tokens.surface,
+      ),
+      foreground: tokens.accentDanger,
+      borderSide: BorderSide(color: tokens.accentDanger, width: 1.0),
+    ),
+    InteractionPhase.hovered => _chronosButtonSurface(
+      fill: Color.alphaBlend(
+        tokens.accentDanger.withAlpha((255 * 0.28).round()),
+        tokens.surface,
+      ),
+      foreground: tokens.foreground,
+      borderSide: BorderSide(color: tokens.accentDanger, width: 1.5),
+    ),
+    InteractionPhase.pressed => _chronosButtonSurface(
+      fill: tokens.accentDanger,
+      foreground: tokens.background,
+      borderSide: BorderSide(color: tokens.foreground, width: 1.5),
+      pressed: true,
+    ),
+    InteractionPhase.focused => _chronosButtonSurface(
+      fill: Color.alphaBlend(
+        tokens.accentDanger.withAlpha((255 * 0.22).round()),
+        tokens.surface,
+      ),
+      foreground: tokens.accentDanger,
+      borderSide: BorderSide(color: tokens.accentDanger, width: 2.0),
+    ),
+    InteractionPhase.disabled => _chronosButtonSurface(
+      fill: tokens.surface.withAlpha(_kDisabledAlpha),
+      foreground: tokens.foregroundMuted.withAlpha(_kDisabledAlpha),
+      borderSide: BorderSide(
+        color: tokens.accentDanger.withAlpha(_kDisabledAlpha),
+        width: 1.0,
+      ),
+    ),
+  };
 }
 
+/// Projects an active/selected Chronos button surface for [phase].
 SurfaceProjection projectChronosSelectedButton(
   ChronosTokens tokens,
   InteractionPhase phase,
 ) {
-  final int disabledAlpha = (255 * 0.35).round();
-  const EdgeInsets padding = EdgeInsets.symmetric(
-    horizontal: 16.0,
-    vertical: 8.0,
-  );
-
-  switch (phase) {
-    case InteractionPhase.idle:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: Color.alphaBlend(
-            tokens.accent.withAlpha((255 * 0.28).round()),
-            tokens.surface,
-          ),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderBright, width: 1.5),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foreground,
-        ),
-        contentColor: tokens.foreground,
-        padding: padding,
-      );
-
-    case InteractionPhase.hovered:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: Color.alphaBlend(
-            tokens.accent.withAlpha((255 * 0.38).round()),
-            tokens.surface,
-          ),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.foreground, width: 1.5),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foreground,
-        ),
-        contentColor: tokens.foreground,
-        padding: padding,
-      );
-
-    case InteractionPhase.pressed:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.accent,
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderBright, width: 1.5),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.background,
-        ),
-        contentColor: tokens.background,
-        padding: padding,
-        scale: 0.97,
-        duration: const Duration(milliseconds: 50),
-      );
-
-    case InteractionPhase.focused:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: Color.alphaBlend(
-            tokens.accent.withAlpha((255 * 0.32).round()),
-            tokens.surface,
-          ),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(color: tokens.borderBright, width: 2.0),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foreground,
-        ),
-        contentColor: tokens.foreground,
-        padding: padding,
-      );
-
-    case InteractionPhase.disabled:
-      return SurfaceProjection(
-        decoration: ShapeDecoration(
-          color: tokens.surface.withAlpha(disabledAlpha),
-          shape: const ChronosBracketBorder().copyWith(
-            side: BorderSide(
-              color: tokens.borderBright.withAlpha(disabledAlpha),
-              width: 1.5,
-            ),
-          ),
-        ),
-        textStyle: _chronosButtonBaseTextStyle.copyWith(
-          color: tokens.foregroundMuted.withAlpha(disabledAlpha),
-        ),
-        contentColor: tokens.foregroundMuted.withAlpha(disabledAlpha),
-        padding: padding,
-      );
-  }
+  return switch (phase) {
+    InteractionPhase.idle => _chronosButtonSurface(
+      fill: Color.alphaBlend(
+        tokens.accent.withAlpha((255 * 0.28).round()),
+        tokens.surface,
+      ),
+      foreground: tokens.foreground,
+      borderSide: BorderSide(color: tokens.borderBright, width: 1.5),
+    ),
+    InteractionPhase.hovered => _chronosButtonSurface(
+      fill: Color.alphaBlend(
+        tokens.accent.withAlpha((255 * 0.38).round()),
+        tokens.surface,
+      ),
+      foreground: tokens.foreground,
+      borderSide: BorderSide(color: tokens.foreground, width: 1.5),
+    ),
+    InteractionPhase.pressed => _chronosButtonSurface(
+      fill: tokens.accent,
+      foreground: tokens.background,
+      borderSide: BorderSide(color: tokens.borderBright, width: 1.5),
+      pressed: true,
+    ),
+    InteractionPhase.focused => _chronosButtonSurface(
+      fill: Color.alphaBlend(
+        tokens.accent.withAlpha((255 * 0.32).round()),
+        tokens.surface,
+      ),
+      foreground: tokens.foreground,
+      borderSide: BorderSide(color: tokens.borderBright, width: 2.0),
+    ),
+    InteractionPhase.disabled => _chronosButtonSurface(
+      fill: tokens.surface.withAlpha(_kDisabledAlpha),
+      foreground: tokens.foregroundMuted.withAlpha(_kDisabledAlpha),
+      borderSide: BorderSide(
+        color: tokens.borderBright.withAlpha(_kDisabledAlpha),
+        width: 1.5,
+      ),
+    ),
+  };
 }
 
+/// Projects a default Chronos icon button surface for [phase].
 SurfaceProjection projectChronosIconButton(
   ChronosTokens tokens,
   InteractionPhase phase,
-) {
-  final SurfaceProjection base = projectChronosButton(tokens, phase);
-  return SurfaceProjection(
-    decoration: base.decoration,
-    textStyle: base.textStyle,
-    contentColor: base.contentColor,
-    padding: const EdgeInsets.all(10.0),
-    scale: base.scale,
-    duration: base.duration,
-    curve: base.curve,
-  );
-}
+) => projectChronosButton(
+  tokens,
+  phase,
+).copyWith(padding: const EdgeInsets.all(10.0));
 
+/// Projects a selected Chronos icon button surface for [phase].
 SurfaceProjection projectChronosIconButtonSelected(
   ChronosTokens tokens,
   InteractionPhase phase,
-) {
-  final SurfaceProjection base = projectChronosSelectedButton(tokens, phase);
-  return SurfaceProjection(
-    decoration: base.decoration,
-    textStyle: base.textStyle,
-    contentColor: base.contentColor,
-    padding: const EdgeInsets.all(10.0),
-    scale: base.scale,
-    duration: base.duration,
-    curve: base.curve,
-  );
-}
+) => projectChronosSelectedButton(
+  tokens,
+  phase,
+).copyWith(padding: const EdgeInsets.all(10.0));
 
+/// Projects a destructive Chronos icon button surface for [phase].
 SurfaceProjection projectChronosIconButtonDanger(
   ChronosTokens tokens,
   InteractionPhase phase,
-) {
-  final SurfaceProjection base = projectChronosDangerButton(tokens, phase);
-  return SurfaceProjection(
-    decoration: base.decoration,
-    textStyle: base.textStyle,
-    contentColor: base.contentColor,
-    padding: const EdgeInsets.all(10.0),
-    scale: base.scale,
-    duration: base.duration,
-    curve: base.curve,
-  );
-}
+) => projectChronosDangerButton(
+  tokens,
+  phase,
+).copyWith(padding: const EdgeInsets.all(10.0));

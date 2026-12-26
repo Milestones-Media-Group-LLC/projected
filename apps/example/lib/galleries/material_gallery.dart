@@ -186,7 +186,7 @@ class _ButtonGallery extends StatelessWidget {
             children: [
               M3Button.filled(onPressed: () {}, child: const Text('Enabled')),
               const SizedBox(height: 8),
-              M3Button.filled(child: const Text('Disabled')),
+              const M3Button.filled(child: Text('Disabled')),
             ],
           ),
         ),
@@ -196,7 +196,7 @@ class _ButtonGallery extends StatelessWidget {
             children: [
               M3Button.tonal(onPressed: () {}, child: const Text('Enabled')),
               const SizedBox(height: 8),
-              M3Button.tonal(child: const Text('Disabled')),
+              const M3Button.tonal(child: Text('Disabled')),
             ],
           ),
         ),
@@ -206,7 +206,7 @@ class _ButtonGallery extends StatelessWidget {
             children: [
               M3Button.outlined(onPressed: () {}, child: const Text('Enabled')),
               const SizedBox(height: 8),
-              M3Button.outlined(child: const Text('Disabled')),
+              const M3Button.outlined(child: Text('Disabled')),
             ],
           ),
         ),
@@ -216,7 +216,7 @@ class _ButtonGallery extends StatelessWidget {
             children: [
               M3Button.elevated(onPressed: () {}, child: const Text('Enabled')),
               const SizedBox(height: 8),
-              M3Button.elevated(child: const Text('Disabled')),
+              const M3Button.elevated(child: Text('Disabled')),
             ],
           ),
         ),
@@ -226,7 +226,7 @@ class _ButtonGallery extends StatelessWidget {
             children: [
               M3Button.text(onPressed: () {}, child: const Text('Enabled')),
               const SizedBox(height: 8),
-              M3Button.text(child: const Text('Disabled')),
+              const M3Button.text(child: Text('Disabled')),
             ],
           ),
         ),
@@ -240,19 +240,19 @@ class _TextFieldGallery extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Filled', style: TextStyle(fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
+        Text('Filled', style: TextStyle(fontWeight: FontWeight.bold)),
+        SizedBox(height: 8),
         M3TextField.filled(placeholder: 'Enabled Text Field'),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         M3TextField.filled(placeholder: 'Disabled Text Field', enabled: false),
-        const SizedBox(height: 24),
-        const Text('Outlined', style: TextStyle(fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
+        SizedBox(height: 24),
+        Text('Outlined', style: TextStyle(fontWeight: FontWeight.bold)),
+        SizedBox(height: 8),
         M3TextField.outlined(placeholder: 'Enabled Text Field'),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         M3TextField.outlined(
           placeholder: 'Disabled Text Field',
           enabled: false,

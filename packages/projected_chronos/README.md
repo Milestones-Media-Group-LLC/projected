@@ -27,4 +27,4 @@ Use `ChronosTokens`, `LcarsScaffold`, and Chronos projected controls directly in
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+See the `LICENSE` file in the package root for license terms.

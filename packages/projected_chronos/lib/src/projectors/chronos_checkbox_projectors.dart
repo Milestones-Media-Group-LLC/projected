@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 
 import '../tokens/chronos_tokens.dart';
 
+/// Projects a checked [ChronosCheckbox] surface for [state].
 SurfaceProjection projectChronosCheckboxSelected(
   ChronosTokens tokens,
   InteractionPhase state,
@@ -29,6 +30,7 @@ SurfaceProjection projectChronosCheckboxSelected(
   );
 }
 
+/// Projects an unchecked [ChronosCheckbox] surface for [state].
 SurfaceProjection projectChronosCheckboxUnselected(
   ChronosTokens tokens,
   InteractionPhase state,

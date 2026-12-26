@@ -135,10 +135,12 @@ void main() {
       const EdgeInsets customTouchPadding = EdgeInsets.all(32);
       expect(
         directionalProjector
-            .forPlatform(touch, touchPadding: customTouchPadding)(
-              1,
-              InteractionPhase.idle,
-            )
+            .forPlatform(
+              touch,
+              config: const PlatformPaddingConfig(
+                touchPadding: customTouchPadding,
+              ),
+            )(1, InteractionPhase.idle)
             .padding,
         customTouchPadding,
       );
@@ -151,4 +153,83 @@ void main() {
       );
     });
   });
+
+  group('ComposedProjector and ShapeDecoration modifiers', () {
+    test('retains O(1) cache hits across equal ComposedProjector rebuilds', () {
+      SurfaceProjection base(int tokens, InteractionPhase state) {
+        return const SurfaceProjection(
+          decoration: BoxDecoration(color: Color(0xFF224466)),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        );
+      }
+
+      final ProjectionMatrixCache cache = ProjectionMatrixCache();
+      final ComposedProjector<int, InteractionPhase> first = base.compose(
+        const <ProjectorModifier>[
+          RadiusModifier(12),
+          PressedScaleModifier(0.95),
+        ],
+      );
+      final ComposedProjector<int, InteractionPhase> second = base.compose(
+        const <ProjectorModifier>[
+          RadiusModifier(12),
+          PressedScaleModifier(0.95),
+        ],
+      );
+
+      expect(first, equals(second));
+      expect(first.hashCode, equals(second.hashCode));
+
+      final CachedProjectionMatrix<int, InteractionPhase> m1 = first
+          .resolveMatrix(
+            tokens: 1,
+            states: InteractionPhase.values,
+            cache: cache,
+          );
+      final CachedProjectionMatrix<int, InteractionPhase> m2 = second
+          .resolveMatrix(
+            tokens: 1,
+            states: InteractionPhase.values,
+            cache: cache,
+          );
+
+      expect(identical(m1, m2), isTrue);
+      expect(cache.misses, 1);
+      expect(cache.hits, 1);
+      expect(m2.project(1, InteractionPhase.pressed).scale, 0.95);
+    });
+
+    test('applies withRadius and asDanger to ShapeDecoration', () {
+      SurfaceProjection shapeBase(int tokens, InteractionPhase state) {
+        return ShapeDecoration(
+          color: const Color(0xFF112233),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(4),
+            side: const BorderSide(color: Color(0xFF445566)),
+          ),
+        ).letProjection();
+      }
+
+      final SurfaceProjection rounded = shapeBase.withRadius(14)(
+        1,
+        InteractionPhase.idle,
+      );
+      final ShapeDecoration roundedDec = rounded.decoration as ShapeDecoration;
+      expect(
+        (roundedDec.shape as RoundedRectangleBorder).borderRadius,
+        BorderRadius.circular(14),
+      );
+
+      final SurfaceProjection danger = shapeBase.asDanger(
+        customDangerColor: const Color(0xFFCC0000),
+      )(1, InteractionPhase.idle);
+      final ShapeDecoration dangerDec = danger.decoration as ShapeDecoration;
+      expect(dangerDec.color, const Color(0xFFCC0000));
+      expect(danger.contentColor, const Color(0xFFFFFFFF));
+    });
+  });
+}
+
+extension on Decoration {
+  SurfaceProjection letProjection() => SurfaceProjection(decoration: this);
 }

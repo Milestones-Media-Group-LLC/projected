@@ -1,36 +1,7 @@
-export 'src/contracts/projected_state_interface.dart';
-export 'src/contracts/projected_intent_interface.dart';
-export 'src/contracts/projection_matrix.dart';
-export 'src/cache/cached_projection_matrix.dart';
-export 'src/platform/platform_capabilities.dart';
-export 'src/platform/platform_target.dart';
-export 'src/platform/projected_platform_scope.dart';
-export 'src/primitives/interactive_boundary.dart';
-export 'src/primitives/projected_checkbox.dart';
-export 'src/primitives/projected_overlay.dart';
-export 'src/primitives/projected_radio.dart';
-export 'src/primitives/projected_slider.dart';
-export 'src/primitives/projected_slider_painter.dart';
-export 'src/primitives/projected_surface.dart';
-export 'src/primitives/projected_surface_painter.dart';
-export 'src/primitives/projected_switch.dart';
-export 'src/primitives/projected_text_field.dart';
-export 'src/projections/projector.dart';
-export 'src/projections/surface_projection.dart';
-export 'src/projections/text_projection.dart';
-export 'src/state/standard_interaction_phase.dart';
-export 'src/intents/standard_intents.dart';
-export 'src/extensions/projector_pipeline.dart';
-export 'src/theme/projected_theme.dart';
-export 'src/pack/projected_slot.dart';
-export 'src/pack/projected_pack_policy.dart';
-export 'src/pack/projected_theme_pack.dart';
-export 'src/pack/projected_theme_pack_scope.dart';
-export 'src/components/projected_button.dart';
-export 'src/components/projected_icon_button.dart';
-export 'src/components/projected_panel.dart';
-export 'src/components/projected_badge.dart';
-export 'src/components/projected_switch.dart';
-export 'src/components/projected_checkbox.dart';
-export 'src/components/projected_radio.dart';
-export 'src/components/projected_segmented_control.dart';
+/// Core headless deterministic state-projection engine for Flutter design
+/// systems, with zero Material or Cupertino dependencies.
+library;
+
+export 'src/barrels/core.dart';
+export 'src/barrels/pack.dart';
+export 'src/barrels/primitives.dart';

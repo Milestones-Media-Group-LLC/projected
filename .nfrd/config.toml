@@ -1,0 +1,55 @@
+config_version = 1
+store = "store"
+enable = ["barberism"]
+
+[[scopes]]
+id = "apps-example"
+root = "apps/example"
+allow_deps = [
+  "packages-projected",
+  "packages-projected_chronos",
+  "packages-projected_cupertino",
+  "packages-projected_m3",
+  "packages-projected_stadium",
+]
+
+[[scopes]]
+id = "packages-projected"
+root = "packages/projected"
+allow_deps = []
+
+[[scopes]]
+id = "packages-projected_benchmark"
+root = "packages/projected_benchmark"
+allow_deps = [
+  "packages-projected",
+  "packages-projected_chronos",
+  "packages-projected_cupertino",
+  "packages-projected_m3",
+  "packages-projected_stadium",
+]
+
+[[scopes]]
+id = "packages-projected_chronos"
+root = "packages/projected_chronos"
+allow_deps = ["packages-projected"]
+
+[[scopes]]
+id = "packages-projected_cli"
+root = "packages/projected_cli"
+allow_deps = []
+
+[[scopes]]
+id = "packages-projected_cupertino"
+root = "packages/projected_cupertino"
+allow_deps = ["packages-projected"]
+
+[[scopes]]
+id = "packages-projected_m3"
+root = "packages/projected_m3"
+allow_deps = ["packages-projected"]
+
+[[scopes]]
+id = "packages-projected_stadium"
+root = "packages/projected_stadium"
+allow_deps = ["packages-projected"]

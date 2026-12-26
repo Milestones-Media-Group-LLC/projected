@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../projections/surface_projection.dart';
 
+/// Low-level [CustomPainter] for rendering a [SurfaceProjection] directly onto a [Canvas].
 class ProjectedSurfacePainter extends CustomPainter {
   final SurfaceProjection projection;
 

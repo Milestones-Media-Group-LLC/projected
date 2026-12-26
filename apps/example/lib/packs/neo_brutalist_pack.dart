@@ -97,18 +97,19 @@ TypedProjectedThemePack<NeoBrutalistTokens> neoBrutalistThemePack({
 }) {
   return ProjectedThemePack.define<NeoBrutalistTokens>(
     id: id,
-    displayName: displayName,
     tokens: tokens,
-    motion: const ProjectedMotionPolicy(
-      duration: Duration(milliseconds: 80),
-      curve: Curves.easeOutExpo,
-      overrideProjectorMotion: true,
-    ),
-    platformAdapter: _neoBrutalistPlatformAdapter,
-    extensions: const <ProjectedPackExtension>[NeoBrutalistGridExtension()],
     registerSlots: _registerNeoBrutalistSlots,
     registerParts: _registerNeoBrutalistParts,
-  );
+    options: const ProjectedPackOptions(
+      motion: ProjectedMotionPolicy(
+        duration: Duration(milliseconds: 80),
+        curve: Curves.easeOutExpo,
+        overrideProjectorMotion: true,
+      ),
+      platformAdapter: _neoBrutalistPlatformAdapter,
+      extensions: <ProjectedPackExtension>[NeoBrutalistGridExtension()],
+    ),
+  ).customize(options: ProjectedPackOptions(displayName: displayName));
 }
 
 SurfaceProjection _neoBrutalistPlatformAdapter(
@@ -119,8 +120,10 @@ SurfaceProjection _neoBrutalistPlatformAdapter(
   final EdgeInsetsGeometry? adapted = scalePaddingForPlatform(
     projection.padding,
     target,
-    touchPaddingScale: 1.15,
-    mousePaddingScale: 0.90,
+    config: const PlatformPaddingConfig(
+      touchPaddingScale: 1.15,
+      mousePaddingScale: 0.90,
+    ),
   );
   if (adapted == projection.padding) {
     return projection;

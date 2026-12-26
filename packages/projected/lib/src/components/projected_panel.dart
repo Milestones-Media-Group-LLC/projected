@@ -8,6 +8,7 @@ import '../primitives/projected_surface.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
 
+/// Pack-agnostic surface container and card panel resolved from [ProjectedThemePackScope].
 class ProjectedPanel extends StatelessWidget {
   final Widget child;
   final Widget? title;

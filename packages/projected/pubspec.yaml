@@ -4,6 +4,15 @@ version: 0.1.0
 publish_to: none
 repository: https://github.com/Milestones-Media-Group-LLC/projected
 issue_tracker: https://github.com/Milestones-Media-Group-LLC/projected/issues
+topics:
+  - ui
+  - design-system
+  - theming
+  - widgets
+  - state-management
+screenshots:
+  - description: Headless projected theme-pack showcase (Neo-Brutalist pack).
+    path: screenshots/packs_neo_brutalist.png
 resolution: workspace
 
 environment:

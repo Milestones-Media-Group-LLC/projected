@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 
 import '../tokens/chronos_tokens.dart';
 
+/// Provides [ChronosTokens] to descendant Chronos widgets via [ProjectedTheme].
 class ChronosThemeScope extends StatelessWidget {
   final ChronosTokens tokens;
   final Widget child;

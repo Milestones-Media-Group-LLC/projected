@@ -10,6 +10,7 @@ const TextStyle _segmentTextStyle = TextStyle(
   letterSpacing: 0.8,
 );
 
+/// Projects an active segment surface inside [ChronosSegmentedControl].
 SurfaceProjection projectChronosSegmentSelected(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -93,6 +94,7 @@ SurfaceProjection projectChronosSegmentSelected(
   }
 }
 
+/// Projects an inactive segment surface inside [ChronosSegmentedControl].
 SurfaceProjection projectChronosSegmentUnselected(
   ChronosTokens tokens,
   InteractionPhase phase,
