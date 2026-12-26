@@ -534,7 +534,7 @@ tasks:
 
   - id: PROJ-010
     title: "Loop 3: projected_cli Ponytail resolution, MIT OSS license & public repo flip, and pub.dev OIDC Trusted Publishing workflow"
-    status: BACKLOG
+    status: IN_PROGRESS
     owner: unassigned
     depends_on:
       - PROJ-009
@@ -619,7 +619,7 @@ tasks:
     blockers: []
   - id: PROJ-013
     title: "Add --runs N best-of-N aggregation to projected benchmark CLI"
-    status: REVIEW
+    status: DONE
     owner: antigravity
     depends_on:
       - PROJ-012

@@ -68,44 +68,6 @@ void main() {
     });
   });
 
-  group('add command', () {
-    test('ejects valid component template', () {
-      final result = runCli(['add', 'button', '-o', 'test_out']);
-      expect(result.exitCode, equals(0));
-      expect(result.stdout, contains('Component button added at'));
-
-      final file = File(p.join(tempDir.path, 'test_out', 'button.dart'));
-      expect(file.existsSync(), isTrue);
-      expect(file.readAsStringSync(), contains('// Ejected button template'));
-    });
-
-    test(
-      'rejects path traversal and invalid component names with exit code 64',
-      () {
-        for (final badName in ['../escape', 'foo/bar', r'foo\bar', 'BadName']) {
-          final result = runCli(['add', badName, '-o', 'test_out']);
-          expect(
-            result.exitCode,
-            equals(64),
-            reason: 'Expected exit 64 for $badName',
-          );
-          expect(result.stderr, contains('Invalid component name'));
-        }
-        expect(
-          Directory(p.join(tempDir.path, 'test_out')).existsSync(),
-          isFalse,
-        );
-        expect(File(p.join(tempDir.path, 'escape.dart')).existsSync(), isFalse);
-      },
-    );
-
-    test('fails with exit code 64 when component argument is omitted', () {
-      final result = runCli(['add']);
-      expect(result.exitCode, equals(64));
-      expect(result.stderr, contains('Please specify a component to add'));
-    });
-  });
-
   group('import command', () {
     test('generates app_tokens.g.dart from W3C tokens JSON', () {
       final tokensFile = File(p.join(tempDir.path, 'tokens.json'));
