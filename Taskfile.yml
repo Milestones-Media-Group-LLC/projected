@@ -75,6 +75,11 @@ tasks:
     cmds:
       - dart run melos run test:goldens
 
+  benchmark:
+    desc: Run projected_benchmark performance testbed suite
+    cmds:
+      - dart run melos run benchmark
+
   build:web:
     desc: Build the example gallery for Flutter Web
     dir: apps/example

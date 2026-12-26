@@ -552,3 +552,40 @@ tasks:
       - "Switch internal apps (`dna_ui`, `noctunes`, `rivet`) to versioned `pub.dev` consumption with local `pubspec_overrides.yaml` dev loop"
     verification: []
     blockers: []
+
+  - id: PROJ-011
+    title: "Add reusable projected_benchmark package and UI/X performance testbed"
+    status: REVIEW
+    owner: antigravity
+    depends_on:
+      - PROJ-009
+    scope:
+      - packages/projected_benchmark/pubspec.yaml
+      - packages/projected_benchmark/lib/projected_benchmark.dart
+      - packages/projected_benchmark/lib/src/benchmark_result.dart
+      - packages/projected_benchmark/lib/src/benchmark_report.dart
+      - packages/projected_benchmark/lib/src/projection_benchmark.dart
+      - packages/projected_benchmark/lib/src/theme_pack_benchmark.dart
+      - packages/projected_benchmark/lib/src/widget_tree_benchmark.dart
+      - packages/projected_benchmark/example/lib/main.dart
+      - packages/projected_benchmark/test/benchmark_harness_test.dart
+      - packages/projected_benchmark/test/projected_suite_benchmark_test.dart
+      - pubspec.yaml
+      - Taskfile.yml
+      - tool/lint_invariants.dart
+      - .nfrd/config.toml
+      - .context/docs/plans/pub-dev-context-loop-plan.md
+      - .context/kanban/board.yaml
+    acceptance_criteria:
+      - "Pure-headless `projected_benchmark` package (`INV-02`) usable both internally and by consuming Flutter apps as a `dev_dependency`"
+      - "Provides `ProjectionBenchmarkSuite`, `ThemePackBenchmarkSuite`, `WidgetTreeBenchmarkSuite`, `BenchmarkBudget`, and Markdown/JSON `BenchmarkReport`"
+      - "Every file in `packages/projected_benchmark/lib/` passes Barberism `verdict: Trim` (`0` findings) and `dart doc --validate-links` with `0` warnings"
+      - "Exposed via `dart run melos run benchmark` and `task benchmark` while keeping default `melos run test` fast and deterministic"
+    verification:
+      - working_directory: "."
+        command: "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants && dart run melos run test && dart run melos run benchmark"
+        result: "pass (0 analyzer issues; 215 files formatted; INV-01..INV-08 pass; 10/10 manifests at 0.1.0; 204/204 tests + 1/1 benchmark suite; all 6 lib files Barberism Trim with 0 findings)"
+      - working_directory: "packages/projected_benchmark"
+        command: "dart doc --validate-links"
+        result: "pass (0 warnings / 0 errors)"
+    blockers: []

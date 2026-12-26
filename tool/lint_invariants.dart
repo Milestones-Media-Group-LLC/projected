@@ -54,6 +54,7 @@ void _checkPureLibraries(Directory root, List<String> violations) {
     violations: violations,
   );
   for (final String pkg in const <String>[
+    'projected_benchmark',
     'projected_chronos',
     'projected_stadium',
   ]) {
