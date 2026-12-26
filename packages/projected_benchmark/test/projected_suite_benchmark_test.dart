@@ -103,8 +103,7 @@ void main() {
       isEmpty,
     );
 
-    // Emit formatted report for CI/local inspection.
-    // ignore: avoid_print
-    print('\n${combined.toMarkdown()}');
+    // Emit Markdown plus a JSON line for `projected benchmark --save/--compare`.
+    combined.emit();
   });
 }

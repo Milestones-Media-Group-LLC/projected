@@ -555,7 +555,7 @@ tasks:
 
   - id: PROJ-011
     title: "Add reusable projected_benchmark package and UI/X performance testbed"
-    status: REVIEW
+    status: DONE
     owner: antigravity
     depends_on:
       - PROJ-009
@@ -588,4 +588,32 @@ tasks:
       - working_directory: "packages/projected_benchmark"
         command: "dart doc --validate-links"
         result: "pass (0 warnings / 0 errors)"
+    blockers: []
+  - id: PROJ-012
+    title: "Add `projected benchmark` CLI command (init, run, save, compare) to projected_cli"
+    status: REVIEW
+    owner: antigravity
+    depends_on:
+      - PROJ-011
+    scope:
+      - packages/projected_cli/lib/src/benchmark/benchmark_command.dart
+      - packages/projected_cli/lib/src/benchmark/benchmark_comparator.dart
+      - packages/projected_cli/lib/src/benchmark/benchmark_scaffold_emitter.dart
+      - packages/projected_cli/lib/src/benchmark/benchmark_snapshot.dart
+      - packages/projected_cli/lib/projected_cli.dart
+      - packages/projected_cli/bin/projected.dart
+      - packages/projected_cli/test/benchmark_cli_test.dart
+      - packages/projected_benchmark/lib/src/benchmark_report.dart
+      - packages/projected_benchmark/test/projected_suite_benchmark_test.dart
+    acceptance_criteria:
+      - "`dart pub global activate projected_cli` exposes `projected benchmark` with `--init`, `--save`, `--compare`, `--max-regression`, `--metric`, `--dir`, `--flutter`"
+      - "projected_cli stays pure Dart (`INV-03`); reports are recovered from `BenchmarkReport.emit()` `PROJECTED_BENCHMARK_JSON:` stdout lines, not by importing projected_benchmark"
+      - "New lib files Barberism `verdict: Trim` with 0 findings; unit tests use an injected process runner (no Flutter process)"
+    verification:
+      - working_directory: "."
+        command: "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants && dart run melos run test"
+        result: "pass (0 analyzer issues; 220 files formatted; INV-01..INV-08 pass; manifests at 0.1.0; 215/215 tests incl. 23/23 projected_cli; 5 touched lib files Barberism Trim with 0 findings)"
+      - working_directory: "."
+        command: "dart run packages/projected_cli/bin/projected.dart benchmark --dir packages/projected_benchmark --save <tmp> then --compare <tmp> --max-regression 15%"
+        result: "pass mechanically (14 entries saved/compared; exit 1). Same-code rerun on a shared VM showed p50 swings of -22.8%..+132.3%, so wall-clock gating needs dedicated runners or multi-run aggregation (follow-up)"
     blockers: []
