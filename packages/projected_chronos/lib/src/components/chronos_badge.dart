@@ -5,6 +5,7 @@ import '../projectors/chronos_badge_projector.dart';
 import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Compact status and telemetry readout badge projected from [ChronosTokens].
 class ChronosBadge extends StatelessWidget {
   static final ProjectionMatrixCache _cache = ProjectionMatrixCache();
 

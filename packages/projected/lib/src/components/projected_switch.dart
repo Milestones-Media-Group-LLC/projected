@@ -11,6 +11,7 @@ import '../primitives/projected_surface.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
 
+/// Pack-agnostic binary toggle switch resolved from [ProjectedThemePackScope].
 class ProjectedSwitch extends StatelessWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;

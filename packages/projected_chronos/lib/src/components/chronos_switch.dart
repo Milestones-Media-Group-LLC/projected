@@ -6,6 +6,7 @@ import '../projectors/chronos_switch_projectors.dart';
 import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Binary toggle switch projected from [ChronosTokens].
 class ChronosSwitch extends StatelessWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;

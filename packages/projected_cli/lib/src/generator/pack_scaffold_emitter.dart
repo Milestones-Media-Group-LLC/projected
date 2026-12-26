@@ -5,6 +5,7 @@ import 'pack_projectors_a_template.dart';
 import 'pack_projectors_b_template.dart';
 import 'pack_tokens_template.dart';
 
+/// Generated source files and identifiers emitted by [PackScaffoldEmitter].
 class PackScaffoldFiles {
   final String packName;
   final String classPrefix;
@@ -19,6 +20,7 @@ class PackScaffoldFiles {
   });
 }
 
+/// Scaffolds a standalone `projected` theme pack (tokens, projectors, and pack definition).
 class PackScaffoldEmitter {
   static final RegExp _identifierPattern = RegExp(r'^[a-z][a-z0-9_]*$');
 

@@ -7,6 +7,7 @@ import '../projectors/chronos_text_field_projectors.dart';
 import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Pure-Flutter text input field projected from [ChronosTokens].
 class ChronosTextField extends StatelessWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;

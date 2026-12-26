@@ -2,6 +2,10 @@ import 'package:flutter/services.dart' show TextInputAction;
 import 'package:flutter/widgets.dart';
 
 import '../intents/standard_intents.dart';
+import '../pack/projected_slot.dart';
+import '../pack/projected_theme_pack.dart';
+import '../pack/projected_theme_pack_scope.dart';
+import '../platform/projected_platform_scope.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
 import 'interactive_boundary.dart';
@@ -17,6 +21,10 @@ typedef ProjectedTextFieldSurfaceResolver = SurfaceProjection Function(
 /// [TextEditingController], [FocusNode], and [WidgetStatesController]
 /// lifecycles, focus transitions, placeholder visibility stability, and
 /// semantics.
+///
+/// When [surface] is omitted, resolves [slot] (defaulting to
+/// [ProjectedSlots.textField]) from [pack] or the ambient
+/// [ProjectedThemePackScope].
 class ProjectedTextField extends StatefulWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
@@ -35,11 +43,13 @@ class ProjectedTextField extends StatefulWidget {
   final TextStyle? errorStyle;
   final Widget? prefix;
   final Widget? suffix;
-  final ProjectedTextFieldSurfaceResolver surface;
-  final Color cursorColor;
-  final Color backgroundCursorColor;
+  final ProjectedTextFieldSurfaceResolver? surface;
+  final Color? cursorColor;
+  final Color? backgroundCursorColor;
   final TextStyle? placeholderStyle;
   final String? semanticLabel;
+  final ProjectedSlot<InteractionPhase>? slot;
+  final ProjectedThemePack? pack;
 
   const ProjectedTextField({
     super.key,
@@ -60,11 +70,13 @@ class ProjectedTextField extends StatefulWidget {
     this.errorStyle,
     this.prefix,
     this.suffix,
-    required this.surface,
-    required this.cursorColor,
-    required this.backgroundCursorColor,
+    this.surface,
+    this.cursorColor,
+    this.backgroundCursorColor,
     this.placeholderStyle,
     this.semanticLabel,
+    this.slot,
+    this.pack,
   });
 
   @override
@@ -161,12 +173,20 @@ class _ProjectedTextFieldState extends State<ProjectedTextField> {
   }
 
   Widget _buildEditableInput(SurfaceProjection projection) {
+    final Color effectiveCursorColor =
+        widget.cursorColor ??
+        projection.contentColor ??
+        projection.textStyle?.color ??
+        const Color(0xFF000000);
+    final Color effectiveBgCursorColor =
+        widget.backgroundCursorColor ?? const Color(0x88888888);
+
     Widget input = EditableText(
       controller: _effectiveController,
       focusNode: _effectiveFocusNode,
       style: projection.textStyle ?? const TextStyle(),
-      cursorColor: widget.cursorColor,
-      backgroundCursorColor: widget.backgroundCursorColor,
+      cursorColor: effectiveCursorColor,
+      backgroundCursorColor: effectiveBgCursorColor,
       obscureText: widget.obscureText,
       readOnly: !widget.enabled || widget.readOnly,
       maxLines: widget.obscureText ? 1 : widget.maxLines,
@@ -222,8 +242,23 @@ class _ProjectedTextFieldState extends State<ProjectedTextField> {
     );
   }
 
+  ProjectedTextFieldSurfaceResolver _resolveSurface(BuildContext context) {
+    if (widget.surface != null) return widget.surface!;
+    final ProjectedThemePack activePack =
+        widget.pack ?? ProjectedThemePackScope.of(context);
+    final ProjectedSlotResolver<InteractionPhase> resolver = activePack
+        .resolve<InteractionPhase>(
+          widget.slot ?? ProjectedSlots.textField,
+          platformTarget: ProjectedPlatformScope.maybeOf(context),
+        );
+    return resolver.project;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final ProjectedTextFieldSurfaceResolver surfaceResolver = _resolveSurface(
+      context,
+    );
     final Widget field = InteractiveBoundary<InteractionPhase, StandardIntent>(
       statesController: _statesController,
       skipTraversal: true,
@@ -242,7 +277,7 @@ class _ProjectedTextFieldState extends State<ProjectedTextField> {
         }
       },
       builder: (context, state, _) {
-        final SurfaceProjection projection = widget.surface(state);
+        final SurfaceProjection projection = surfaceResolver(state);
         return ProjectedSurface(
           projection: projection,
           child: Semantics(

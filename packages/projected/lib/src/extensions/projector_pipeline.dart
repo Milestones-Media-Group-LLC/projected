@@ -84,6 +84,7 @@ class ComposedProjector<TTokens, TState extends ProjectedStateInterface> {
   int get hashCode => Object.hash(base, Object.hashAll(modifiers));
 }
 
+/// Fluent modifier chaining helpers for [Projector] functions.
 extension ProjectorFluentPipeline<
   TTokens,
   TState extends ProjectedStateInterface

@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../projections/surface_projection.dart';
 import 'projected_surface_painter.dart';
 
+/// Renders a [SurfaceProjection] with optional implicit animation, padding, transform, and foreground styling.
 class ProjectedSurface extends StatelessWidget {
   final SurfaceProjection projection;
   final Widget child;
