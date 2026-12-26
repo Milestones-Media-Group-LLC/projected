@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+/// Immutable color and telemetry palette driving the Chronos design system.
 @immutable
 final class ChronosTokens {
   final String name;
@@ -154,6 +155,7 @@ final class ChronosTokens {
   );
 }
 
+/// Built-in color palette presets for [ChronosTokens].
 enum ChronosTheme {
   lcars,
   tokyoNight,

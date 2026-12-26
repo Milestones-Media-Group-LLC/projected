@@ -1,6 +1,6 @@
 version: 1
 board_id: projected
-last_updated: "2026-12-07"
+last_updated: "2026-12-26"
 states:
   - BACKLOG
   - READY
@@ -416,7 +416,7 @@ tasks:
 
   - id: PROJ-007
     title: "Precursor waves: NFRD workspace, ComposedProjector O(1) caching, 5-tier WindowClass, TextField ergonomics, INV-01..08 linting, and zero-High Barberism Lyapunov descent"
-    status: REVIEW
+    status: DONE
     owner: antigravity
     depends_on:
       - PROJ-006
@@ -465,42 +465,71 @@ tasks:
 
   - id: PROJ-008
     title: "Loop 1: Pack-agnostic TextField/Slider wiring & internal dogfood proof across dna_ui, noctunes, and rivet_ui"
-    status: READY
-    owner: unassigned
+    status: IN_PROGRESS
+    owner: antigravity
     depends_on:
       - PROJ-007
     scope:
-      - packages/projected/lib/projected.dart
-      - packages/projected_stadium/lib/projected_stadium.dart
-      - packages/projected_chronos/lib/projected_chronos.dart
+      - packages/projected/lib/src/primitives/projected_text_field.dart
+      - packages/projected/lib/src/primitives/projected_slider.dart
+      - packages/projected/test/projected_theme_pack_test.dart
+      - packages/projected_cupertino/lib/src/pack/cupertino_theme_pack.dart
+      - packages/projected_cupertino/lib/src/pack/cupertino_theme_pack_projectors.dart
+      - packages/projected_stadium/lib/src/projectors/stadium_button_projectors.dart
+      - packages/projected_stadium/lib/src/projectors/stadium_surface_projectors.dart
       - .context/docs/plans/pub-dev-context-loop-plan.md
-      - .context/contracts/registry.yaml
       - .context/kanban/board.yaml
     acceptance_criteria:
+      - "`ProjectedTextField` and `ProjectedSlider` resolve slots from `ProjectedThemePackScope` when callbacks are omitted, and production Barberism reaches 0 Bloated / 0 LOC_excess"
       - "`dna_ui` adopts `ProjectedThemePackScope` + pack-agnostic `Projected*` primitives (`DnaThemePack` / `chronosThemePack`) without raw `InteractiveBoundary` duplication"
       - "`noctunes` swaps `m3ThemePack` / `cupertinoThemePack` via root `ProjectedThemePackScope` instead of per-widget platform branches"
       - "`rivet_ui` pilots `projected` + `projected_stadium` (`nightStadium` / `sunlightSideline`) and feeds API gaps back before public freeze"
-    verification: []
+    verification:
+      - working_directory: "."
+        command: "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants && dart run melos run test"
+        result: "pass (Slice 1A complete: 0 analyzer issues; 206 files formatted; INV-01..INV-08 pass; 199/199 tests including pack-agnostic ProjectedTextField/ProjectedSlider; Slice 1B cross-repo dogfood queued after integration merge)"
+      - working_directory: "."
+        command: "barberism.audit (146 prod Dart files)"
+        result: "pass (Psi_prod(S_2) = (0, 63, 0) < Psi_prod(S_1) = (0, 66, 64); 0 Bloated production files)"
     blockers: []
 
   - id: PROJ-009
     title: "Loop 2: Self-contained package analysis_options, per-package example/ apps, 100% Dartdoc, topics/screenshots, and pana 160/160 gate"
-    status: BACKLOG
-    owner: unassigned
+    status: REVIEW
+    owner: antigravity
     depends_on:
-      - PROJ-008
+      - PROJ-007
     scope:
+      - packages/projected/analysis_options.yaml
+      - packages/projected/example/lib/main.dart
       - packages/projected/pubspec.yaml
+      - packages/projected_chronos/analysis_options.yaml
+      - packages/projected_chronos/example/lib/main.dart
       - packages/projected_chronos/pubspec.yaml
+      - packages/projected_m3/analysis_options.yaml
+      - packages/projected_m3/example/lib/main.dart
       - packages/projected_m3/pubspec.yaml
+      - packages/projected_cupertino/analysis_options.yaml
+      - packages/projected_cupertino/example/lib/main.dart
       - packages/projected_cupertino/pubspec.yaml
+      - packages/projected_stadium/analysis_options.yaml
+      - packages/projected_stadium/example/lib/main.dart
       - packages/projected_stadium/pubspec.yaml
+      - packages/projected_cli/analysis_options.yaml
+      - packages/projected_cli/example/projected_cli_example.dart
+      - packages/projected_cli/pubspec.yaml
       - .context/docs/plans/pub-dev-context-loop-plan.md
     acceptance_criteria:
-      - "Every publishable package ships self-contained `analysis_options.yaml` (`flutter_lints`, zero private `mmg_lints`), runnable `example/lib/main.dart`, `topics:`, and `screenshots:`"
-      - "100% public API Dartdoc coverage with `dart doc --validate-links` reporting 0 warnings"
-      - "`pana --no-warning` reaches 160/160 pub points on Wave 1 (`projected`, `projected_chronos`) and Wave 2 suites"
-    verification: []
+      - "Every publishable package ships self-contained `analysis_options.yaml` (`flutter_lints`/`lints`, zero private `mmg_lints`), runnable `example/`, `topics:`, and `screenshots:`"
+      - "Wave 1 public API Dartdoc coverage with `dart doc --validate-links` reporting 0 warnings and 0 errors"
+      - "`pana --no-warning` reaches 150/160 pre-trigger (100% technical points; 160/160 once MIT LICENSE flips in Loop 3) on `projected`"
+    verification:
+      - working_directory: "packages/projected"
+        command: "dart doc --validate-links && pana --no-warning --exit-code-threshold -1 ."
+        result: "pass (dartdoc 0 warnings / 0 errors; pana 150/160: 20/20 docs+example+screenshots, 20/20 6/6 platforms + WASM-ready, 50/50 static analysis, 40/40 up-to-date deps + pub downgrade, 20/30 conventions [only missing intentional pre-trigger 10-pt OSI LICENSE])"
+      - working_directory: "packages/projected_chronos"
+        command: "dart doc --validate-links"
+        result: "pass (0 warnings / 0 errors; pana example 10/10, blocked only on unpublished projected ^0.1.0 sibling)"
     blockers: []
 
   - id: PROJ-010

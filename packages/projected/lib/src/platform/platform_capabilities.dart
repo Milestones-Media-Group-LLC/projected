@@ -1,5 +1,7 @@
+/// Primary input modality used to tune hit targets and density.
 enum InputModality { touch, precisionMouse, gamepadOrRemote }
 
+/// Material/adaptive 5-tier viewport width classification.
 enum WindowClass {
   compact,
   medium,

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'platform_target.dart';
 
+/// [InheritedWidget] providing a resolved [PlatformTarget] to descendant widgets.
 class ProjectedPlatformScope extends InheritedWidget {
   final PlatformTarget target;
 

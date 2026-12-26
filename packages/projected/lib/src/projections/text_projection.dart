@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 @immutable
+/// Immutable typographic projection describing [TextStyle], alignment, and overflow behavior.
 class TextProjection {
   final TextStyle? style;
   final TextAlign? textAlign;

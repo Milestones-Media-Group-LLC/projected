@@ -3,6 +3,7 @@ import '../contracts/projected_state_interface.dart';
 /// Standard 5-phase interaction state implementing ProjectedStateInterface
 import 'package:flutter/widgets.dart';
 
+/// Standard pointer and keyboard interaction phases supported by default projectors.
 enum InteractionPhase implements ProjectedStateInterface {
   idle,
   hovered,

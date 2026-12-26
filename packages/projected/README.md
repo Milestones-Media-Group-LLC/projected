@@ -28,4 +28,4 @@ dependencies:
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+See the `LICENSE` file in the package root for license terms.

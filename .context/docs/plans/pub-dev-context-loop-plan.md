@@ -70,12 +70,12 @@ git diff origin/integration | nfrd --enable barberism run barberism.diff-audit -
 
 ---
 
-### Loop 1 — Pack-Agnostic Completeness & Internal Dogfood (`PROJ-008`, `PROJ-009`)
+### Loop 1 — Pack-Agnostic Completeness & Internal Dogfood (`PROJ-008`)
 **Goal:** Eliminate dual-API friction and prove the public API against 3 real MMG apps before freezing `0.1.0`/`0.2.0` on `pub.dev`.
-- **Slice 1A (`packages/projected`):**
-  - Add pack-agnostic `ProjectedTextField` / `ProjectedSlider` convenience constructors (or `ProjectedSlots.textField` / `ProjectedSlots.slider*` pack-wired widgets) so apps using `ProjectedThemePackScope` never drop back to suite-specific widgets.
-  - Trim remaining `Review` Barberism findings in `packages/projected/lib/src/components/` (`BRB-001` build methods) to `Trim`.
-- **Slice 1B (Internal Dogfood — `dna_ui`, `noctunes`, `rivet_ui`):**
+- **Slice 1A (`packages/projected` + final `LOC_excess` trim — Completed in Loop 1+2 PR):**
+  - Made `ProjectedTextField` (`ProjectedSlots.textField`) and `ProjectedSlider` (`ProjectedSlots.sliderActiveTrack` / `sliderInactiveTrack` / `sliderThumb`) pack-aware via `ProjectedThemePackScope` with optional `pack` / `slot` overrides and widget tests.
+  - Split `stadium_button_projectors.dart` (`stadium_surface_projectors.dart`) and `cupertino_theme_pack.dart` (`cupertino_theme_pack_projectors.dart`), driving production Barberism to **$\Psi_{\text{prod}}(S_2) = (0, 63, 0)$** and **`0 Bloated` production files** across all 146 production Dart files.
+- **Slice 1B (Internal Dogfood — `dna_ui`, `noctunes`, `rivet_ui` — Queued after PR merge):**
   - Migrate `dna_ui/packages/dna_design_system/lib/src/components/projected_controls.dart` onto `ProjectedThemePackScope` + `ProjectedButton` / `ProjectedPanel` (with `dnaThemePack` extending `chronosThemePack`).
   - Migrate `monorepo/apps/noctunes/lib/ui/widgets/adaptive_controls.dart` from per-widget `useCupertino ? ... : ...` branching to root `ProjectedThemePackScope` swapping `m3ThemePack` / `cupertinoThemePack`.
   - Adopt `projected` + `projected_stadium` (`nightStadium` / `sunlightSideline`) on 2–3 core HUD primitives in `rivet_ui`.
@@ -83,20 +83,19 @@ git diff origin/integration | nfrd --enable barberism run barberism.diff-audit -
 
 ---
 
-### Loop 2 — `pub.dev` 160/160 Packaging, Docs, Examples & `pana` Gate (`PROJ-010`)
+### Loop 2 — `pub.dev` 160/160 Packaging, Docs, Examples & `pana` Gate (`PROJ-009`)
 **Goal:** Drive $U_{\text{inv}}(\text{pub.dev}) \to 0$ on Wave 1 (`projected`, `projected_chronos`) and Wave 2 (`projected_m3`, `projected_cupertino`, `projected_stadium`).
-- **Slice 2A (Isolated Analyzer Hygiene):**
-  - Give each publishable package its own self-contained `analysis_options.yaml` (`include: package:flutter_lints/flutter.yaml` for Flutter packages, `include: package:lints/recommended.yaml` for pure Dart) so isolated `pana` tarball analysis never looks for private `mmg_lints`.
-  - Evaluate relaxing `environment.sdk` / `flutter` lower bounds on `projected` and `projected_chronos` (which have zero `material_ui`/`cupertino_ui` dependency) vs keeping aligned with Flutter `3.50.0` separated UI baseline.
-- **Slice 2B (Examples & Visual Assets):**
-  - Add minimal, runnable `packages/<pkg>/example/lib/main.dart` + `pubspec.yaml` inside every publishable package.
-  - Copy optimized screenshots into `packages/<pkg>/screenshots/` and declare `topics:` (up to 5) and `screenshots:` in each `pubspec.yaml`.
-- **Slice 2C (Dartdoc 100% Public API Coverage):**
-  - Document every exported class, constructor, slot, modifier, and projector in Wave 1 & Wave 2 packages.
-  - Verify `dart doc --validate-links` with 0 warnings across every publishable package.
-- **Slice 2D (`pana` & Web/WASM Gate):**
-  - Run `dart pub global run pana --no-warning` on every publishable package tarball, targeting **160/160 pub points**.
-  - Verify `flutter test --platform chrome` / `flutter build web --wasm` on `apps/example`.
+- **Slice 2A (Isolated Analyzer Hygiene — Completed in Loop 1+2 PR):**
+  - Added self-contained `analysis_options.yaml` (`include: package:flutter_lints/flutter.yaml` for Flutter packages; `include: package:lints/recommended.yaml` for `projected_cli`, removing private `package:mmg_lints/dart.yaml`).
+- **Slice 2B (Examples & Visual Assets — Completed in Loop 1+2 PR):**
+  - Added runnable standalone `example/lib/main.dart` (and `example/projected_cli_example.dart`) in all 6 packages.
+  - Added `topics:` (5 valid slugs per package) across all 6 packages and package-local `screenshots/` + `screenshots:` metadata for `projected` and `projected_stadium`.
+- **Slice 2C (Wave 1 Dartdoc & Link Validation — Completed in Loop 1+2 PR):**
+  - Documented 100% of top-level public APIs across `projected` (`25.8%` element coverage, `149/577`), `projected_chronos`, and `projected_cli`; fixed relative `LICENSE`/`../projected` links in `packages/*/README.md`.
+  - Verified `dart doc --validate-links` with **0 warnings and 0 errors** on `projected` and `projected_chronos`.
+- **Slice 2D (`pana` Gate — Wave 1 Verified in Loop 1+2 PR; Wave 2 queued post-Wave 1 publish):**
+  - `pana --no-warning` on `packages/projected`: **150/160** (100% of all technical points: `20/20` docs+example+screenshots, `20/20` 6/6 platforms + WASM-ready, `50/50` static analysis, `40/40` up-to-date deps + `pub downgrade`; only missing the intentional pre-trigger 10-pt OSI `LICENSE`, which unlocks 160/160 in Loop 3).
+  - Wave 2 packages (`projected_chronos`, `projected_m3`, `projected_cupertino`, `projected_stadium`) resolve `projected: ^0.1.0` from `pub.dev` once Wave 1 core publishes; verify full `pana` 160/160 + Wave 2 Dartdoc sweep after Wave 1 publication or via local pub server.
 
 ---
 

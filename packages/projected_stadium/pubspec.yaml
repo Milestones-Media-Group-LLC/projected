@@ -4,6 +4,19 @@ version: 0.1.0
 publish_to: none
 repository: https://github.com/Milestones-Media-Group-LLC/projected
 issue_tracker: https://github.com/Milestones-Media-Group-LLC/projected/issues
+topics:
+  - ui
+  - design-system
+  - theming
+  - widgets
+  - sports
+screenshots:
+  - description: Stadium Night broadcast preset.
+    path: screenshots/stadium_night.png
+  - description: Sunlight Sideline high-contrast preset with team brand override.
+    path: screenshots/stadium_sunlight_team_brand.png
+  - description: Film Room low-glare video review preset.
+    path: screenshots/stadium_film_room.png
 resolution: workspace
 
 environment:

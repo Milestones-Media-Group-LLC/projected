@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 
 import '../tokens/chronos_tokens.dart';
 
+/// Semantic visual tones supported by [ChronosBadge] and [projectChronosBadge].
 enum ChronosBadgeTone implements ProjectedStateInterface {
   neutral('neutral'),
   accent('accent'),
@@ -20,6 +21,7 @@ enum ChronosBadgeTone implements ProjectedStateInterface {
   const ChronosBadgeTone(this.stateName);
 }
 
+/// Projects a [SurfaceProjection] for a [ChronosBadge] in the given [tone].
 SurfaceProjection projectChronosBadge(
   ChronosTokens tokens,
   ChronosBadgeTone tone,

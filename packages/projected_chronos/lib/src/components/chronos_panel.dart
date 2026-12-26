@@ -6,6 +6,7 @@ import '../projectors/chronos_panel_projector.dart';
 import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Bracketed telemetry container surface for grouping controls and readouts.
 class ChronosPanel extends StatelessWidget {
   final Widget child;
   final Widget? header;

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+/// Sharp or asymmetric chamfered [OutlinedBorder] used across Chronos surfaces.
 class ChronosBracketBorder extends OutlinedBorder {
   final bool asymmetric;
 

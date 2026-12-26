@@ -10,6 +10,7 @@ import 'projected_pack_policy.dart';
 import 'projected_slot.dart';
 import 'projected_theme_pack.dart';
 
+/// [InheritedWidget] supplying an ambient [ProjectedThemePack] to a widget subtree.
 class ProjectedThemePackScope extends InheritedWidget {
   final ProjectedThemePack pack;
 
@@ -73,6 +74,7 @@ class ProjectedThemePackScope extends InheritedWidget {
   }
 }
 
+/// Convenience [BuildContext] getters for looking up the ambient [ProjectedThemePack].
 extension ProjectedThemePackContext on BuildContext {
   ProjectedThemePack get projectedPack => ProjectedThemePackScope.of(this);
 

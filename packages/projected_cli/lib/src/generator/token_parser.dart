@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+/// Parsed W3C Design Tokens metadata separated into color and dimension maps.
 class TokenMetadata {
   final Map<String, Object?> colors;
   final Map<String, Object?> dimensions;

@@ -39,6 +39,7 @@ SurfaceProjection _chronosButtonSurface({
   );
 }
 
+/// Projects an outlined Chronos button surface for [phase].
 SurfaceProjection projectChronosButton(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -79,6 +80,7 @@ SurfaceProjection projectChronosButton(
   };
 }
 
+/// Projects a filled primary Chronos button surface for [phase].
 SurfaceProjection projectChronosFilledButton(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -119,6 +121,7 @@ SurfaceProjection projectChronosFilledButton(
   };
 }
 
+/// Projects a borderless ghost Chronos button surface for [phase].
 SurfaceProjection projectChronosGhostButton(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -157,6 +160,7 @@ SurfaceProjection projectChronosGhostButton(
   };
 }
 
+/// Projects a destructive danger Chronos button surface for [phase].
 SurfaceProjection projectChronosDangerButton(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -203,6 +207,7 @@ SurfaceProjection projectChronosDangerButton(
   };
 }
 
+/// Projects an active/selected Chronos button surface for [phase].
 SurfaceProjection projectChronosSelectedButton(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -249,6 +254,7 @@ SurfaceProjection projectChronosSelectedButton(
   };
 }
 
+/// Projects a default Chronos icon button surface for [phase].
 SurfaceProjection projectChronosIconButton(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -257,6 +263,7 @@ SurfaceProjection projectChronosIconButton(
   phase,
 ).copyWith(padding: const EdgeInsets.all(10.0));
 
+/// Projects a selected Chronos icon button surface for [phase].
 SurfaceProjection projectChronosIconButtonSelected(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -265,6 +272,7 @@ SurfaceProjection projectChronosIconButtonSelected(
   phase,
 ).copyWith(padding: const EdgeInsets.all(10.0));
 
+/// Projects a destructive Chronos icon button surface for [phase].
 SurfaceProjection projectChronosIconButtonDanger(
   ChronosTokens tokens,
   InteractionPhase phase,

@@ -2,6 +2,8 @@ import 'package:projected/projected.dart';
 
 import '../tokens/chronos_tokens.dart';
 
+/// Cached [ProjectionMatrix] specialized for [ChronosTokens] and
+/// [InteractionPhase].
 class ChronosProjectionMatrix
     implements ProjectionMatrix<ChronosTokens, InteractionPhase> {
   static final ProjectionMatrixCache _cache = ProjectionMatrixCache();
