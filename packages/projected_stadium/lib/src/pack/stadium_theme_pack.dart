@@ -48,7 +48,7 @@ SurfaceProjection stadiumPlatformAdapter(
 }
 
 /// Builds a pure-Flutter [TypedProjectedThemePack<StadiumTokens>] tailored for
-/// RIVET and DNA OS sports workflows.
+/// sideline, broadcast, and film-review sports workflows.
 TypedProjectedThemePack<StadiumTokens> stadiumThemePack(
   StadiumTokens tokens, {
   String id = 'projected.stadium',
