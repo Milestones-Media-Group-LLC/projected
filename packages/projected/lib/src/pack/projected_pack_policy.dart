@@ -94,3 +94,26 @@ class ProjectedMissingSlotError extends StateError {
         'Register "${slot.name}" via registerSlots or provide a fallback pack.',
       );
 }
+
+/// Optional metadata, motion, platform adapter, extensions, and fallback
+/// settings for [ProjectedThemePack.define] and `customize`.
+@immutable
+class ProjectedPackOptions {
+  final String? displayName;
+  final ProjectedMotionPolicy? motion;
+  final PlatformProjectionAdapter? platformAdapter;
+  final bool clearPlatformAdapter;
+  final Iterable<ProjectedPackExtension>? extensions;
+  final Object? fallback;
+  final bool clearFallback;
+
+  const ProjectedPackOptions({
+    this.displayName,
+    this.motion,
+    this.platformAdapter,
+    this.clearPlatformAdapter = false,
+    this.extensions,
+    this.fallback,
+    this.clearFallback = false,
+  });
+}
