@@ -52,6 +52,24 @@ void main() {
         throwsFormatException,
       );
     });
+
+    test('bestOf keeps the fastest authentic entry per benchmark', () {
+      final BenchmarkSnapshot r1 = BenchmarkSnapshot.parse(
+        _report(<String, double>{'a': 10, 'b': 30}),
+      );
+      final BenchmarkSnapshot r2 = BenchmarkSnapshot.parse(
+        _report(<String, double>{'a': 25, 'b': 12}),
+      );
+      final BenchmarkSnapshot best = BenchmarkSnapshot.bestOf(
+        <BenchmarkSnapshot>[r1, r2],
+      );
+      expect(best.byId('a')!.metric(BenchmarkMetric.p50), 10);
+      expect(best.byId('b')!.metric(BenchmarkMetric.p50), 12);
+      expect(
+        () => BenchmarkSnapshot.bestOf(<BenchmarkSnapshot>[]),
+        throwsArgumentError,
+      );
+    });
   });
 
   group('parseMaxRegression', () {
@@ -196,6 +214,54 @@ void main() {
       exitCode = 0;
       await run(<String>[], stdout: 'no reports');
       expect(exitCode, 65);
+    });
+
+    test(
+      '--runs executes N times and saves best entry per benchmark',
+      () async {
+        final List<String> outputs = <String>[
+          '$benchmarkJsonMarker${_report(<String, double>{'a': 20, 'b': 10})}',
+          '$benchmarkJsonMarker${_report(<String, double>{'a': 8, 'b': 30})}',
+        ];
+        int index = 0;
+        final CommandRunner<void> runner = CommandRunner<void>('projected', 't')
+          ..addCommand(
+            BenchmarkCommand(
+              runProcess: (String exe, List<String> argv, String dir) async {
+                calls.add(<String>[exe, ...argv, dir]);
+                return (exitCode: 0, stdout: outputs[index++]);
+              },
+            ),
+          );
+        await runner.run(<String>[
+          'benchmark',
+          '--dir',
+          tempDir.path,
+          '--runs',
+          '2',
+          '--save',
+          'best.json',
+        ]);
+        expect(calls, hasLength(2));
+        final BenchmarkSnapshot saved = BenchmarkSnapshot.parse(
+          File(p.join(tempDir.path, 'best.json')).readAsStringSync(),
+        );
+        expect(saved.byId('a')!.metric(BenchmarkMetric.p50), 8);
+        expect(saved.byId('b')!.metric(BenchmarkMetric.p50), 10);
+        expect(exitCode, 0);
+      },
+    );
+
+    test('rejects non-positive or non-integer --runs', () async {
+      await expectLater(
+        run(<String>['--runs', '0']),
+        throwsA(isA<UsageException>()),
+      );
+      await expectLater(
+        run(<String>['--runs', 'many']),
+        throwsA(isA<UsageException>()),
+      );
+      expect(calls, isEmpty);
     });
   });
 }

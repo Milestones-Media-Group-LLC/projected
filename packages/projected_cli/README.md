@@ -49,6 +49,7 @@ projected benchmark --compare benchmark.json --max-regression 15%
 | `--dir`, `-d` | `.` | Flutter app root |
 | `--metric` | `p50` | Gate metric: `p50`, `p95`, or `ns-per-op` |
 | `--max-regression` | `15%` | Allowed slowdown (`15%`, `15`, or `0.15`) |
+| `--runs` | `1` | Number of runs; keeps the fastest entry per benchmark |
 | `--flutter` | `flutter` | Flutter executable (e.g. `fvm flutter`) |
 
 Exit codes: `0` pass, `1` regression, `65` no report emitted, `66` baseline missing, `73` `--init` target exists; `flutter test` failures propagate their exit code. Reports are recovered from `BenchmarkReport.emit()` lines in test output.

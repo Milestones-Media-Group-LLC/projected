@@ -591,7 +591,7 @@ tasks:
     blockers: []
   - id: PROJ-012
     title: "Add `projected benchmark` CLI command (init, run, save, compare) to projected_cli"
-    status: REVIEW
+    status: DONE
     owner: antigravity
     depends_on:
       - PROJ-011
@@ -616,4 +616,25 @@ tasks:
       - working_directory: "."
         command: "dart run packages/projected_cli/bin/projected.dart benchmark --dir packages/projected_benchmark --save <tmp> then --compare <tmp> --max-regression 15%"
         result: "pass mechanically (14 entries saved/compared; exit 1). Same-code rerun on a shared VM showed p50 swings of -22.8%..+132.3%, so wall-clock gating needs dedicated runners or multi-run aggregation (follow-up)"
+    blockers: []
+  - id: PROJ-013
+    title: "Add --runs N best-of-N aggregation to projected benchmark CLI"
+    status: REVIEW
+    owner: antigravity
+    depends_on:
+      - PROJ-012
+    scope:
+      - packages/projected_cli/lib/src/benchmark/benchmark_command.dart
+      - packages/projected_cli/lib/src/benchmark/benchmark_snapshot.dart
+      - packages/projected_cli/test/benchmark_cli_test.dart
+      - packages/projected_cli/README.md
+      - packages/projected_cli/CHANGELOG.md
+    acceptance_criteria:
+      - "`projected benchmark --runs N` executes N runs, fails fast on error, and keeps the fastest authentic entry per benchmark ranked by `--metric`"
+      - "Non-positive or non-integer `--runs` fails with `UsageException` (exit code 64)"
+      - "Touched lib files remain Barberism `verdict: Trim` with 0 findings"
+    verification:
+      - working_directory: "."
+        command: "dart format packages/projected_cli && dart analyze --fatal-infos packages/projected_cli && dart run melos run lint:invariants && (cd packages/projected_cli && dart test)"
+        result: "pass (0 analyzer issues; INV-01..INV-08 pass; 26/26 projected_cli tests; both touched lib files Barberism Trim with 0 findings)"
     blockers: []
