@@ -90,6 +90,22 @@ class BenchmarkReport {
         : jsonEncode(payload);
   }
 
+  /// Line prefix the `projected benchmark` CLI scans for in test output.
+  static const String jsonMarker = 'PROJECTED_BENCHMARK_JSON: ';
+
+  /// Formats the Markdown table plus a single machine-readable JSON line.
+  ///
+  /// The JSON line starts with [jsonMarker] so `projected benchmark --save`
+  /// and `--compare` can recover the report from `flutter test` stdout.
+  String toEmission() =>
+      '\n${toMarkdown()}\n$jsonMarker${toJson(pretty: false)}';
+
+  /// Prints [toEmission] for CLI and CI consumption.
+  void emit() {
+    // ignore: avoid_print
+    print(toEmission());
+  }
+
   static String _formatMetadata(Map<String, Object?> metadata) {
     if (metadata.isEmpty) return '-';
     return metadata.entries
