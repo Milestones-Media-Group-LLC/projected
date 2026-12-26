@@ -1,1 +1,1 @@
-include: package:mmg_lints/dart.yaml
+include: package:lints/recommended.yaml

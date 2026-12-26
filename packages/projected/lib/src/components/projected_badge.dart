@@ -7,6 +7,7 @@ import '../platform/projected_platform_scope.dart';
 import '../primitives/projected_surface.dart';
 import '../projections/surface_projection.dart';
 
+/// Pack-agnostic status badge widget resolved from [ProjectedThemePackScope].
 class ProjectedBadge extends StatelessWidget {
   final Widget child;
   final Widget? icon;

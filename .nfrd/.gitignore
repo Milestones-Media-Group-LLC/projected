@@ -1,0 +1,4 @@
+# Local untracked NFRD runtime and quarantine state
+proposed.toml
+snapshot.json
+store/

@@ -16,6 +16,7 @@ Widget chronosCompactNavigation(Widget navigationRail) {
   );
 }
 
+/// Responsive telemetry workspace layout with header, navigation rail, body, and optional bottom bar.
 class ChronosScaffold extends StatelessWidget {
   final String title;
   final String? subtitle;

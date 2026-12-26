@@ -12,6 +12,7 @@ import '../projectors/chronos_switch_projectors.dart';
 import '../projectors/chronos_text_field_projectors.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Builds a [TypedProjectedThemePack] for [ChronosTokens] covering all standard slots and parts.
 TypedProjectedThemePack<ChronosTokens> chronosThemePack({
   ChronosTokens tokens = ChronosTokens.lcars,
   String? id,
@@ -28,17 +29,21 @@ TypedProjectedThemePack<ChronosTokens> chronosThemePack({
 }) {
   return ProjectedThemePack.define<ChronosTokens>(
     id: id ?? 'projected.chronos',
-    displayName: displayName ?? tokens.name,
     tokens: tokens,
-    motion: motion,
-    platformAdapter: platformAdapter,
-    extensions: extensions,
-    fallback: fallback,
     registerSlots: _registerChronosSlots,
     registerParts: _registerChronosParts,
+    options: ProjectedPackOptions(
+      displayName: displayName ?? tokens.name,
+      motion: motion,
+      platformAdapter: platformAdapter,
+      clearPlatformAdapter: platformAdapter == null,
+      extensions: extensions,
+      fallback: fallback,
+    ),
   );
 }
 
+/// Builds a [TypedProjectedThemePack] preconfigured from a named [ChronosTheme] preset.
 TypedProjectedThemePack<ChronosTokens> chronosThemePackPreset(
   ChronosTheme preset, {
   String? id,

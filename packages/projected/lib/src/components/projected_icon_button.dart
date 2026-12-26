@@ -10,6 +10,7 @@ import '../primitives/projected_surface.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
 
+/// Pack-agnostic compact icon button resolved from [ProjectedThemePackScope].
 class ProjectedIconButton extends StatelessWidget {
   final Widget icon;
   final VoidCallback? onPressed;

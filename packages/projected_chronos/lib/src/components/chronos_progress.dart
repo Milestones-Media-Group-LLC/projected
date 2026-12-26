@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Segmented linear telemetry progress bar rendered with [ChronosTokens].
 class ChronosProgress extends StatefulWidget {
   final double? value;
   final ChronosTokens? tokens;

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+/// Generic [InheritedWidget] exposing immutable design tokens of type [TTokens].
 class ProjectedTheme<TTokens> extends InheritedWidget {
   final TTokens tokens;
 

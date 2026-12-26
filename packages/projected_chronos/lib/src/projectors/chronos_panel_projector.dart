@@ -4,6 +4,7 @@ import 'package:projected/projected.dart';
 import '../tokens/chronos_tokens.dart';
 import '../shapes/chronos_bracket_border.dart';
 
+/// Projects a primary [ChronosPanel] container surface.
 SurfaceProjection projectChronosPanel(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -27,6 +28,7 @@ SurfaceProjection projectChronosPanel(
   );
 }
 
+/// Projects an elevated Chronos card container surface.
 SurfaceProjection projectChronosCard(
   ChronosTokens tokens,
   InteractionPhase phase,

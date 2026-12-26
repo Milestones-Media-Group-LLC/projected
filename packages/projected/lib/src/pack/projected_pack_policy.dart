@@ -7,6 +7,7 @@ import '../projections/surface_projection.dart';
 import 'projected_slot.dart';
 
 @immutable
+/// Animation duration and curve policy shared across a [ProjectedThemePack].
 class ProjectedMotionPolicy {
   final Duration duration;
   final Curve curve;
@@ -47,12 +48,14 @@ class ProjectedMotionPolicy {
   int get hashCode => Object.hash(duration, curve, overrideProjectorMotion);
 }
 
+/// Function that adapts a [SurfaceProjection] for a specific [PlatformTarget] and slot.
 typedef PlatformProjectionAdapter = SurfaceProjection Function(
   SurfaceProjection projection,
   PlatformTarget target,
   ProjectedSlot<ProjectedStateInterface> slot,
 );
 
+/// Built-in [PlatformProjectionAdapter] implementations for touch and desktop ergonomics.
 abstract final class ProjectedPlatformAdapters {
   static SurfaceProjection standard(
     SurfaceProjection projection,
@@ -79,10 +82,12 @@ abstract final class ProjectedPlatformAdapters {
 }
 
 @immutable
+/// Base class for typed extension objects attached to a [ProjectedThemePack].
 abstract class ProjectedPackExtension {
   const ProjectedPackExtension();
 }
 
+/// Thrown when a required [ProjectedSlot] is absent from a [ProjectedThemePack].
 class ProjectedMissingSlotError extends StateError {
   final String packId;
   final ProjectedSlot<ProjectedStateInterface> slot;
@@ -93,4 +98,27 @@ class ProjectedMissingSlotError extends StateError {
         '(${slot.stateType}), and no fallback pack defines it. '
         'Register "${slot.name}" via registerSlots or provide a fallback pack.',
       );
+}
+
+/// Optional metadata, motion, platform adapter, extensions, and fallback
+/// settings for [ProjectedThemePack.define] and `customize`.
+@immutable
+class ProjectedPackOptions {
+  final String? displayName;
+  final ProjectedMotionPolicy? motion;
+  final PlatformProjectionAdapter? platformAdapter;
+  final bool clearPlatformAdapter;
+  final Iterable<ProjectedPackExtension>? extensions;
+  final Object? fallback;
+  final bool clearFallback;
+
+  const ProjectedPackOptions({
+    this.displayName,
+    this.motion,
+    this.platformAdapter,
+    this.clearPlatformAdapter = false,
+    this.extensions,
+    this.fallback,
+    this.clearFallback = false,
+  });
 }

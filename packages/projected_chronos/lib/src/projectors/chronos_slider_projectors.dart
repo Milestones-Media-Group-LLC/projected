@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 
 import '../tokens/chronos_tokens.dart';
 
+/// Projects the filled active track of a [ChronosSlider].
 SurfaceProjection projectChronosSliderActiveTrack(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -24,6 +25,7 @@ SurfaceProjection projectChronosSliderActiveTrack(
   );
 }
 
+/// Projects the unfilled inactive track of a [ChronosSlider].
 SurfaceProjection projectChronosSliderInactiveTrack(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -45,6 +47,7 @@ SurfaceProjection projectChronosSliderInactiveTrack(
   );
 }
 
+/// Projects the draggable thumb of a [ChronosSlider].
 SurfaceProjection projectChronosSliderThumb(
   ChronosTokens tokens,
   InteractionPhase phase,

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show TextInputAction;
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:projected/projected.dart';
@@ -16,74 +17,63 @@ class M3TextField extends StatelessWidget {
   final Projector<M3ColorScheme, InteractionPhase> _baseProjector;
   final bool obscureText;
   final bool enabled;
+  final bool readOnly;
+  final int? maxLines;
+  final int? minLines;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final Widget? label;
+  final String? errorText;
+  final Widget? prefix;
+  final Widget? suffix;
   final String? semanticLabel;
 
-  const M3TextField._({
+  const M3TextField.filled({
     super.key,
     this.controller,
     this.focusNode,
     this.placeholder,
     this.onChanged,
     this.onSubmitted,
-    required this._baseProjector,
     this.obscureText = false,
     this.enabled = true,
+    this.readOnly = false,
+    this.maxLines = 1,
+    this.minLines,
+    this.keyboardType,
+    this.textInputAction,
+    this.label,
+    this.errorText,
+    this.prefix,
+    this.suffix,
     this.semanticLabel,
-  });
+  }) : _baseProjector = projectM3FilledTextField;
 
-  factory M3TextField.filled({
-    Key? key,
-    TextEditingController? controller,
-    FocusNode? focusNode,
-    String? placeholder,
-    ValueChanged<String>? onChanged,
-    ValueChanged<String>? onSubmitted,
-    bool obscureText = false,
-    bool enabled = true,
-    String? semanticLabel,
-  }) {
-    return M3TextField._(
-      key: key,
-      controller: controller,
-      focusNode: focusNode,
-      placeholder: placeholder,
-      onChanged: onChanged,
-      onSubmitted: onSubmitted,
-      baseProjector: projectM3FilledTextField,
-      obscureText: obscureText,
-      enabled: enabled,
-      semanticLabel: semanticLabel,
-    );
-  }
-
-  factory M3TextField.outlined({
-    Key? key,
-    TextEditingController? controller,
-    FocusNode? focusNode,
-    String? placeholder,
-    ValueChanged<String>? onChanged,
-    ValueChanged<String>? onSubmitted,
-    bool obscureText = false,
-    bool enabled = true,
-    String? semanticLabel,
-  }) {
-    return M3TextField._(
-      key: key,
-      controller: controller,
-      focusNode: focusNode,
-      placeholder: placeholder,
-      onChanged: onChanged,
-      onSubmitted: onSubmitted,
-      baseProjector: projectM3OutlinedTextField,
-      obscureText: obscureText,
-      enabled: enabled,
-      semanticLabel: semanticLabel,
-    );
-  }
+  const M3TextField.outlined({
+    super.key,
+    this.controller,
+    this.focusNode,
+    this.placeholder,
+    this.onChanged,
+    this.onSubmitted,
+    this.obscureText = false,
+    this.enabled = true,
+    this.readOnly = false,
+    this.maxLines = 1,
+    this.minLines,
+    this.keyboardType,
+    this.textInputAction,
+    this.label,
+    this.errorText,
+    this.prefix,
+    this.suffix,
+    this.semanticLabel,
+  }) : _baseProjector = projectM3OutlinedTextField;
 
   @override
   Widget build(BuildContext context) {
-    final tokens = Theme.of(context).colorScheme.toM3Tokens();
+    final colorScheme = Theme.of(context).colorScheme;
+    final tokens = colorScheme.toM3Tokens();
     final matrix = M3ProjectionMatrix.compute(
       tokens,
       _baseProjector,
@@ -98,6 +88,16 @@ class M3TextField extends StatelessWidget {
       onSubmitted: onSubmitted,
       obscureText: obscureText,
       enabled: enabled,
+      readOnly: readOnly,
+      maxLines: maxLines,
+      minLines: minLines,
+      keyboardType: keyboardType,
+      textInputAction: textInputAction,
+      label: label,
+      errorText: errorText,
+      errorStyle: TextStyle(color: colorScheme.error, fontSize: 12),
+      prefix: prefix,
+      suffix: suffix,
       semanticLabel: semanticLabel,
       surface: (state) => matrix.project(tokens, state),
       cursorColor: tokens.primary,

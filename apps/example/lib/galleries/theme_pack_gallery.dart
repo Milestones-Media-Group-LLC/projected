@@ -63,7 +63,9 @@ class _ThemePackGalleryState extends State<ThemePackGallery> {
       case _PackChoice.customFork:
         return chronosThemePackPreset(ChronosTheme.tokyoNight).customize(
           id: 'example.user_fork.amber_ops',
-          displayName: 'User Fork (Tokyo Night + Amber Primary)',
+          options: const ProjectedPackOptions(
+            displayName: 'User Fork (Tokyo Night + Amber Primary)',
+          ),
           registerSlots: (ProjectedSlotRegistry<ChronosTokens> slots) {
             slots.register<InteractionPhase>(
               ProjectedSlots.buttonPrimary,

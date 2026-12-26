@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/widgets.dart';
 
 /// Lighting and operational presets tailored for athletic environments in RIVET
@@ -243,114 +244,39 @@ final class StadiumTokens {
     String? name,
   }) {
     final Color effectiveSecondary = secondary ?? this.secondary;
-    return copyWith(
+    return StadiumTokens(
       name: name ?? this.name,
+      preset: preset,
+      canvas: canvas,
+      surface: surface,
+      surfaceElevated: surfaceElevated,
+      surfacePressed: surfacePressed,
+      borderSubtle: borderSubtle,
+      borderStrong: primary,
+      borderWidth: borderWidth,
+      radius: radius,
+      foreground: foreground,
+      foregroundMuted: foregroundMuted,
       primary: primary,
       onPrimary: contrastForegroundFor(primary),
       secondary: effectiveSecondary,
       onSecondary: contrastForegroundFor(effectiveSecondary),
-      borderStrong: primary,
+      info: info,
+      success: success,
+      warning: warning,
+      danger: danger,
+      offense: offense,
+      onOffense: onOffense,
+      defense: defense,
+      onDefense: onDefense,
+      kicking: kicking,
+      onKicking: onKicking,
+      returnUnit: returnUnit,
+      onReturnUnit: onReturnUnit,
     );
   }
 
-  StadiumTokens copyWith({
-    String? name,
-    StadiumPreset? preset,
-    Color? canvas,
-    Color? surface,
-    Color? surfaceElevated,
-    Color? surfacePressed,
-    Color? borderSubtle,
-    Color? borderStrong,
-    double? borderWidth,
-    double? radius,
-    Color? foreground,
-    Color? foregroundMuted,
-    Color? primary,
-    Color? onPrimary,
-    Color? secondary,
-    Color? onSecondary,
-    Color? info,
-    Color? success,
-    Color? warning,
-    Color? danger,
-    Color? offense,
-    Color? onOffense,
-    Color? defense,
-    Color? onDefense,
-    Color? kicking,
-    Color? onKicking,
-    Color? returnUnit,
-    Color? onReturnUnit,
-  }) {
-    return StadiumTokens(
-      name: name ?? this.name,
-      preset: preset ?? this.preset,
-      canvas: canvas ?? this.canvas,
-      surface: surface ?? this.surface,
-      surfaceElevated: surfaceElevated ?? this.surfaceElevated,
-      surfacePressed: surfacePressed ?? this.surfacePressed,
-      borderSubtle: borderSubtle ?? this.borderSubtle,
-      borderStrong: borderStrong ?? this.borderStrong,
-      borderWidth: borderWidth ?? this.borderWidth,
-      radius: radius ?? this.radius,
-      foreground: foreground ?? this.foreground,
-      foregroundMuted: foregroundMuted ?? this.foregroundMuted,
-      primary: primary ?? this.primary,
-      onPrimary: onPrimary ?? this.onPrimary,
-      secondary: secondary ?? this.secondary,
-      onSecondary: onSecondary ?? this.onSecondary,
-      info: info ?? this.info,
-      success: success ?? this.success,
-      warning: warning ?? this.warning,
-      danger: danger ?? this.danger,
-      offense: offense ?? this.offense,
-      onOffense: onOffense ?? this.onOffense,
-      defense: defense ?? this.defense,
-      onDefense: onDefense ?? this.onDefense,
-      kicking: kicking ?? this.kicking,
-      onKicking: onKicking ?? this.onKicking,
-      returnUnit: returnUnit ?? this.returnUnit,
-      onReturnUnit: onReturnUnit ?? this.onReturnUnit,
-    );
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is StadiumTokens &&
-        other.name == name &&
-        other.preset == preset &&
-        other.canvas == canvas &&
-        other.surface == surface &&
-        other.surfaceElevated == surfaceElevated &&
-        other.surfacePressed == surfacePressed &&
-        other.borderSubtle == borderSubtle &&
-        other.borderStrong == borderStrong &&
-        other.borderWidth == borderWidth &&
-        other.radius == radius &&
-        other.foreground == foreground &&
-        other.foregroundMuted == foregroundMuted &&
-        other.primary == primary &&
-        other.onPrimary == onPrimary &&
-        other.secondary == secondary &&
-        other.onSecondary == onSecondary &&
-        other.info == info &&
-        other.success == success &&
-        other.warning == warning &&
-        other.danger == danger &&
-        other.offense == offense &&
-        other.onOffense == onOffense &&
-        other.defense == defense &&
-        other.onDefense == onDefense &&
-        other.kicking == kicking &&
-        other.onKicking == onKicking &&
-        other.returnUnit == returnUnit &&
-        other.onReturnUnit == onReturnUnit;
-  }
-
-  @override
-  int get hashCode => Object.hashAll(<Object?>[
+  List<Object?> get _props => <Object?>[
     name,
     preset,
     canvas,
@@ -379,5 +305,14 @@ final class StadiumTokens {
     onKicking,
     returnUnit,
     onReturnUnit,
-  ]);
+  ];
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is StadiumTokens && listEquals(_props, other._props);
+  }
+
+  @override
+  int get hashCode => Object.hashAll(_props);
 }

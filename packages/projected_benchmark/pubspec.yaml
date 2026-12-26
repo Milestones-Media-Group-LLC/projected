@@ -1,0 +1,32 @@
+name: projected_benchmark
+description: Reusable benchmarking harness and UI/X performance testbed for projected theme packs and Flutter apps.
+version: 0.1.0
+publish_to: none
+repository: https://github.com/Milestones-Media-Group-LLC/projected
+issue_tracker: https://github.com/Milestones-Media-Group-LLC/projected/issues
+topics:
+  - benchmark
+  - performance
+  - testing
+  - ui
+  - design-system
+resolution: workspace
+
+environment:
+  sdk: "^3.14.0"
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  projected: ^0.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  material_ui: ^1.13.0
+  projected_chronos: ^0.1.0
+  projected_cupertino: ^0.1.0
+  projected_m3: ^0.1.0
+  projected_stadium: ^0.1.0

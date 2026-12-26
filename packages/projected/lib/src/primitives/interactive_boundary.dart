@@ -4,9 +4,11 @@ import '../contracts/projected_state_interface.dart';
 import '../contracts/projected_intent_interface.dart';
 import '../intents/standard_intents.dart';
 
+/// Callback invoked when an [InteractiveBoundary] dispatches a user intent.
 typedef IntentDispatcher<TIntent extends ProjectedIntentInterface> =
     void Function(TIntent intent);
 
+/// Generic headless interaction boundary managing focus, hover, press, semantics, and minimum tap targets.
 class InteractiveBoundary<
   TState extends ProjectedStateInterface,
   TIntent extends ProjectedIntentInterface
@@ -182,6 +184,7 @@ class _MinTapTarget extends StatelessWidget {
   }
 }
 
+/// Rebuilds [builder] whenever the supplied [WidgetStatesController] notifies listeners.
 class WidgetStatesControllerListener extends StatefulWidget {
   final WidgetStatesController? statesController;
   final Widget Function(BuildContext context, WidgetStatesController controller)

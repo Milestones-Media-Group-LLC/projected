@@ -6,6 +6,7 @@ import '../projectors/chronos_button_projector.dart';
 import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Compact icon-only action button projected from [ChronosTokens].
 class ChronosIconButton extends StatelessWidget {
   final Widget icon;
   final VoidCallback? onPressed;

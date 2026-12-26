@@ -4,6 +4,7 @@ import 'package:projected/projected.dart';
 import '../projectors/chronos_overlay_projectors.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Centered tactical dialog surface projected from [ChronosTokens].
 class ChronosModal extends StatelessWidget {
   final Widget? title;
   final Widget content;
@@ -45,6 +46,7 @@ class ChronosModal extends StatelessWidget {
   }
 }
 
+/// Edge-anchored inspection drawer projected from [ChronosTokens].
 class ChronosSideSheet extends StatelessWidget {
   final Widget? title;
   final Widget child;
@@ -90,6 +92,7 @@ class ChronosSideSheet extends StatelessWidget {
   }
 }
 
+/// Bottom-anchored action or telemetry sheet projected from [ChronosTokens].
 class ChronosBottomSheet extends StatelessWidget {
   final Widget? title;
   final Widget child;
@@ -139,6 +142,7 @@ class ChronosBottomSheet extends StatelessWidget {
   }
 }
 
+/// Displays a [ChronosModal] overlay route using pure Flutter widgets.
 Future<T?> showChronosModal<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -151,6 +155,7 @@ Future<T?> showChronosModal<T>({
   );
 }
 
+/// Displays a [ChronosSideSheet] overlay route anchored to the viewport edge.
 Future<T?> showChronosSideSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -165,6 +170,7 @@ Future<T?> showChronosSideSheet<T>({
   );
 }
 
+/// Displays a [ChronosBottomSheet] overlay route anchored to the viewport bottom.
 Future<T?> showChronosBottomSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
