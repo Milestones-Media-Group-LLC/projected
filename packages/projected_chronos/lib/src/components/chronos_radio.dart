@@ -6,6 +6,7 @@ import '../projectors/chronos_radio_projectors.dart';
 import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Single-choice radio control projected from [ChronosTokens].
 class ChronosRadio<T> extends StatelessWidget {
   final T value;
   final T? groupValue;

@@ -949,5 +949,67 @@ void main() {
         }
       },
     );
+
+    testWidgets(
+      'ProjectedTextField and ProjectedSlider resolve slots from ProjectedThemePackScope',
+      (WidgetTester tester) async {
+        final TypedProjectedThemePack<_PackATokens> packWithFieldAndSlider =
+            _buildPackA().customize(
+              registerSlots: (ProjectedSlotRegistry<_PackATokens> slots) {
+                slots
+                  ..register<InteractionPhase>(
+                    ProjectedSlots.textField,
+                    _projectAButtonSecondary,
+                  )
+                  ..register<InteractionPhase>(
+                    ProjectedSlots.sliderActiveTrack,
+                    _projectAButton,
+                  )
+                  ..register<InteractionPhase>(
+                    ProjectedSlots.sliderInactiveTrack,
+                    _projectAButtonSecondary,
+                  )
+                  ..register<InteractionPhase>(
+                    ProjectedSlots.sliderThumb,
+                    _projectAButton,
+                  );
+              },
+            );
+
+        double sliderValue = 0.4;
+        String latestText = '';
+        await tester.pumpWidget(
+          _wrapTree(
+            packWithFieldAndSlider,
+            StatefulBuilder(
+              builder: (BuildContext context, StateSetter setState) {
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    ProjectedTextField(
+                      placeholder: 'Search pack',
+                      onChanged: (String v) => latestText = v,
+                    ),
+                    ProjectedSlider(
+                      value: sliderValue,
+                      semanticLabel: 'Gain',
+                      onChanged: (double v) => setState(() => sliderValue = v),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        );
+
+        await tester.enterText(find.byType(EditableText), 'alpha');
+        await tester.pump();
+        expect(latestText, 'alpha');
+
+        await tester.tap(find.byType(ProjectedSlider));
+        await tester.pump();
+        expect(sliderValue, closeTo(0.5, 0.1));
+      },
+    );
   });
 }

@@ -5,6 +5,7 @@ import '../tokens/chronos_tokens.dart';
 import 'chronos_scaffold.dart';
 import 'lcars_elbow_painter.dart';
 
+/// LCARS-inspired structural shell combining an elbow header, navigation rail, and viewport body.
 class LcarsScaffold extends StatelessWidget {
   final String telemetryHeader;
   final String? stardate;

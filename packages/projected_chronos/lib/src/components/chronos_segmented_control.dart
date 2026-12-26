@@ -7,6 +7,7 @@ import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 
 @immutable
+/// Option descriptor for a single item inside [ChronosSegmentedControl].
 class ChronosSegment<T> {
   final T value;
   final Widget label;
@@ -21,6 +22,7 @@ class ChronosSegment<T> {
   });
 }
 
+/// Multi-option segmented mode selector projected from [ChronosTokens].
 class ChronosSegmentedControl<T> extends StatelessWidget {
   final List<ChronosSegment<T>> segments;
   final T selected;

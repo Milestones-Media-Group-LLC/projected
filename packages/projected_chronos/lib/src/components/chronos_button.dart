@@ -6,6 +6,7 @@ import '../projectors/chronos_button_projector.dart';
 import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Tactical telemetry action button with bracketed geometry and filled, outlined, ghost, and danger variants.
 class ChronosButton extends StatelessWidget {
   final Widget child;
   final Widget? icon;

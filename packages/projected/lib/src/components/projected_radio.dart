@@ -10,6 +10,7 @@ import '../primitives/projected_surface.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
 
+/// Pack-agnostic single-choice radio control resolved from [ProjectedThemePackScope].
 class ProjectedRadio<T> extends StatelessWidget {
   final T value;
   final T? groupValue;

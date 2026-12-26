@@ -4,6 +4,7 @@ import 'package:projected/projected.dart';
 import '../shapes/chronos_bracket_border.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Projects a [ChronosModal] container surface.
 SurfaceProjection projectChronosModal(
   ChronosTokens tokens,
   InteractionPhase phase,
@@ -25,6 +26,7 @@ SurfaceProjection projectChronosModal(
   );
 }
 
+/// Projects a [ChronosSideSheet] container surface.
 SurfaceProjection projectChronosSideSheet(
   ChronosTokens tokens,
   InteractionPhase phase, {
@@ -48,6 +50,7 @@ SurfaceProjection projectChronosSideSheet(
   );
 }
 
+/// Projects a [ChronosBottomSheet] container surface.
 SurfaceProjection projectChronosBottomSheet(
   ChronosTokens tokens,
   InteractionPhase phase,

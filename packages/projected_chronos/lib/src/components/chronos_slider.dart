@@ -6,6 +6,7 @@ import '../projectors/chronos_slider_projectors.dart';
 import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// Continuous value slider projected from [ChronosTokens].
 class ChronosSlider extends StatelessWidget {
   final double value;
   final ValueChanged<double>? onChanged;

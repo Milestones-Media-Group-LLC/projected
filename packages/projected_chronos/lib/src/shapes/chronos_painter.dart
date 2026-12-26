@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+/// Low-level [CustomPainter] for Chronos chamfered frames and corner reticles.
 class ChronosPainter extends CustomPainter {
   final Color backgroundColor;
   final Color borderColor;

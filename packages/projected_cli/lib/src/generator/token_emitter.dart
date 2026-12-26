@@ -3,6 +3,7 @@ import 'package:dart_style/dart_style.dart';
 
 import 'token_parser.dart';
 
+/// Emits formatted Dart token constants from [TokenMetadata].
 class TokenEmitter {
   String emit(TokenMetadata tokens) {
     final library = Library(

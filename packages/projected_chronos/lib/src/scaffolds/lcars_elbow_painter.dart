@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../tokens/chronos_tokens.dart';
 
+/// Custom painter rendering the sweeping LCARS elbow joint connecting header and navigation rail.
 class LcarsElbowPainter extends CustomPainter {
   final ChronosTokens tokens;
   final double railWidth;

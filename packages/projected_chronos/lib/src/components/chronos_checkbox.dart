@@ -6,6 +6,7 @@ import '../projectors/chronos_checkbox_projectors.dart';
 import '../theme/chronos_theme_scope.dart';
 import '../tokens/chronos_tokens.dart';
 
+/// High-contrast telemetry checkbox projected from [ChronosTokens].
 class ChronosCheckbox extends StatelessWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;

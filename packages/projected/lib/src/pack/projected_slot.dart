@@ -4,6 +4,7 @@ import '../contracts/projected_state_interface.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
 
+/// Semantic status tone states for badges and alerts.
 enum ProjectedTone implements ProjectedStateInterface {
   neutral('neutral'),
   accent('accent'),
@@ -22,6 +23,7 @@ enum ProjectedTone implements ProjectedStateInterface {
 }
 
 @immutable
+/// Typed identifier for a surface projection slot registered in a [ProjectedThemePack].
 class ProjectedSlot<TState extends ProjectedStateInterface> {
   final String name;
   final Iterable<TState>? defaultStates;
@@ -46,6 +48,7 @@ class ProjectedSlot<TState extends ProjectedStateInterface> {
 }
 
 @immutable
+/// Typed identifier for a custom widget chrome/part builder registered in a [ProjectedThemePack].
 class ProjectedPartSlot<TData> {
   final String name;
 
@@ -69,6 +72,7 @@ class ProjectedPartSlot<TData> {
 }
 
 @immutable
+/// Payload passed to [ProjectedParts.surfaceChrome] builders.
 class ProjectedSurfaceChromeData {
   final ProjectedSlot<ProjectedStateInterface> slot;
   final SurfaceProjection projection;
@@ -84,6 +88,7 @@ class ProjectedSurfaceChromeData {
 }
 
 @immutable
+/// Payload passed to [ProjectedParts.checkboxIndicator] builders.
 class ProjectedCheckboxIndicatorData {
   final bool selected;
   final InteractionPhase phase;
@@ -97,6 +102,7 @@ class ProjectedCheckboxIndicatorData {
 }
 
 @immutable
+/// Payload passed to [ProjectedParts.radioIndicator] builders.
 class ProjectedRadioIndicatorData {
   final bool selected;
   final InteractionPhase phase;
@@ -114,6 +120,7 @@ class ProjectedRadioIndicatorData {
 }
 
 @immutable
+/// Payload passed to [ProjectedParts.switchLayout] builders.
 class ProjectedSwitchLayoutData {
   final bool selected;
   final InteractionPhase phase;
@@ -133,6 +140,7 @@ class ProjectedSwitchLayoutData {
 }
 
 @immutable
+/// Payload passed to [ProjectedParts.panelFrame] builders.
 class ProjectedPanelFrameData {
   final Widget? title;
   final Widget? trailing;
@@ -149,6 +157,7 @@ class ProjectedPanelFrameData {
   });
 }
 
+/// Standard semantic [ProjectedSlot] constants shared by all pack-agnostic widgets.
 abstract final class ProjectedSlots {
   static const ProjectedSlot<InteractionPhase> buttonPrimary =
       ProjectedSlot<InteractionPhase>(
@@ -319,6 +328,7 @@ abstract final class ProjectedSlots {
       );
 }
 
+/// Standard [ProjectedPartSlot] constants for custom chrome, indicators, and frames.
 abstract final class ProjectedParts {
   static const ProjectedPartSlot<ProjectedSurfaceChromeData> surfaceChrome =
       ProjectedPartSlot<ProjectedSurfaceChromeData>(

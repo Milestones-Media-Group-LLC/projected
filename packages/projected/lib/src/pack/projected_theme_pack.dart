@@ -11,12 +11,14 @@ import 'projected_slot.dart';
 
 part 'projected_theme_pack_entries.dart';
 
+/// Builder callback producing custom widget chrome for a [ProjectedPartSlot].
 typedef ProjectedPartBuilder<TTokens, TData> = Widget Function(
   BuildContext context,
   TTokens tokens,
   TData data,
 );
 
+/// Mutable builder registry used inside [ProjectedThemePack.define] to bind slots.
 class ProjectedSlotRegistry<TTokens> {
   final Map<ProjectedSlot<ProjectedStateInterface>, _SlotEntry<TTokens>>
   _entries;
@@ -48,6 +50,7 @@ class ProjectedSlotRegistry<TTokens> {
   }
 }
 
+/// Mutable builder registry used inside [ProjectedThemePack.define] to bind custom parts.
 class ProjectedPartRegistry<TTokens> {
   final Map<ProjectedPartSlot<Object?>, _PartEntry<TTokens>> _entries;
 
@@ -75,6 +78,7 @@ class ProjectedPartRegistry<TTokens> {
 }
 
 @immutable
+/// Cached, type-safe resolver for a single [ProjectedSlot] within a [ProjectedThemePack].
 class ProjectedSlotResolver<TState extends ProjectedStateInterface> {
   final SurfaceProjection Function(TState state) _project;
 
@@ -86,6 +90,7 @@ class ProjectedSlotResolver<TState extends ProjectedStateInterface> {
 }
 
 @immutable
+/// Runtime-swappable visual grammar bundling tokens, slot projectors, parts, motion, and platform adaptation.
 abstract class ProjectedThemePack {
   const ProjectedThemePack();
 
@@ -186,6 +191,7 @@ abstract class ProjectedThemePack {
 }
 
 @immutable
+/// Concrete [ProjectedThemePack] parameterized by its strongly typed [TTokens] model.
 class TypedProjectedThemePack<TTokens extends Object>
     extends ProjectedThemePack {
   @override

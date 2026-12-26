@@ -12,6 +12,7 @@ import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
 
 @immutable
+/// Option descriptor for a single segment inside [ProjectedSegmentedControl].
 class ProjectedSegment<T> {
   final T value;
   final Widget label;
@@ -26,6 +27,7 @@ class ProjectedSegment<T> {
   });
 }
 
+/// Pack-agnostic segmented option selector resolved from [ProjectedThemePackScope].
 class ProjectedSegmentedControl<T> extends StatelessWidget {
   final List<ProjectedSegment<T>> segments;
   final T selected;

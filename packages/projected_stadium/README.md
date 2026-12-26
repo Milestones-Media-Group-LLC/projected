@@ -1,6 +1,6 @@
 # projected_stadium
 
-Sports-focused high-contrast state-projected theme pack for RIVET and DNA OS, built on [`projected`](../projected).
+Sports-focused high-contrast state-projected theme pack for RIVET and DNA OS, built on [`projected`](https://pub.dev/packages/projected).
 
 ## Features
 

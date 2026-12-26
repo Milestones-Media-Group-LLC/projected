@@ -1,5 +1,7 @@
 part of 'projector_pipeline.dart';
 
+/// Value-equatable [ProjectorModifier] that compacts surface [padding] and
+/// [fontSize].
 @immutable
 class DenseModifier extends ProjectorModifier {
   final EdgeInsetsGeometry? padding;
@@ -39,6 +41,7 @@ class DenseModifier extends ProjectorModifier {
 }
 
 @immutable
+/// Value-equatable [ProjectorModifier] that applies destructive accent tinting.
 class DangerModifier extends ProjectorModifier {
   final Color customDangerColor;
   final Color onDangerColor;
@@ -78,6 +81,7 @@ class DangerModifier extends ProjectorModifier {
 }
 
 @immutable
+/// Value-equatable [ProjectorModifier] that overrides decoration corner radius.
 class RadiusModifier extends ProjectorModifier {
   final double radius;
 
@@ -123,6 +127,7 @@ class RadiusModifier extends ProjectorModifier {
 }
 
 @immutable
+/// Value-equatable [ProjectorModifier] that scales a surface while pressed.
 class PressedScaleModifier extends ProjectorModifier {
   final double pressedScale;
 
@@ -189,6 +194,7 @@ class PlatformPaddingConfig {
 }
 
 @immutable
+/// Value-equatable [ProjectorModifier] that adapts padding for a [PlatformTarget].
 class PlatformModifier extends ProjectorModifier {
   final PlatformTarget target;
   final PlatformPaddingConfig config;

@@ -5,6 +5,7 @@ import 'platform_capabilities.dart';
 import 'projected_platform_scope.dart';
 
 @immutable
+/// Sealed descriptor of platform family, input modality, and [WindowClass] ergonomics.
 sealed class PlatformTarget {
   final InputModality input;
   final WindowClass windowClass;
@@ -95,6 +96,7 @@ sealed class PlatformTarget {
       '$runtimeType(input: $input, windowClass: $windowClass, textScaleFactor: $textScaleFactor)';
 }
 
+/// [PlatformTarget] representing iOS, iPadOS, or macOS.
 final class AppleTarget extends PlatformTarget {
   const AppleTarget({
     required super.input,
@@ -103,6 +105,7 @@ final class AppleTarget extends PlatformTarget {
   });
 }
 
+/// [PlatformTarget] representing Android handsets, tablets, and desktops.
 final class AndroidTarget extends PlatformTarget {
   const AndroidTarget({
     required super.input,
@@ -111,6 +114,7 @@ final class AndroidTarget extends PlatformTarget {
   });
 }
 
+/// [PlatformTarget] representing Windows desktop and touch devices.
 final class WindowsTarget extends PlatformTarget {
   const WindowsTarget({
     required super.input,
@@ -119,6 +123,7 @@ final class WindowsTarget extends PlatformTarget {
   });
 }
 
+/// [PlatformTarget] representing Linux desktop environments.
 final class LinuxTarget extends PlatformTarget {
   const LinuxTarget({
     required super.input,
@@ -127,6 +132,7 @@ final class LinuxTarget extends PlatformTarget {
   });
 }
 
+/// [PlatformTarget] representing Flutter Web runtimes.
 final class WebTarget extends PlatformTarget {
   const WebTarget({
     required super.input,

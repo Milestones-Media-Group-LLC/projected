@@ -10,6 +10,7 @@ import '../primitives/projected_surface.dart';
 import '../projections/surface_projection.dart';
 import '../state/standard_interaction_phase.dart';
 
+/// Pack-agnostic interactive button resolved from [ProjectedThemePackScope].
 class ProjectedButton extends StatelessWidget {
   final Widget child;
   final Widget? icon;
