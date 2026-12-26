@@ -15,110 +15,50 @@ class M3Button extends StatelessWidget {
   final InteractionPhase? explicitState;
   final String? semanticLabel;
 
-  const M3Button._({
+  const M3Button.filled({
     super.key,
     required this.child,
     this.icon,
     this.onPressed,
-    required this._baseProjector,
     this.explicitState,
     this.semanticLabel,
-  });
+  }) : _baseProjector = projectM3Filled;
 
-  factory M3Button.filled({
-    Key? key,
-    required Widget child,
-    Widget? icon,
-    VoidCallback? onPressed,
-    InteractionPhase? explicitState,
-    String? semanticLabel,
-  }) {
-    return M3Button._(
-      key: key,
-      icon: icon,
-      onPressed: onPressed,
-      baseProjector: projectM3Filled,
-      explicitState: explicitState,
-      semanticLabel: semanticLabel,
-      child: child,
-    );
-  }
+  const M3Button.tonal({
+    super.key,
+    required this.child,
+    this.icon,
+    this.onPressed,
+    this.explicitState,
+    this.semanticLabel,
+  }) : _baseProjector = projectM3Tonal;
 
-  factory M3Button.tonal({
-    Key? key,
-    required Widget child,
-    Widget? icon,
-    VoidCallback? onPressed,
-    InteractionPhase? explicitState,
-    String? semanticLabel,
-  }) {
-    return M3Button._(
-      key: key,
-      icon: icon,
-      onPressed: onPressed,
-      baseProjector: projectM3Tonal,
-      explicitState: explicitState,
-      semanticLabel: semanticLabel,
-      child: child,
-    );
-  }
+  const M3Button.outlined({
+    super.key,
+    required this.child,
+    this.icon,
+    this.onPressed,
+    this.explicitState,
+    this.semanticLabel,
+  }) : _baseProjector = projectM3Outlined;
 
-  factory M3Button.outlined({
-    Key? key,
-    required Widget child,
-    Widget? icon,
-    VoidCallback? onPressed,
-    InteractionPhase? explicitState,
-    String? semanticLabel,
-  }) {
-    return M3Button._(
-      key: key,
-      icon: icon,
-      onPressed: onPressed,
-      baseProjector: projectM3Outlined,
-      explicitState: explicitState,
-      semanticLabel: semanticLabel,
-      child: child,
-    );
-  }
+  const M3Button.elevated({
+    super.key,
+    required this.child,
+    this.icon,
+    this.onPressed,
+    this.explicitState,
+    this.semanticLabel,
+  }) : _baseProjector = projectM3Elevated;
 
-  factory M3Button.elevated({
-    Key? key,
-    required Widget child,
-    Widget? icon,
-    VoidCallback? onPressed,
-    InteractionPhase? explicitState,
-    String? semanticLabel,
-  }) {
-    return M3Button._(
-      key: key,
-      icon: icon,
-      onPressed: onPressed,
-      baseProjector: projectM3Elevated,
-      explicitState: explicitState,
-      semanticLabel: semanticLabel,
-      child: child,
-    );
-  }
-
-  factory M3Button.text({
-    Key? key,
-    required Widget child,
-    Widget? icon,
-    VoidCallback? onPressed,
-    InteractionPhase? explicitState,
-    String? semanticLabel,
-  }) {
-    return M3Button._(
-      key: key,
-      icon: icon,
-      onPressed: onPressed,
-      baseProjector: projectM3Text,
-      explicitState: explicitState,
-      semanticLabel: semanticLabel,
-      child: child,
-    );
-  }
+  const M3Button.text({
+    super.key,
+    required this.child,
+    this.icon,
+    this.onPressed,
+    this.explicitState,
+    this.semanticLabel,
+  }) : _baseProjector = projectM3Text;
 
   @override
   Widget build(BuildContext context) {

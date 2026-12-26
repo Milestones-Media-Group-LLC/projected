@@ -217,5 +217,44 @@ void main() {
         semantics.dispose();
       },
     );
+
+    testWidgets(
+      'supports readOnly, multiline, label, errorText, prefix, and suffix',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          _wrapTextField(
+            const ProjectedTextField(
+              readOnly: true,
+              maxLines: 3,
+              minLines: 2,
+              keyboardType: TextInputType.multiline,
+              textInputAction: TextInputAction.newline,
+              label: Text('Call Sign'),
+              errorText: 'Required field',
+              prefix: Text('@'),
+              suffix: Text('OK'),
+              placeholder: 'Enter handle',
+              surface: _textFieldProjection,
+              cursorColor: Color(0xFF0000FF),
+              backgroundCursorColor: Color(0xFFFFFFFF),
+            ),
+          ),
+        );
+
+        expect(find.text('Call Sign'), findsOneWidget);
+        expect(find.text('Required field'), findsOneWidget);
+        expect(find.text('@'), findsOneWidget);
+        expect(find.text('OK'), findsOneWidget);
+
+        final EditableText editable = tester.widget<EditableText>(
+          find.byType(EditableText),
+        );
+        expect(editable.readOnly, isTrue);
+        expect(editable.maxLines, 3);
+        expect(editable.minLines, 2);
+        expect(editable.keyboardType, TextInputType.multiline);
+        expect(editable.textInputAction, TextInputAction.newline);
+      },
+    );
   });
 }

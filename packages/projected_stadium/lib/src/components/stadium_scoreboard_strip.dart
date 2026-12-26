@@ -38,115 +38,92 @@ class StadiumScoreboardStrip extends StatelessWidget {
     this.pack,
   });
 
-  @override
-  Widget build(BuildContext context) {
-    final ProjectedThemePack activePack = resolveStadiumPackForSlot(
-      context,
-      pack: pack,
-      requiredSlot: StadiumSlots.scoreboard,
+  Widget _buildTeamsStrip(
+    StadiumTokens tokens,
+    Color fg,
+    TextStyle tabularStyle,
+  ) {
+    return ExcludeSemantics(
+      child: Wrap(
+        spacing: 8.0,
+        runSpacing: 4.0,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: <Widget>[
+          _TeamScoreCell(
+            team: awayTeam,
+            score: awayScore,
+            stripeColor: awayColor ?? tokens.secondary,
+            foreground: fg,
+            scoreStyle: tabularStyle.copyWith(fontSize: 16.0),
+          ),
+          Text(
+            '@',
+            style: TextStyle(
+              color: tokens.foregroundMuted,
+              fontSize: 12.0,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          _TeamScoreCell(
+            team: homeTeam,
+            score: homeScore,
+            stripeColor: homeColor ?? tokens.primary,
+            foreground: fg,
+            scoreStyle: tabularStyle.copyWith(fontSize: 16.0),
+          ),
+        ],
+      ),
     );
-    final StadiumTokens tokens = resolveStadiumTokens(
-      context,
-      pack: activePack,
-    );
-    final StadiumPackExtension ext = resolveStadiumExtension(
-      context,
-      pack: activePack,
-    );
-    final SurfaceProjection projection = activePack.project<InteractionPhase>(
-      StadiumSlots.scoreboard,
-      InteractionPhase.idle,
-      platformTarget: ProjectedPlatformScope.maybeOf(context),
-    );
+  }
 
-    final Color effectiveAwayColor = awayColor ?? tokens.secondary;
-    final Color effectiveHomeColor = homeColor ?? tokens.primary;
-    final Color fg = projection.contentColor ?? tokens.foreground;
-    final TextStyle tabularStyle = ext.tabularClockStyle.copyWith(color: fg);
+  Widget _buildClockCluster(StadiumTokens tokens, TextStyle tabularStyle) {
+    return ExcludeSemantics(
+      child: Wrap(
+        spacing: 8.0,
+        runSpacing: 4.0,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: <Widget>[
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 7.0, vertical: 2.0),
+            decoration: BoxDecoration(
+              color: tokens.surface,
+              borderRadius: BorderRadius.circular(4.0),
+              border: Border.all(color: tokens.borderSubtle),
+            ),
+            child: Text(
+              period,
+              style: TextStyle(
+                color: tokens.secondary,
+                fontSize: 11.0,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.8,
+              ),
+            ),
+          ),
+          Text(clock, style: tabularStyle.copyWith(fontSize: 16.0)),
+          if (downAndDistance != null)
+            Text(
+              downAndDistance!,
+              style: TextStyle(
+                color: tokens.foregroundMuted,
+                fontSize: 11.0,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.5,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 
-    final String effectiveSemantics =
-        semanticLabel ??
-        '$awayTeam $awayScore vs $homeTeam $homeScore, $period $clock'
-            '${downAndDistance != null ? ', ${downAndDistance!}' : ''}';
-
-    final Widget content = LayoutBuilder(
+  Widget _buildResponsiveContent(
+    ProjectedThemePack activePack,
+    Widget teamsStrip,
+    Widget clockCluster,
+  ) {
+    return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final bool compact = constraints.maxWidth < 480.0;
-
-        final Widget teamsStrip = ExcludeSemantics(
-          child: Wrap(
-            spacing: 8.0,
-            runSpacing: 4.0,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: <Widget>[
-              _TeamScoreCell(
-                team: awayTeam,
-                score: awayScore,
-                stripeColor: effectiveAwayColor,
-                foreground: fg,
-                scoreStyle: tabularStyle.copyWith(fontSize: 16.0),
-              ),
-              Text(
-                '@',
-                style: TextStyle(
-                  color: tokens.foregroundMuted,
-                  fontSize: 12.0,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              _TeamScoreCell(
-                team: homeTeam,
-                score: homeScore,
-                stripeColor: effectiveHomeColor,
-                foreground: fg,
-                scoreStyle: tabularStyle.copyWith(fontSize: 16.0),
-              ),
-            ],
-          ),
-        );
-
-        final Widget clockCluster = ExcludeSemantics(
-          child: Wrap(
-            spacing: 8.0,
-            runSpacing: 4.0,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: <Widget>[
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 7.0,
-                  vertical: 2.0,
-                ),
-                decoration: BoxDecoration(
-                  color: tokens.surface,
-                  borderRadius: BorderRadius.circular(4.0),
-                  border: Border.all(color: tokens.borderSubtle),
-                ),
-                child: Text(
-                  period,
-                  style: TextStyle(
-                    color: tokens.secondary,
-                    fontSize: 11.0,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.8,
-                  ),
-                ),
-              ),
-              Text(clock, style: tabularStyle.copyWith(fontSize: 16.0)),
-              if (downAndDistance != null)
-                Text(
-                  downAndDistance!,
-                  style: TextStyle(
-                    color: tokens.foregroundMuted,
-                    fontSize: 11.0,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-            ],
-          ),
-        );
-
-        if (compact) {
+        if (constraints.maxWidth < 480.0) {
           return Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -167,7 +144,6 @@ class StadiumScoreboardStrip extends StatelessWidget {
             ],
           );
         }
-
         return Row(
           children: <Widget>[
             Flexible(child: teamsStrip),
@@ -180,6 +156,40 @@ class StadiumScoreboardStrip extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ProjectedThemePack activePack = resolveStadiumPackForSlot(
+      context,
+      pack: pack,
+      requiredSlot: StadiumSlots.scoreboard,
+    );
+    final StadiumTokens tokens = resolveStadiumTokens(
+      context,
+      pack: activePack,
+    );
+    final StadiumPackExtension ext = resolveStadiumExtension(
+      context,
+      pack: activePack,
+    );
+    final SurfaceProjection projection = activePack.project<InteractionPhase>(
+      StadiumSlots.scoreboard,
+      InteractionPhase.idle,
+      platformTarget: ProjectedPlatformScope.maybeOf(context),
+    );
+    final Color fg = projection.contentColor ?? tokens.foreground;
+    final TextStyle tabularStyle = ext.tabularClockStyle.copyWith(color: fg);
+    final String effectiveSemantics =
+        semanticLabel ??
+        '$awayTeam $awayScore vs $homeTeam $homeScore, $period $clock'
+            '${downAndDistance != null ? ', ${downAndDistance!}' : ''}';
+
+    final Widget content = _buildResponsiveContent(
+      activePack,
+      _buildTeamsStrip(tokens, fg, tabularStyle),
+      _buildClockCluster(tokens, tabularStyle),
     );
 
     return Semantics(

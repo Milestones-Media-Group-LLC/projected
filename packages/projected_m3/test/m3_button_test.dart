@@ -72,9 +72,9 @@ void main() {
       (WidgetTester tester) async {
         await tester.pumpWidget(
           buildTestableWidget(
-            M3Button.filled(
+            const M3Button.filled(
               onPressed: null,
-              child: const Text('Disabled Button'),
+              child: Text('Disabled Button'),
             ),
           ),
         );
@@ -168,10 +168,10 @@ void main() {
 
           await tester.pumpWidget(
             buildTestableWidget(
-              M3Button.filled(
+              const M3Button.filled(
                 semanticLabel: 'Locked',
                 onPressed: null,
-                child: const Text('Disabled'),
+                child: Text('Disabled'),
               ),
             ),
           );

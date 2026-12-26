@@ -1,0 +1,10 @@
+# .nfrd.ignore - project-local context and indexing exclusions
+# Rules are additive only: negation ('!') is unsupported, and built-in
+# sensitive files and ignored directories cannot be un-ignored.
+# Use trailing '/' for directory-only rules and leading '**/' for recursive paths.
+*.log
+*.tmp
+*.swp
+.DS_Store
+coverage/
+.scratch/

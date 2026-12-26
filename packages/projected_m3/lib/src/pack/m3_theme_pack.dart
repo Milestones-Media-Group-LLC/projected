@@ -23,14 +23,17 @@ TypedProjectedThemePack<M3ColorScheme> m3ThemePack(
 }) {
   return ProjectedThemePack.define<M3ColorScheme>(
     id: id,
-    displayName: displayName,
     tokens: tokens,
-    motion: motion,
-    platformAdapter: platformAdapter,
-    extensions: extensions,
-    fallback: fallback,
     registerSlots: _registerM3Slots,
     registerParts: _registerM3Parts,
+    options: ProjectedPackOptions(
+      displayName: displayName,
+      motion: motion,
+      platformAdapter: platformAdapter,
+      clearPlatformAdapter: platformAdapter == null,
+      extensions: extensions,
+      fallback: fallback,
+    ),
   );
 }
 

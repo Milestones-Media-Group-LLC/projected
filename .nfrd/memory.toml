@@ -1,0 +1,36 @@
+memory_version = 1
+
+[[entries]]
+id = "projected.barberism-gate"
+kind = "invariant"
+summary = "Keep production Dart modules under 400 code LOC and zero High Barberism findings (BRB-001..BRB-010)"
+status = "verified"
+ruleset_version = "0.3.0"
+
+[entries.anchor]
+source_path = "AGENTS.md"
+symbol_id = "file:AGENTS.md"
+
+[[entries]]
+id = "projected.inv-isolation"
+kind = "invariant"
+summary = "Core projected and pure suites (chronos, stadium) must never import material_ui, cupertino_ui, or cross-import sibling suites"
+command_hint = "dart run tool/lint_invariants.dart"
+status = "verified"
+ruleset_version = "0.3.0"
+
+[entries.anchor]
+source_path = "tool/lint_invariants.dart"
+symbol_id = "file:tool/lint_invariants.dart"
+
+[[entries]]
+id = "projected.verify-gate"
+kind = "workflow"
+summary = "Run dart analyze --fatal-infos, format:check, lint:invariants, and melos test before handoff"
+command_hint = "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants && dart run melos run test"
+status = "verified"
+ruleset_version = "0.3.0"
+
+[entries.anchor]
+source_path = "pubspec.yaml"
+symbol_id = "file:pubspec.yaml"

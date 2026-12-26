@@ -28,14 +28,17 @@ TypedProjectedThemePack<ChronosTokens> chronosThemePack({
 }) {
   return ProjectedThemePack.define<ChronosTokens>(
     id: id ?? 'projected.chronos',
-    displayName: displayName ?? tokens.name,
     tokens: tokens,
-    motion: motion,
-    platformAdapter: platformAdapter,
-    extensions: extensions,
-    fallback: fallback,
     registerSlots: _registerChronosSlots,
     registerParts: _registerChronosParts,
+    options: ProjectedPackOptions(
+      displayName: displayName ?? tokens.name,
+      motion: motion,
+      platformAdapter: platformAdapter,
+      clearPlatformAdapter: platformAdapter == null,
+      extensions: extensions,
+      fallback: fallback,
+    ),
   );
 }
 

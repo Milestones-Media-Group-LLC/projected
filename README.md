@@ -8,16 +8,17 @@ Instead of coupling styling logic to widget trees or global theme inheritance al
 
 | Package | Path | Description |
 | --- | --- | --- |
-| `projected` | [`packages/projected`](packages/projected/pubspec.yaml) | Headless projection engine, `ProjectedStateInterface`, `ProjectedIntentInterface`, `PlatformTarget`, `InteractiveBoundary`, `ProjectedSurface`, and fluent `Projector` decorators |
-| `projected_m3` | [`packages/projected_m3`](packages/projected_m3/pubspec.yaml) | Material 3 projections, `M3ColorScheme`, `M3ProjectionMatrix`, `ColorScheme.toM3Tokens()`, and M3 components |
-| `projected_cupertino` | [`packages/projected_cupertino`](packages/projected_cupertino/pubspec.yaml) | Apple HIG Cupertino projections, `CupertinoTokens`, `CupertinoThemeData.toCupertinoTokens()`, and Cupertino components |
-| `projected_chronos` | [`packages/projected_chronos`](packages/projected_chronos/pubspec.yaml) | High-density telemetry design system (`LCARS`, `Tokyo Night`, `Catppuccin Mocha`, `Solarized Dark`, `Phosphor 84`), bracket borders, `LcarsScaffold`, and Chronos components |
-| `projected_cli` | [`packages/projected_cli`](packages/projected_cli/pubspec.yaml) | Pure-Dart CLI and W3C design token compiler (`init`, `import`, `add`) |
-| `example` | [`apps/example`](apps/example/pubspec.yaml) | Multi-suite gallery showcasing Material 3, Cupertino, and Chronos side-by-side |
+| `projected` | [`packages/projected`](packages/projected/pubspec.yaml) | Headless projection engine, `ProjectedStateInterface`, `ProjectedIntentInterface`, `PlatformTarget` / 5-tier `WindowClass`, `InteractiveBoundary`, `ProjectedSurface`, `ProjectedThemePack`, value-equatable `ComposedProjector`, and pack-agnostic `Projected*` components |
+| `projected_chronos` | [`packages/projected_chronos`](packages/projected_chronos/pubspec.yaml) | Flagship high-density telemetry design system (`LCARS`, `Tokyo Night`, `Catppuccin Mocha`, `Solarized Dark`, `Phosphor 84`), bracket borders, `LcarsScaffold`, and Chronos components |
+| `projected_stadium` | [`packages/projected_stadium`](packages/projected_stadium/pubspec.yaml) | High-contrast sports telemetry theme pack (`Night Stadium`, `Sunlight Sideline`, `Film Room`, `Press Box`, WCAG `withTeamColors`) and broadcast HUD primitives |
+| `projected_m3` | [`packages/projected_m3`](packages/projected_m3/pubspec.yaml) | Material 3 projections, `M3ColorScheme`, `M3ProjectionMatrix`, `m3ThemePack`, `ColorScheme.toM3Tokens()`, and M3 components over `material_ui` |
+| `projected_cupertino` | [`packages/projected_cupertino`](packages/projected_cupertino/pubspec.yaml) | Apple HIG Cupertino projections, `CupertinoTokens`, `cupertinoThemePack`, `CupertinoThemeData.toCupertinoTokens()`, and Cupertino components over `cupertino_ui` |
+| `projected_cli` | [`packages/projected_cli`](packages/projected_cli/pubspec.yaml) | Pure-Dart CLI (`create-pack`, `init`, `import`, `add`) |
+| `example` | [`apps/example`](apps/example/pubspec.yaml) | Multi-suite gallery showcasing Material 3, Cupertino, Chronos, Stadium, Neo-Brutalist, and custom theme packs side-by-side |
 
 ## Quickstart
 
-Prerequisites: Dart `^3.9.0` and Flutter `>=3.41.0` (CI runs Flutter `3.50.x`).
+Prerequisites: Dart `^3.14.0` and Flutter `>=3.50.0`.
 
 ```bash
 dart pub get
@@ -30,10 +31,10 @@ Run the example gallery app:
 flutter run -d chrome --target apps/example/lib/main.dart
 ```
 
-Compile W3C tokens with `projected_cli`:
+Scaffold a custom `ProjectedThemePack` with `projected_cli`:
 
 ```bash
-dart run packages/projected_cli/bin/projected.dart import tokens.json -o lib/tokens
+dart run packages/projected_cli/bin/projected.dart create-pack arcade_ops -o lib/theme_packs
 ```
 
 ## Verification Gates
@@ -50,4 +51,5 @@ If [Task](https://taskfile.dev) is installed, `task check` runs the full local g
 ## CI/CD & Documentation
 
 - Canonical architecture, invariants (`INV-01..INV-08`), knowledge graph, and Kanban board live under [`.context/index.md`](.context/index.md).
+- The `pub.dev` & internal leverage Context Engineering Loop plan lives at [`.context/docs/plans/pub-dev-context-loop-plan.md`](.context/docs/plans/pub-dev-context-loop-plan.md) (backed by `.nfrd/` Barberism + Ponytail gates).
 - Workflows under `.github/workflows/` compose reusable pipelines from [`Milestones-Media-Group-LLC/gitops`](https://github.com/Milestones-Media-Group-LLC/gitops) (`ci.yml`, `pr-policy.yml`, `merge-queue.yml`, `notify-monorepo.yml`, `rc-autotag.yml`).

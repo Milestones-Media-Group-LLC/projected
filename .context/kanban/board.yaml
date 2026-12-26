@@ -415,29 +415,57 @@ tasks:
     next_action: "Review and merge PROJ-005 PR #53, then merge PROJ-006 PR into integration before starting PROJ-007."
 
   - id: PROJ-007
-    title: "Production TextField ergonomics, 5-tier WindowClass breakpoints, and automated INV-06..INV-08 linting"
-    status: BACKLOG
-    owner: unassigned
+    title: "Precursor waves: NFRD workspace, ComposedProjector O(1) caching, 5-tier WindowClass, TextField ergonomics, INV-01..08 linting, and zero-High Barberism Lyapunov descent"
+    status: REVIEW
+    owner: antigravity
     depends_on:
       - PROJ-006
     scope:
+      - .nfrd/config.toml
+      - .nfrd/memory.toml
+      - .context/docs/plans/pub-dev-context-loop-plan.md
+      - .context/index.md
+      - .context/kanban/board.yaml
+      - README.md
+      - packages/projected/lib/projected.dart
+      - packages/projected/lib/src/extensions/projector_pipeline.dart
+      - packages/projected/lib/src/extensions/projector_modifiers.dart
+      - packages/projected/lib/src/pack/projected_pack_policy.dart
+      - packages/projected/lib/src/pack/projected_theme_pack.dart
+      - packages/projected/lib/src/pack/projected_theme_pack_entries.dart
       - packages/projected/lib/src/platform/platform_capabilities.dart
-      - packages/projected/lib/src/platform/platform_target.dart
+      - packages/projected/lib/src/primitives/projected_text_field.dart
+      - packages/projected_chronos/lib/projected_chronos.dart
       - packages/projected_chronos/lib/src/components/chronos_text_field.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_button_projector.dart
+      - packages/projected_chronos/lib/src/projectors/chronos_switch_projectors.dart
+      - packages/projected_chronos/lib/src/scaffolds/lcars_scaffold.dart
+      - packages/projected_m3/lib/src/components/m3_button.dart
       - packages/projected_m3/lib/src/components/m3_text_field.dart
       - packages/projected_cupertino/lib/src/components/cupertino_projected_text_field.dart
+      - packages/projected_stadium/lib/src/components/stadium_scoreboard_strip.dart
+      - packages/projected_stadium/lib/src/pack/stadium_theme_pack.dart
+      - packages/projected_stadium/lib/src/projectors/stadium_projectors.dart
+      - packages/projected_stadium/lib/src/tokens/stadium_tokens.dart
+      - packages/projected_cli/lib/src/generator/pack_scaffold_emitter.dart
       - tool/lint_invariants.dart
-      - .context/standards/invariants.md
     acceptance_criteria:
-      - "5-tier `WindowClass` breakpoints match RIVET (`compact`/`medium`/`expanded`/`large`/`extraLarge`) across `PlatformTarget` and `ProjectedPlatformScope`"
-      - "`ChronosTextField`, `M3TextField`, and `CupertinoProjectedTextField` expose production ergonomics (`obscureText`, `enabled`, `readOnly`, `maxLines`, `keyboardType`, `onSubmitted`, label/error slots)"
-      - "`tool/lint_invariants.dart` enforces `INV-06..INV-08` in addition to `INV-01..INV-05`; duplicated W3C DTCG token compiler expansion in `projected_cli` is dropped in favor of `flutter_mfe`'s `design_tokens_core` while keeping `projected` standalone"
-    verification: []
+      - "5-tier `WindowClass` breakpoints (`compact`/`medium`/`expanded`/`large`/`extraLarge`) and production TextField ergonomics (`readOnly`, `maxLines`, `minLines`, `keyboardType`, `textInputAction`, `label`, `errorText`, `prefix`, `suffix`) pass automated tests"
+      - "Value-equatable `ComposedProjector` + `ProjectorModifier` preserve O(1) `ProjectionMatrixCache` hits and support `ShapeDecoration`"
+      - "`tool/lint_invariants.dart` enforces `INV-01..INV-08` (including `VERSION` parity)"
+      - "Production Barberism audit reaches zero `High` findings (`16 -> 0`) and strict Lyapunov descent (`Psi_prod(S_1) = (0, 66, 64) < Psi_prod(S_0) = (16, 88, 1285)`), with `.nfrd/` initialized and `.context/docs/plans/pub-dev-context-loop-plan.md` committed"
+    verification:
+      - working_directory: "."
+        command: "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants && dart run melos run test"
+        result: "pass (0 analyzer issues; 198 files formatted; INV-01..INV-08 pass; 198/198 tests: 72 projected, 53 projected_m3, 28 projected_chronos, 21 projected_cupertino, 12 projected_cli, 9 projected_stadium, 3 example)"
+      - working_directory: "."
+        command: "nfrd --workspace . doctor && nfrd --workspace . workspace audit .nfrd/snapshot.json && barberism.audit (144 prod files)"
+        result: "pass (healthy; 3 verified memory entries; 7 scopes checked, 0 boundary violations; Psi_prod(S_1) = (0, 66, 64) < Psi_prod(S_0) = (16, 88, 1285))"
     blockers: []
 
   - id: PROJ-008
-    title: "Dogfood migration proof: adopt projected + ProjectedThemePack + projected_stadium + projected_chronos in dna_ui and rivet_ui stadium primitives"
-    status: BACKLOG
+    title: "Loop 1: Pack-agnostic TextField/Slider wiring & internal dogfood proof across dna_ui, noctunes, and rivet_ui"
+    status: READY
     owner: unassigned
     depends_on:
       - PROJ-007
@@ -445,11 +473,53 @@ tasks:
       - packages/projected/lib/projected.dart
       - packages/projected_stadium/lib/projected_stadium.dart
       - packages/projected_chronos/lib/projected_chronos.dart
+      - .context/docs/plans/pub-dev-context-loop-plan.md
       - .context/contracts/registry.yaml
       - .context/kanban/board.yaml
     acceptance_criteria:
-      - "`dna_ui` (DNAOS) consumes `projected` + `projected_stadium` (`filmRoom` / custom `DnaThemePack`) without importing `flutter_mfe`"
-      - "`rivet_ui` stadium and workstation primitives map onto `ProjectedThemePack`, `ProjectedPlatformScope`, `projected_stadium` (`nightStadium` / `sunlightSideline`), and Chronos projectors/components cleanly"
-      - "Any API gaps surfaced by dogfooding `dna_ui` and `rivet_ui` are fed back into `projected`, `projected_stadium`, and `projected_chronos` contracts without breaking standalone or `flutter_mfe`-paired usage"
+      - "`dna_ui` adopts `ProjectedThemePackScope` + pack-agnostic `Projected*` primitives (`DnaThemePack` / `chronosThemePack`) without raw `InteractiveBoundary` duplication"
+      - "`noctunes` swaps `m3ThemePack` / `cupertinoThemePack` via root `ProjectedThemePackScope` instead of per-widget platform branches"
+      - "`rivet_ui` pilots `projected` + `projected_stadium` (`nightStadium` / `sunlightSideline`) and feeds API gaps back before public freeze"
+    verification: []
+    blockers: []
+
+  - id: PROJ-009
+    title: "Loop 2: Self-contained package analysis_options, per-package example/ apps, 100% Dartdoc, topics/screenshots, and pana 160/160 gate"
+    status: BACKLOG
+    owner: unassigned
+    depends_on:
+      - PROJ-008
+    scope:
+      - packages/projected/pubspec.yaml
+      - packages/projected_chronos/pubspec.yaml
+      - packages/projected_m3/pubspec.yaml
+      - packages/projected_cupertino/pubspec.yaml
+      - packages/projected_stadium/pubspec.yaml
+      - .context/docs/plans/pub-dev-context-loop-plan.md
+    acceptance_criteria:
+      - "Every publishable package ships self-contained `analysis_options.yaml` (`flutter_lints`, zero private `mmg_lints`), runnable `example/lib/main.dart`, `topics:`, and `screenshots:`"
+      - "100% public API Dartdoc coverage with `dart doc --validate-links` reporting 0 warnings"
+      - "`pana --no-warning` reaches 160/160 pub points on Wave 1 (`projected`, `projected_chronos`) and Wave 2 suites"
+    verification: []
+    blockers: []
+
+  - id: PROJ-010
+    title: "Loop 3: projected_cli Ponytail resolution, MIT OSS license & public repo flip, and pub.dev OIDC Trusted Publishing workflow"
+    status: BACKLOG
+    owner: unassigned
+    depends_on:
+      - PROJ-009
+    scope:
+      - LICENSE
+      - packages/projected/LICENSE
+      - packages/projected/pubspec.yaml
+      - packages/projected_chronos/LICENSE
+      - packages/projected_chronos/pubspec.yaml
+      - packages/projected_cli/bin/projected.dart
+      - .github/workflows/ci.yml
+    acceptance_criteria:
+      - "Decide and execute `projected_cli` disposition (real `add` templates / drop redundant `import` or scope to `create-pack`)"
+      - "Restore MIT `LICENSE`, remove `publish_to: none` on approved packages, scrub internal-only copy, and publish Wave 1 under MMG verified publisher via OIDC workflow"
+      - "Switch internal apps (`dna_ui`, `noctunes`, `rivet`) to versioned `pub.dev` consumption with local `pubspec_overrides.yaml` dev loop"
     verification: []
     blockers: []
