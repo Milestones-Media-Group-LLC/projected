@@ -19,6 +19,17 @@ root = "packages/projected"
 allow_deps = []
 
 [[scopes]]
+id = "packages-projected_benchmark"
+root = "packages/projected_benchmark"
+allow_deps = [
+  "packages-projected",
+  "packages-projected_chronos",
+  "packages-projected_cupertino",
+  "packages-projected_m3",
+  "packages-projected_stadium",
+]
+
+[[scopes]]
 id = "packages-projected_chronos"
 root = "packages/projected_chronos"
 allow_deps = ["packages-projected"]

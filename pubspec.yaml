@@ -9,6 +9,7 @@ environment:
 
 workspace:
   - packages/projected
+  - packages/projected_benchmark
   - packages/projected_chronos
   - packages/projected_stadium
   - packages/projected_m3
@@ -38,11 +39,14 @@ melos:
       run: dart run melos exec --dir-exists="test" --no-depends-on="flutter_test" -- "dart test"
       description: Run pure Dart package tests (projected_cli).
     test:flutter:
-      run: dart run melos exec -c 1 --dir-exists="test" --depends-on="flutter_test" -- "flutter test --exclude-tags golden"
-      description: Run Flutter unit and widget tests across all Flutter packages and apps (excluding goldens).
+      run: dart run melos exec -c 1 --dir-exists="test" --depends-on="flutter_test" -- "flutter test --exclude-tags golden,benchmark"
+      description: Run Flutter unit and widget tests across all Flutter packages and apps (excluding goldens and benchmarks).
     test:
       run: dart run melos run test:dart && dart run melos run test:flutter
-      description: Run all non-golden Dart and Flutter tests across the workspace.
+      description: Run all non-golden, non-benchmark Dart and Flutter tests across the workspace.
+    benchmark:
+      run: dart run melos exec -c 1 --scope="projected_benchmark" -- "flutter test --tags benchmark --reporter expanded"
+      description: Run the projected_benchmark microbenchmark and widget-tree UI/X suite.
     test:goldens:
       run: dart run melos exec -c 1 --dir-exists="test" --depends-on="flutter_test" -- "flutter test --tags golden"
       description: Run golden screenshot tests explicitly.
@@ -51,4 +55,4 @@ melos:
       description: Regenerate golden screenshot reference images.
     lint:invariants:
       run: dart run tool/lint_invariants.dart
-      description: Verify architectural isolation and hygiene invariants (INV-01..INV-05, INV-08).
+      description: Verify architectural isolation and hygiene invariants (INV-01..INV-08).
