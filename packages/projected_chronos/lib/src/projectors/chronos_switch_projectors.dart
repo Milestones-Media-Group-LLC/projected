@@ -7,16 +7,12 @@ import '../shapes/chronos_bracket_border.dart';
 SurfaceProjection projectChronosSwitchTrackSelected(
   ChronosTokens tokens,
   InteractionPhase phase,
-) {
-  return _projectTrack(tokens, phase, true);
-}
+) => _projectTrack(tokens, phase, true);
 
 SurfaceProjection projectChronosSwitchTrackUnselected(
   ChronosTokens tokens,
   InteractionPhase phase,
-) {
-  return _projectTrack(tokens, phase, false);
-}
+) => _projectTrack(tokens, phase, false);
 
 SurfaceProjection _projectTrack(
   ChronosTokens tokens,
@@ -54,16 +50,12 @@ SurfaceProjection _projectTrack(
 SurfaceProjection projectChronosSwitchThumbSelected(
   ChronosTokens tokens,
   InteractionPhase phase,
-) {
-  return _projectThumb(tokens, phase, true);
-}
+) => _projectThumb(tokens, phase, true);
 
 SurfaceProjection projectChronosSwitchThumbUnselected(
   ChronosTokens tokens,
   InteractionPhase phase,
-) {
-  return _projectThumb(tokens, phase, false);
-}
+) => _projectThumb(tokens, phase, false);
 
 SurfaceProjection _projectThumb(
   ChronosTokens tokens,

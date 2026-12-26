@@ -267,12 +267,14 @@ TypedProjectedThemePack<_PackATokens> _buildPackA({
 }) {
   return ProjectedThemePack.define<_PackATokens>(
     id: 'test.pack_a',
-    displayName: 'Pack A',
     tokens: tokens,
-    motion: motion,
-    fallback: fallback,
-    extensions: const <ProjectedPackExtension>[_DensityExt('compact')],
     registerParts: registerParts,
+    options: ProjectedPackOptions(
+      displayName: 'Pack A',
+      motion: motion,
+      fallback: fallback,
+      extensions: const <ProjectedPackExtension>[_DensityExt('compact')],
+    ),
     registerSlots: (ProjectedSlotRegistry<_PackATokens> slots) {
       slots
         ..register<InteractionPhase>(
@@ -362,10 +364,12 @@ TypedProjectedThemePack<_PackBTokens> _buildPackB({
 }) {
   return ProjectedThemePack.define<_PackBTokens>(
     id: 'test.pack_b',
-    displayName: 'Pack B',
     tokens: tokens,
-    fallback: fallback,
-    extensions: const <ProjectedPackExtension>[_OtherExt(12)],
+    options: ProjectedPackOptions(
+      displayName: 'Pack B',
+      fallback: fallback,
+      extensions: const <ProjectedPackExtension>[_OtherExt(12)],
+    ),
     registerSlots: (ProjectedSlotRegistry<_PackBTokens> slots) {
       slots
         ..register<InteractionPhase>(
@@ -492,14 +496,16 @@ void main() {
       final TypedProjectedThemePack<_PackATokens> base = _buildPackA();
       final TypedProjectedThemePack<_PackATokens> forked = base.customize(
         id: 'test.pack_a.fork',
-        displayName: 'Pack A Fork',
         tokens: const _PackATokens(
           primary: Color(0xFFFF006E),
           surface: Color(0xFF111111),
           foreground: Color(0xFFFFFFFF),
           radius: 14.0,
         ),
-        extensions: const <ProjectedPackExtension>[_OtherExt(4)],
+        options: const ProjectedPackOptions(
+          displayName: 'Pack A Fork',
+          extensions: <ProjectedPackExtension>[_OtherExt(4)],
+        ),
       );
 
       expect(base.id, 'test.pack_a');

@@ -7,6 +7,8 @@ void main() {
     expect(WindowClass.fromWidth(300), WindowClass.compact);
     expect(WindowClass.fromWidth(700), WindowClass.medium);
     expect(WindowClass.fromWidth(1000), WindowClass.expanded);
+    expect(WindowClass.fromWidth(1300), WindowClass.large);
+    expect(WindowClass.fromWidth(1700), WindowClass.extraLarge);
   });
 
   test('PlatformTarget sealed hierarchy exhaustiveness', () {

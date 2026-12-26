@@ -9,6 +9,8 @@ import '../projections/surface_projection.dart';
 import 'projected_pack_policy.dart';
 import 'projected_slot.dart';
 
+part 'projected_theme_pack_entries.dart';
+
 typedef ProjectedPartBuilder<TTokens, TData> = Widget Function(
   BuildContext context,
   TTokens tokens,
@@ -147,15 +149,9 @@ abstract class ProjectedThemePack {
   static TypedProjectedThemePack<TTokens> define<TTokens extends Object>({
     required String id,
     required TTokens tokens,
-    String? displayName,
-    ProjectedMotionPolicy motion = const ProjectedMotionPolicy(),
-    PlatformProjectionAdapter? platformAdapter =
-        ProjectedPlatformAdapters.standard,
     void Function(ProjectedSlotRegistry<TTokens> slots)? registerSlots,
     void Function(ProjectedPartRegistry<TTokens> parts)? registerParts,
-    Iterable<ProjectedPackExtension> extensions =
-        const <ProjectedPackExtension>[],
-    ProjectedThemePack? fallback,
+    ProjectedPackOptions options = const ProjectedPackOptions(),
   }) {
     final ProjectedSlotRegistry<TTokens> slotRegistry =
         ProjectedSlotRegistry<TTokens>._();
@@ -165,6 +161,8 @@ abstract class ProjectedThemePack {
         ProjectedPartRegistry<TTokens>._();
     registerParts?.call(partRegistry);
 
+    final Iterable<ProjectedPackExtension> extensions =
+        options.extensions ?? const <ProjectedPackExtension>[];
     final Map<Type, ProjectedPackExtension> extMap =
         <Type, ProjectedPackExtension>{
           for (final ProjectedPackExtension ext in extensions)
@@ -173,11 +171,13 @@ abstract class ProjectedThemePack {
 
     return TypedProjectedThemePack<TTokens>._(
       id: id,
-      displayName: displayName ?? id,
+      displayName: options.displayName ?? id,
       tokens: tokens,
-      motion: motion,
-      platformAdapter: platformAdapter,
-      fallback: fallback,
+      motion: options.motion ?? const ProjectedMotionPolicy(),
+      platformAdapter: options.clearPlatformAdapter
+          ? null
+          : (options.platformAdapter ?? ProjectedPlatformAdapters.standard),
+      fallback: options.fallback as ProjectedThemePack?,
       slots: slotRegistry._build(),
       parts: partRegistry._build(),
       extensions: Map<Type, ProjectedPackExtension>.unmodifiable(extMap),
@@ -262,13 +262,15 @@ class TypedProjectedThemePack<TTokens extends Object>
     final _SlotEntry<TTokens>? entry = _slots[slot];
     if (entry != null) {
       return entry.resolve<TState>(
-        packId: id,
-        tokens: tokens,
-        motion: motion,
-        platformAdapter: platformAdapter,
-        platformTarget: platformTarget,
-        states: states,
-        cache: cache,
+        tokens,
+        _SlotResolveRequest<TState>(
+          packId: id,
+          motion: motion,
+          platformAdapter: platformAdapter,
+          platformTarget: platformTarget,
+          states: states,
+          cache: cache,
+        ),
       );
     }
     if (fallback != null) {
@@ -321,16 +323,10 @@ class TypedProjectedThemePack<TTokens extends Object>
 
   TypedProjectedThemePack<TTokens> customize({
     String? id,
-    String? displayName,
     TTokens? tokens,
-    ProjectedMotionPolicy? motion,
-    PlatformProjectionAdapter? platformAdapter,
-    bool clearPlatformAdapter = false,
     void Function(ProjectedSlotRegistry<TTokens> slots)? registerSlots,
     void Function(ProjectedPartRegistry<TTokens> parts)? registerParts,
-    Iterable<ProjectedPackExtension>? extensions,
-    ProjectedThemePack? fallback,
-    bool clearFallback = false,
+    ProjectedPackOptions options = const ProjectedPackOptions(),
   }) {
     final ProjectedSlotRegistry<TTokens> slotRegistry =
         ProjectedSlotRegistry<TTokens>._(_slots);
@@ -342,21 +338,23 @@ class TypedProjectedThemePack<TTokens extends Object>
 
     final Map<Type, ProjectedPackExtension> nextExtensions =
         <Type, ProjectedPackExtension>{..._extensions};
-    if (extensions != null) {
-      for (final ProjectedPackExtension ext in extensions) {
+    if (options.extensions != null) {
+      for (final ProjectedPackExtension ext in options.extensions!) {
         nextExtensions[ext.runtimeType] = ext;
       }
     }
 
     return TypedProjectedThemePack<TTokens>._(
       id: id ?? this.id,
-      displayName: displayName ?? this.displayName,
+      displayName: options.displayName ?? displayName,
       tokens: tokens ?? this.tokens,
-      motion: motion ?? this.motion,
-      platformAdapter: clearPlatformAdapter
+      motion: options.motion ?? motion,
+      platformAdapter: options.clearPlatformAdapter
           ? null
-          : (platformAdapter ?? this.platformAdapter),
-      fallback: clearFallback ? null : (fallback ?? this.fallback),
+          : (options.platformAdapter ?? platformAdapter),
+      fallback: options.clearFallback
+          ? null
+          : ((options.fallback as ProjectedThemePack?) ?? fallback),
       slots: slotRegistry._build(),
       parts: partRegistry._build(),
       extensions: Map<Type, ProjectedPackExtension>.unmodifiable(
@@ -393,151 +391,4 @@ class TypedProjectedThemePack<TTokens extends Object>
     Object.hashAllUnordered(_parts.values),
     Object.hashAllUnordered(_extensions.values),
   );
-}
-
-@immutable
-abstract class _SlotEntry<TTokens> {
-  const _SlotEntry();
-
-  ProjectedSlotResolver<TReq> resolve<TReq extends ProjectedStateInterface>({
-    required String packId,
-    required TTokens tokens,
-    required ProjectedMotionPolicy motion,
-    required PlatformProjectionAdapter? platformAdapter,
-    required PlatformTarget? platformTarget,
-    required Iterable<TReq>? states,
-    required ProjectionMatrixCache? cache,
-  });
-}
-
-@immutable
-class _TypedSlotEntry<TTokens, TState extends ProjectedStateInterface>
-    extends _SlotEntry<TTokens> {
-  final ProjectedSlot<TState> slot;
-  final Projector<TTokens, TState> projector;
-
-  const _TypedSlotEntry({required this.slot, required this.projector});
-
-  @override
-  ProjectedSlotResolver<TReq> resolve<TReq extends ProjectedStateInterface>({
-    required String packId,
-    required TTokens tokens,
-    required ProjectedMotionPolicy motion,
-    required PlatformProjectionAdapter? platformAdapter,
-    required PlatformTarget? platformTarget,
-    required Iterable<TReq>? states,
-    required ProjectionMatrixCache? cache,
-  }) {
-    final Iterable<TState> effectiveStates;
-    if (states != null) {
-      effectiveStates = states.whereType<TState>();
-    } else if (slot.defaultStates != null) {
-      effectiveStates = slot.defaultStates!;
-    } else {
-      effectiveStates = const <Never>[];
-    }
-
-    final _PackVariantKey variantKey = _PackVariantKey(
-      packId: packId,
-      slot: slot,
-      platformTarget: platformTarget,
-      motion: motion,
-      platformAdapter: platformAdapter,
-    );
-
-    final CachedProjectionMatrix<TTokens, TState> matrix =
-        CachedProjectionMatrix.resolve<TTokens, TState>(
-          tokens: tokens,
-          projector: projector,
-          states: effectiveStates,
-          variantKey: variantKey,
-          cache: cache,
-          projectorBuilder: () => (TTokens activeTokens, TState activeState) {
-            SurfaceProjection projection = projector(activeTokens, activeState);
-            projection = motion.applyTo(projection);
-            if (platformTarget != null && platformAdapter != null) {
-              projection = platformAdapter(projection, platformTarget, slot);
-            }
-            return projection;
-          },
-        );
-
-    return ProjectedSlotResolver<TReq>._(
-      (TReq state) => matrix.project(tokens, state as TState),
-    );
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is _TypedSlotEntry<TTokens, TState> &&
-        other.slot == slot &&
-        other.projector == projector;
-  }
-
-  @override
-  int get hashCode => Object.hash(slot, projector);
-}
-
-@immutable
-abstract class _PartEntry<TTokens> {
-  const _PartEntry();
-
-  Widget build<TReq>(BuildContext context, TTokens tokens, TReq data);
-}
-
-@immutable
-class _TypedPartEntry<TTokens, TData> extends _PartEntry<TTokens> {
-  final ProjectedPartSlot<TData> part;
-  final ProjectedPartBuilder<TTokens, TData> builder;
-
-  const _TypedPartEntry({required this.part, required this.builder});
-
-  @override
-  Widget build<TReq>(BuildContext context, TTokens tokens, TReq data) {
-    return builder(context, tokens, data as TData);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is _TypedPartEntry<TTokens, TData> &&
-        other.part == part &&
-        other.builder == builder;
-  }
-
-  @override
-  int get hashCode => Object.hash(part, builder);
-}
-
-@immutable
-class _PackVariantKey {
-  final String packId;
-  final ProjectedSlot<ProjectedStateInterface> slot;
-  final PlatformTarget? platformTarget;
-  final ProjectedMotionPolicy motion;
-  final PlatformProjectionAdapter? platformAdapter;
-
-  const _PackVariantKey({
-    required this.packId,
-    required this.slot,
-    required this.platformTarget,
-    required this.motion,
-    required this.platformAdapter,
-  });
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is _PackVariantKey &&
-        other.packId == packId &&
-        other.slot == slot &&
-        other.platformTarget == platformTarget &&
-        other.motion == motion &&
-        other.platformAdapter == platformAdapter;
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(packId, slot, platformTarget, motion, platformAdapter);
 }

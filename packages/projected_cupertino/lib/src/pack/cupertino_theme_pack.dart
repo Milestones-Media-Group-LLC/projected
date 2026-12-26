@@ -25,14 +25,17 @@ TypedProjectedThemePack<CupertinoTokens> cupertinoThemePack(
 }) {
   return ProjectedThemePack.define<CupertinoTokens>(
     id: id,
-    displayName: displayName,
     tokens: tokens,
-    motion: motion,
-    platformAdapter: platformAdapter,
-    extensions: extensions,
-    fallback: fallback,
     registerSlots: _registerCupertinoSlots,
     registerParts: _registerCupertinoParts,
+    options: ProjectedPackOptions(
+      displayName: displayName,
+      motion: motion,
+      platformAdapter: platformAdapter,
+      clearPlatformAdapter: platformAdapter == null,
+      extensions: extensions,
+      fallback: fallback,
+    ),
   );
 }
 

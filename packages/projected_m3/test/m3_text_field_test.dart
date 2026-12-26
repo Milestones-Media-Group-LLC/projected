@@ -74,7 +74,7 @@ void main() {
 
   testWidgets('M3TextField outlined renders', (WidgetTester tester) async {
     await tester.pumpWidget(
-      MaterialApp(
+      const MaterialApp(
         home: Scaffold(
           body: M3TextField.outlined(placeholder: 'Outlined text'),
         ),
@@ -87,7 +87,7 @@ void main() {
 
   testWidgets('M3TextField disabled state', (WidgetTester tester) async {
     await tester.pumpWidget(
-      MaterialApp(
+      const MaterialApp(
         home: Scaffold(
           body: M3TextField.filled(
             placeholder: 'Disabled text',
@@ -157,7 +157,7 @@ void main() {
         expect(controller.text, 'hello world');
 
         await tester.pumpWidget(
-          MaterialApp(
+          const MaterialApp(
             home: Scaffold(
               body: M3TextField.filled(
                 placeholder: 'Locked',

@@ -16,6 +16,7 @@ Canonical entrypoint for AI coding agents and contributors working in `projected
 | Guarded Kanban lifecycle | [orchestration/kanban-lifecycle.md](orchestration/kanban-lifecycle.md) | State transitions (`BACKLOG` -> `READY` -> `IN_PROGRESS` -> `REVIEW` -> `DONE` / `BLOCKED`), DoR & DoD |
 | Session handoff schema | [orchestration/handoff-template.md](orchestration/handoff-template.md) | Machine-parseable card continuity schema |
 | Authoritative task board | [kanban/board.yaml](kanban/board.yaml) | Historical milestones (`M1..M18`) and active modernization/delivery cards |
+| `pub.dev` Context Loop Plan | [docs/plans/pub-dev-context-loop-plan.md](docs/plans/pub-dev-context-loop-plan.md) | NFRD + Ponytail + Barberism Lyapunov plan for MMG `pub.dev` release & internal dogfooding |
 
 ## Tool Entrypoints (Thin Discovery Shims)
 
