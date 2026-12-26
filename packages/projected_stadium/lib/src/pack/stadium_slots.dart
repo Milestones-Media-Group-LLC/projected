@@ -3,8 +3,8 @@ import 'package:projected/projected.dart';
 
 import '../tokens/stadium_tokens.dart';
 
-/// Football / sports ODKR unit phases used in RIVET sideline tagging and
-/// DNA OS film workflows.
+/// Football / sports ODKR unit phases used in sideline tagging and
+/// film-review workflows.
 enum StadiumOdkPhase implements ProjectedStateInterface {
   offense('offense', 'OFF', 'O', 'Offense'),
   defense('defense', 'DEF', 'D', 'Defense'),

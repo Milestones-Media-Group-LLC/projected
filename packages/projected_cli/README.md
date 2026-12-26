@@ -6,7 +6,6 @@ Pure-Dart CLI and W3C design token compiler for the [`projected`](https://pub.de
 
 - `projected init`: scaffolds a default `projected.yaml` configuration file.
 - `projected import <tokens.json> -o <dir>`: parses W3C design token JSON (`TokenMetadata`) and emits typed Dart models (`app_tokens.g.dart`) via `TokenEmitter`.
-- `projected add <component> -o <dir>`: ejects headless component templates into your project.
 - `projected create-pack <name>`: scaffolds a custom `ProjectedThemePack` (tokens, projectors, part builders).
 - `projected benchmark`: runs your `projected_benchmark` UI/X suite, saves JSON baselines, and gates regressions in CI.
 
@@ -30,7 +29,8 @@ dev_dependencies:
 ```bash
 projected init
 projected import tokens.json -o lib/tokens
-projected add button -o lib/ui
+projected create-pack arcade_ops -o lib/theme_packs
+projected benchmark --init
 ```
 
 ## Benchmarking Your UI/X
