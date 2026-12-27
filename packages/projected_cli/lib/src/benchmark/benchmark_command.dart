@@ -78,6 +78,12 @@ class BenchmarkCommand extends Command<void> {
         help: 'Metric gated by --compare.',
       )
       ..addOption(
+        'runs',
+        defaultsTo: '1',
+        valueHelp: 'count',
+        help: 'Number of runs; keeps the fastest entry per benchmark.',
+      )
+      ..addOption(
         'flutter',
         defaultsTo: 'flutter',
         help: 'Flutter executable.',
@@ -156,7 +162,34 @@ class BenchmarkCommand extends Command<void> {
     }
   }
 
+  int _parseRuns() {
+    final String raw = argResults!['runs'] as String;
+    final int? parsed = int.tryParse(raw);
+    if (parsed == null || parsed < 1) {
+      throw UsageException(
+        'Invalid --runs value "$raw". Expected a positive integer.',
+        usage,
+      );
+    }
+    return parsed;
+  }
+
   Future<BenchmarkSnapshot?> _runBenchmarks() async {
+    final int runs = _parseRuns();
+    final BenchmarkMetric rankBy = BenchmarkMetric.parse(
+      argResults!['metric'] as String,
+    );
+    final List<BenchmarkSnapshot> snapshots = <BenchmarkSnapshot>[];
+    for (int i = 1; i <= runs; i++) {
+      if (runs > 1) stderr.writeln('Benchmark run $i/$runs...');
+      final BenchmarkSnapshot? snapshot = await _runOnce();
+      if (snapshot == null) return null;
+      snapshots.add(snapshot);
+    }
+    return BenchmarkSnapshot.bestOf(snapshots, rankBy: rankBy);
+  }
+
+  Future<BenchmarkSnapshot?> _runOnce() async {
     final BenchmarkRunOutput output = await runProcess(
       argResults!['flutter'] as String,
       <String>[

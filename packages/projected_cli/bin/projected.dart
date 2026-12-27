@@ -54,66 +54,6 @@ class ImportCommand extends Command<void> {
   }
 }
 
-class AddCommand extends Command<void> {
-  static final RegExp _componentPattern = RegExp(r'^[a-z][a-z0-9_]*$');
-
-  @override
-  final String name = 'add';
-
-  @override
-  final String description =
-      'Ejects headless component templates and pre-bound projectors into the local project.';
-
-  AddCommand() {
-    argParser.addOption(
-      'output',
-      abbr: 'o',
-      defaultsTo: 'lib/ui',
-      help: 'Output directory for UI components',
-    );
-  }
-
-  @override
-  void run() {
-    final results = argResults!;
-    if (results.rest.isEmpty) {
-      stderr.writeln(
-        'Please specify a component to add (e.g., button, card, surface).',
-      );
-      exitCode = 64;
-      return;
-    }
-
-    final component = results.rest.first;
-    if (!_componentPattern.hasMatch(component)) {
-      stderr.writeln(
-        'Invalid component name "$component". Expected lowercase snake_case identifier matching ^[a-z][a-z0-9_]*\$.',
-      );
-      exitCode = 64;
-      return;
-    }
-
-    final outDir = Directory(results['output'] as String);
-    if (!outDir.existsSync()) {
-      outDir.createSync(recursive: true);
-    }
-
-    final outPath = p.join(outDir.path, '$component.dart');
-    final canonicalOutDir = p.canonicalize(outDir.path);
-    final canonicalOutPath = p.canonicalize(outPath);
-    if (!p.isWithin(canonicalOutDir, canonicalOutPath)) {
-      stderr.writeln(
-        'Refusing to write component outside output directory: $outPath',
-      );
-      exitCode = 64;
-      return;
-    }
-
-    File(outPath).writeAsStringSync('// Ejected $component template\n');
-    stdout.writeln('Component $component added at $outPath');
-  }
-}
-
 class InitCommand extends Command<void> {
   @override
   final String name = 'init';
@@ -229,7 +169,6 @@ Future<void> main(List<String> args) async {
           'Deterministic state projections CLI tool.',
         )
         ..addCommand(ImportCommand())
-        ..addCommand(AddCommand())
         ..addCommand(InitCommand())
         ..addCommand(CreatePackCommand())
         ..addCommand(BenchmarkCommand());
