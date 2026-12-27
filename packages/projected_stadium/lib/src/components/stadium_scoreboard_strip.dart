@@ -6,8 +6,8 @@ import '../pack/stadium_slots.dart';
 import '../tokens/stadium_tokens.dart';
 import 'stadium_live_badge.dart';
 
-/// Responsive tabular sports scoreboard ticker strip built for RIVET and
-/// DNA OS broadcast headers.
+/// Responsive tabular sports scoreboard ticker strip built for live
+/// broadcast headers.
 class StadiumScoreboardStrip extends StatelessWidget {
   final String homeTeam;
   final int homeScore;

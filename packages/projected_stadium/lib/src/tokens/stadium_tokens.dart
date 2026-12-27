@@ -3,16 +3,16 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/widgets.dart';
 
-/// Lighting and operational presets tailored for athletic environments in RIVET
-/// and DNA OS.
+/// Lighting and operational presets tailored for athletic, broadcast, and
+/// film-review environments.
 enum StadiumPreset {
-  /// High-contrast dark-stadium backdrop (`RIVET` WCAG AA sideline night mode).
+  /// High-contrast dark-stadium backdrop (WCAG AA sideline night mode).
   nightStadium,
 
   /// High-glare daylight-sideline palette with reinforced 2.0px borders.
   sunlightSideline,
 
-  /// Low-glare tactical chalkboard slate (`DNA OS` turf-emerald film room).
+  /// Low-glare tactical chalkboard slate (turf-emerald film room).
   filmRoom,
 
   /// Dense neutral graphite palette for indoor press-box workstations.
@@ -82,7 +82,7 @@ final class StadiumTokens {
     required this.onReturnUnit,
   });
 
-  /// Canonical RIVET WCAG AA dark-stadium sideline palette.
+  /// Canonical WCAG AA dark-stadium sideline palette.
   static const StadiumTokens nightStadium = StadiumTokens(
     name: 'Night Stadium',
     preset: StadiumPreset.nightStadium,
@@ -146,7 +146,7 @@ final class StadiumTokens {
     onReturnUnit: Color(0xFFFFFFFF),
   );
 
-  /// DNA OS dark turf-emerald chalkboard & film-review room palette.
+  /// Dark turf-emerald chalkboard & film-review room palette.
   static const StadiumTokens filmRoom = StadiumTokens(
     name: 'Film Room',
     preset: StadiumPreset.filmRoom,

@@ -5,7 +5,7 @@ import '../pack/stadium_pack_lookup.dart';
 import '../pack/stadium_slots.dart';
 
 /// Mutually-exclusive 4-way ODKR (`OFF` / `DEF` / `ST-K` / `ST-R`) phase
-/// selector designed for RIVET sideline tagging and DNA OS film classification.
+/// selector designed for sideline tagging and film classification.
 class StadiumOdkSelector extends StatelessWidget {
   final StadiumOdkPhase selected;
   final ValueChanged<StadiumOdkPhase>? onChanged;
