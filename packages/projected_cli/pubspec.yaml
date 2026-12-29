@@ -1,7 +1,6 @@
 name: projected_cli
 description: Pure-Dart CLI and W3C design token compiler for the projected UI engine.
 version: 0.1.0
-publish_to: none
 repository: https://github.com/Milestones-Media-Group-LLC/projected
 issue_tracker: https://github.com/Milestones-Media-Group-LLC/projected/issues
 topics:
