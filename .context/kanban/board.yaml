@@ -534,7 +534,7 @@ tasks:
 
   - id: PROJ-010
     title: "Loop 3: projected_cli Ponytail resolution, MIT OSS license & public repo flip, and pub.dev OIDC Trusted Publishing workflow"
-    status: IN_PROGRESS
+    status: REVIEW
     owner: unassigned
     depends_on:
       - PROJ-009
