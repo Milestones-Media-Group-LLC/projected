@@ -1,6 +1,6 @@
 version: 1
 board_id: projected
-last_updated: "2026-12-26"
+last_updated: "2026-12-28"
 states:
   - BACKLOG
   - READY
@@ -534,8 +534,8 @@ tasks:
 
   - id: PROJ-010
     title: "Loop 3: projected_cli Ponytail resolution, MIT OSS license & public repo flip, and pub.dev OIDC Trusted Publishing workflow"
-    status: REVIEW
-    owner: unassigned
+    status: DONE
+    owner: antigravity
     depends_on:
       - PROJ-009
     scope:
@@ -550,7 +550,16 @@ tasks:
       - "Decide and execute `projected_cli` disposition (real `add` templates / drop redundant `import` or scope to `create-pack`)"
       - "Restore MIT `LICENSE`, remove `publish_to: none` on approved packages, scrub internal-only copy, and publish Wave 1 under MMG verified publisher via OIDC workflow"
       - "Switch internal apps (`dna_ui`, `noctunes`, `rivet`) to versioned `pub.dev` consumption with local `pubspec_overrides.yaml` dev loop"
-    verification: []
+    verification:
+      - working_directory: "."
+        command: "gh pr view 97 --repo Milestones-Media-Group-LLC/projected --json state,mergeCommit"
+        result: "pass (PR #97 merged into main at 2a0d5e0; all quality gates green)"
+      - working_directory: "."
+        command: "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants"
+        result: "pass (0 analyzer issues; 220 files formatted; INV-01..INV-08 pass; VERSION parity 0.1.0; root pubspec.yaml retains publish_to: 'none')"
+      - working_directory: "."
+        command: "dart pub publish --force (packages/projected, projected_cli, projected_m3, projected_cupertino, projected_chronos, projected_stadium [marked unlisted], projected_benchmark)"
+        result: "pass (all 7 packages uploaded at 0.1.0 to pub.dev: projected 124 KB, projected_cli 18 KB, projected_m3 18 KB, projected_cupertino 14 KB, projected_chronos 27 KB, projected_stadium 347 KB [unlisted], projected_benchmark 11 KB)"
     blockers: []
 
   - id: PROJ-011
