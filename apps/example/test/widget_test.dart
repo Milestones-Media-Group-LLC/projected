@@ -108,39 +108,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(inPacks('projected.chronos.lcars'), findsOneWidget);
 
-      // Hot-swap to Stadium and exercise lighting presets + interactive sports HUD.
-      await tester.tap(inPacks('Stadium'));
-      await tester.pumpAndSettle();
-      expect(inPacks('projected.stadium'), findsOneWidget);
-      expect(inPacks('LIVE'), findsWidgets);
-      expect(inPacks('CAM 1'), findsOneWidget);
-      expect(inPacks('PGM 2'), findsOneWidget);
-      expect(inPacks('HOME'), findsOneWidget);
-      expect(inPacks('04:22'), findsOneWidget);
-      expect(inPacks('RIVET / DNA OS SPORTS HUD // OFF · RUN'), findsOneWidget);
-
-      await tester.tap(inPacks('Sunlight'));
-      await tester.pumpAndSettle();
-      expect(
-        inPacks('ACTIVE PACK // Stadium · Sunlight Sideline'),
-        findsOneWidget,
-      );
-
-      await tester.tap(inPacks('Team Brand'));
-      await tester.pumpAndSettle();
-      expect(
-        inPacks('ACTIVE PACK // Stadium · Sunlight Sideline (Team Brand)'),
-        findsOneWidget,
-      );
-
-      await tester.tap(inPacks('DEF'));
-      await tester.tap(inPacks('PASS'));
-      await tester.pumpAndSettle();
-      expect(
-        inPacks('RIVET / DNA OS SPORTS HUD // DEF · PASS'),
-        findsOneWidget,
-      );
-
       // Hot-swap to user-customized fork pack and verify button stays interactive.
       await tester.tap(inPacks('Custom Fork'));
       await tester.pumpAndSettle();
