@@ -1,7 +1,6 @@
 name: projected_cupertino
 description: Apple HIG Cupertino state-projected tokens, projectors, and Flutter components for projected.
 version: 0.1.0
-publish_to: none
 repository: https://github.com/Milestones-Media-Group-LLC/projected
 issue_tracker: https://github.com/Milestones-Media-Group-LLC/projected/issues
 topics:
