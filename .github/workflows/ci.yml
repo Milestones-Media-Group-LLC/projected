@@ -5,6 +5,8 @@ on:
     branches:
       - integration
       - main
+  merge_group:
+    types: [checks_requested]
   push:
     branches:
       - integration
@@ -17,66 +19,74 @@ concurrency:
 
 permissions:
   contents: read
-  packages: read
-  pull-requests: read
 
 jobs:
-  tree:
-    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-tree-gate.yml@v0.1.0-rc.9
-    with:
-      name: projected-ci-heavy
-      enabled: ${{ vars.LAYERED_CI == 'true' }}
-      runs_on: '["self-hosted", "linux", "x64", "gcp-spot"]'
-
-  flutter:
-    needs: tree
-    if: needs.tree.outputs.hit != 'true' && (github.event_name != 'pull_request' || needs.tree.outputs.code == 'true')
-    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-flutter-check.yml@v0.1.0-rc.9
-    with:
-      use_melos: true
-      run_analyze: true
-      fatal_infos: true
-      run_tests: true
-      runs_on: '["self-hosted", "linux", "x64", "gcp-spot"]'
-    secrets: inherit
-
-  context:
-    needs: tree
-    if: needs.tree.outputs.hit != 'true'
-    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-context-version.yml@v0.1.0-rc.9
-    with:
-      root: "."
-      check_context: true
-      check_versions: true
-      runs_on: '["self-hosted", "linux", "x64", "gcp-spot"]'
-    secrets: inherit
-
-  invariants:
-    name: Invariants, Format & Web Build
-    needs: tree
-    if: needs.tree.outputs.hit != 'true' && (github.event_name != 'pull_request' || needs.tree.outputs.code == 'true')
-    runs-on: [self-hosted, linux, x64, gcp-spot]
-    timeout-minutes: 15
-    container:
-      image: ghcr.io/milestones-media-group-llc/gitops/ci-flutter:sha-c2488b8
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ secrets.GHCR_TOKEN || secrets.GITHUB_TOKEN }}
-    defaults:
-      run:
-        shell: bash
+  check:
+    name: Analyze, Format, Invariants & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Flutter & Dart
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
 
       - name: Resolve workspace dependencies
-        run: dart pub get
+        run: flutter pub get
+
+      - name: Verify workspace version parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          for pubspec in pubspec.yaml packages/*/pubspec.yaml apps/*/pubspec.yaml; do
+            [[ -f "$pubspec" ]] || continue
+            if grep -qE '^version:' "$pubspec"; then
+              ACTUAL="$(grep -m1 -E '^version:' "$pubspec" | awk '{print $2}' | tr -d "\"'")"
+              if [[ "$ACTUAL" != "$VERSION" ]]; then
+                echo "Version mismatch in $pubspec: expected $VERSION, got $ACTUAL" >&2
+                exit 1
+              fi
+            fi
+          done
+          echo "All manifests match VERSION=$VERSION"
+
+      - name: Static analysis (--fatal-infos)
+        run: dart analyze --fatal-infos
+
+      - name: Check formatting
+        run: dart run melos run format:check
 
       - name: Check architectural invariants
         run: dart run melos run lint:invariants
 
-      - name: Check formatting
-        run: dart run melos run format:check
+      - name: Run workspace test suites
+        run: dart run melos run test
+
+  web:
+    name: Example Web Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Flutter & Dart
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Resolve workspace dependencies
+        run: flutter pub get
 
       - name: Build example web app
         working-directory: apps/example
@@ -86,35 +96,17 @@ jobs:
     name: All Quality Gates Passed
     if: always()
     needs:
-      - tree
-      - flutter
-      - context
-      - invariants
-    runs-on: [self-hosted, linux, x64, gcp-spot]
-    timeout-minutes: 15
+      - check
+      - web
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Evaluate required quality gates
-        uses: Milestones-Media-Group-LLC/gitops/actions/ci-gate@v0.1.0-rc.9
-        with:
-          results_json: ${{ toJSON(needs) }}
-          allow_skipped: "true"
-
-  record:
-    needs: [tree, flutter, context, invariants, gate]
-    if: >-
-      vars.LAYERED_CI == 'true' && needs.tree.outputs.hit != 'true' &&
-      needs.gate.result == 'success' &&
-      (github.event_name == 'push' ||
-       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
-    permissions:
-      contents: write
-    uses: Milestones-Media-Group-LLC/gitops/.github/workflows/brick-tree-gate-record.yml@v0.1.0-rc.9
-    with:
-      name: projected-ci-heavy
-      enabled: ${{ vars.LAYERED_CI == 'true' }}
-      runs_on: '["self-hosted", "linux", "x64", "gcp-spot"]'
+      - name: Require all CI jobs to succeed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ needs.check.result }}" != "success" || "${{ needs.web.result }}" != "success" ]]; then
+            echo "CI failed: check=${{ needs.check.result }}, web=${{ needs.web.result }}" >&2
+            exit 1
+          fi
+          echo "All quality gates passed."
