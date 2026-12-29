@@ -16,7 +16,6 @@ on:
         default: wave1
         options:
           - wave1
-          - wave2
           - wave3
       dry_run:
         description: "Run `dart pub publish --dry-run` only (safe default)"
@@ -74,9 +73,6 @@ jobs:
                 packages/projected_cupertino
                 packages/projected_chronos
               )
-              ;;
-            wave2)
-              PKGS=(packages/projected_stadium)
               ;;
             wave3)
               PKGS=(packages/projected_cli)

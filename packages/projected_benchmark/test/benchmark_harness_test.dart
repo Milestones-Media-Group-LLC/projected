@@ -7,7 +7,6 @@ import 'package:projected_benchmark/projected_benchmark.dart';
 import 'package:projected_chronos/projected_chronos.dart';
 import 'package:projected_cupertino/projected_cupertino.dart';
 import 'package:projected_m3/projected_m3.dart';
-import 'package:projected_stadium/projected_stadium.dart';
 
 void main() {
   group('BenchmarkMetrics & BenchmarkReport', () {
@@ -122,7 +121,6 @@ void main() {
             onBackground: Color(0xFF000000),
           ),
         ),
-        stadiumThemePackPreset(StadiumPreset.nightStadium),
       ];
 
       final BenchmarkReport report = ThemePackBenchmarkSuite.run(
@@ -134,7 +132,7 @@ void main() {
         ),
       );
 
-      expect(report.entries, hasLength(5));
+      expect(report.entries, hasLength(4));
       expect(report.byId('pack.multi_pack_alternation'), isNotNull);
     });
   });
@@ -151,7 +149,7 @@ void main() {
         tester,
         packs: <ProjectedThemePack>[
           chronosThemePackPreset(ChronosTheme.lcars),
-          stadiumThemePackPreset(StadiumPreset.nightStadium),
+          m3ThemePack(theme.colorScheme.toM3Tokens()),
         ],
         config: const WidgetBenchmarkConfig(
           widgetCount: 20,

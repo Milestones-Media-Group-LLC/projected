@@ -18,7 +18,6 @@ const List<String> _suites = <String>[
   'projected_m3',
   'projected_cupertino',
   'projected_chronos',
-  'projected_stadium',
 ];
 
 void main() {
@@ -56,7 +55,6 @@ void _checkPureLibraries(Directory root, List<String> violations) {
   for (final String pkg in const <String>[
     'projected_benchmark',
     'projected_chronos',
-    'projected_stadium',
   ]) {
     _scanImports(
       Directory('${root.path}/packages/$pkg/lib'),
