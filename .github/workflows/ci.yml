@@ -40,22 +40,8 @@ jobs:
       - name: Resolve workspace dependencies
         run: flutter pub get
 
-      - name: Verify workspace version parity
-        shell: bash
-        run: |
-          set -euo pipefail
-          VERSION="$(tr -d '[:space:]' < VERSION)"
-          for pubspec in pubspec.yaml packages/*/pubspec.yaml apps/*/pubspec.yaml; do
-            [[ -f "$pubspec" ]] || continue
-            if grep -qE '^version:' "$pubspec"; then
-              ACTUAL="$(grep -m1 -E '^version:' "$pubspec" | awk '{print $2}' | tr -d "\"'")"
-              if [[ "$ACTUAL" != "$VERSION" ]]; then
-                echo "Version mismatch in $pubspec: expected $VERSION, got $ACTUAL" >&2
-                exit 1
-              fi
-            fi
-          done
-          echo "All manifests match VERSION=$VERSION"
+      - name: Verify lockstep version parity
+        run: dart run tool/sync_version.dart --check
 
       - name: Static analysis (--fatal-infos)
         run: dart analyze --fatal-infos
