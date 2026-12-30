@@ -14,7 +14,7 @@ symbol_id = "file:AGENTS.md"
 [[entries]]
 id = "projected.inv-isolation"
 kind = "invariant"
-summary = "Core projected and pure suites (chronos, stadium) must never import material_ui, cupertino_ui, or cross-import sibling suites"
+summary = "Core projected and pure suites (chronos, benchmark) must never import material_ui, cupertino_ui, or cross-import sibling suites"
 command_hint = "dart run tool/lint_invariants.dart"
 status = "verified"
 ruleset_version = "0.3.0"

@@ -12,7 +12,7 @@ All notable changes to `projected` are documented in this file.
 - Removed redundant nested `GestureDetector` wrappers in Switch, Checkbox, Radio, and TextField components across `projected_m3`, `projected_cupertino`, and `projected_chronos`.
 - Fixed `projected_cli` string interpolations, `dart_style` v3 formatting, strict typing, non-zero error exit codes, and `add` command path-traversal hardening.
 - Tagged golden screenshot tests (`@Tags(['golden'])`) and added automated architectural invariant enforcement (`tool/lint_invariants.dart`).
-- Established canonical `.context/` knowledge graph, contract registry, invariants, Kanban board, root agent shims, `Taskfile.yml`, `VERSION`, and `Milestones-Media-Group-LLC/gitops` CI/CD workflows.
+- Established canonical `.context/` knowledge graph, contract registry, invariants, Kanban board, root agent shims, `Taskfile.yml`, `VERSION`, and GitHub Actions CI/CD workflows.
 
 ### Initial Release Foundation (M1–M18)
 - Pure headless `projected` engine with generic `ProjectedStateInterface` and `ProjectedIntentInterface`, `PlatformTarget` sealed hierarchy, `InteractiveBoundary`, `ProjectedSurface`, `ProjectedSurfacePainter`, and fluent `Projector` pipeline extensions.

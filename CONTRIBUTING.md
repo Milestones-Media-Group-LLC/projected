@@ -36,9 +36,9 @@ dart run melos run benchmark
 ## Architectural Invariants
 
 The `lint:invariants` check enforces `INV-01..INV-08` across all packages:
-- `projected`, `projected_chronos`, `projected_stadium`, and
-  `projected_benchmark` stay free of Material/Cupertino imports.
+- `projected`, `projected_chronos`, and `projected_benchmark` stay free of
+  Material/Cupertino imports.
 - `projected_cli` stays pure Dart (no `package:flutter/` imports).
-- Theme suites (`projected_m3`, `projected_cupertino`, `projected_chronos`,
-  `projected_stadium`) do not cross-import one another.
+- Theme suites (`projected_m3`, `projected_cupertino`, `projected_chronos`) do
+  not cross-import one another.
 - Root `VERSION` matches every workspace `pubspec.yaml` version.
