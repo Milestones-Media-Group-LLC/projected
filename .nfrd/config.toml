@@ -10,7 +10,6 @@ allow_deps = [
   "packages-projected_chronos",
   "packages-projected_cupertino",
   "packages-projected_m3",
-  "packages-projected_stadium",
 ]
 
 [[scopes]]
@@ -26,7 +25,6 @@ allow_deps = [
   "packages-projected_chronos",
   "packages-projected_cupertino",
   "packages-projected_m3",
-  "packages-projected_stadium",
 ]
 
 [[scopes]]
@@ -47,9 +45,4 @@ allow_deps = ["packages-projected"]
 [[scopes]]
 id = "packages-projected_m3"
 root = "packages/projected_m3"
-allow_deps = ["packages-projected"]
-
-[[scopes]]
-id = "packages-projected_stadium"
-root = "packages/projected_stadium"
 allow_deps = ["packages-projected"]

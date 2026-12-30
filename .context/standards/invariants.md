@@ -1,18 +1,18 @@
 # Architectural Invariants (`INV-01..INV-08`)
 
-Automated static enforcement for `INV-01..INV-05` lives in [`tool/lint_invariants.dart`](../../tool/lint_invariants.dart).
+Automated static enforcement for `INV-01..INV-08` lives in [`tool/lint_invariants.dart`](../../tool/lint_invariants.dart).
 
 1. **`INV-01` — Zero Material / Cupertino in Core Engine:**
    - [`packages/projected/lib/`](../../packages/projected/lib/projected.dart) may import only `package:flutter/widgets.dart`, `package:flutter/foundation.dart`, and Dart SDK libraries. Never import `package:flutter/material.dart` or `package:flutter/cupertino.dart`.
 
-2. **`INV-02` — Pure Chronos & Stadium Suites:**
-   - [`packages/projected_chronos/lib/`](../../packages/projected_chronos/lib/projected_chronos.dart) and [`packages/projected_stadium/lib/`](../../packages/projected_stadium/lib/projected_stadium.dart) are built directly on `projected` and `flutter/widgets.dart`. Never import `package:flutter/material.dart` or `package:flutter/cupertino.dart`.
+2. **`INV-02` — Pure Chronos & Benchmark Suites:**
+   - [`packages/projected_chronos/lib/`](../../packages/projected_chronos/lib/projected_chronos.dart) and [`packages/projected_benchmark/lib/`](../../packages/projected_benchmark/lib/projected_benchmark.dart) are built directly on `projected` and `flutter/widgets.dart`. Never import `package:flutter/material.dart` or `package:flutter/cupertino.dart`.
 
 3. **`INV-03` — Pure Dart CLI Tooling:**
    - [`packages/projected_cli/`](../../packages/projected_cli/pubspec.yaml) must remain free of any `package:flutter/` dependencies or imports so token compilation runs in pure Dart environments without Flutter UI bindings.
 
 4. **`INV-04` — Design Suite Isolation:**
-   - Design suites (`projected_m3`, `projected_cupertino`, `projected_chronos`, `projected_stadium`) depend strictly on `projected` (plus their respective design foundation) and must never cross-import one another inside `lib/`.
+   - Design suites (`projected_m3`, `projected_cupertino`, `projected_chronos`) depend strictly on `projected` (plus their respective design foundation) and must never cross-import one another inside `lib/`.
 
 5. **`INV-05` — Workspace Hygiene & Single Source of Truth:**
    - All packages live under `packages/*` and `apps/*` using Dart Pub Workspaces (`resolution: workspace`). Legacy pre-monorepo root `lib/`, `test/`, `SAVEPOINT.yaml`, `audit_plan.yaml`, and `melos.yaml` must not be reintroduced.
