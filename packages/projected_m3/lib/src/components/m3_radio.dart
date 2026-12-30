@@ -6,12 +6,21 @@ import '../adapters/m3_adapter.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../projectors/m3_radio_projectors.dart';
 
+/// Material 3 radio button built on [ProjectedRadioPrimitive].
 class M3Radio<T> extends StatelessWidget {
+  /// Option value represented by this radio button.
   final T value;
+
+  /// Currently selected value in the enclosing radio group.
   final T? groupValue;
+
+  /// Callback invoked when selected; `null` disables the radio button.
   final ValueChanged<T?>? onChanged;
+
+  /// Optional accessibility label describing this option.
   final String? semanticLabel;
 
+  /// Creates a Material 3 projected radio button.
   const M3Radio({
     super.key,
     required this.value,

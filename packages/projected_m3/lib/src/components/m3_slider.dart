@@ -6,13 +6,24 @@ import '../adapters/m3_adapter.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../projectors/m3_slider_projectors.dart';
 
+/// Material 3 slider built on [ProjectedSlider].
 class M3Slider extends StatelessWidget {
+  /// Current value of the slider between [min] and [max].
   final double value;
+
+  /// Callback invoked during dragging; `null` disables the slider.
   final ValueChanged<double>? onChanged;
+
+  /// Minimum selectable slider value.
   final double min;
+
+  /// Maximum selectable slider value.
   final double max;
+
+  /// Optional accessibility label describing the slider control.
   final String? semanticLabel;
 
+  /// Creates a Material 3 projected slider.
   const M3Slider({
     super.key,
     required this.value,

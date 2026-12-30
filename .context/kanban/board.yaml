@@ -1,6 +1,6 @@
 version: 1
 board_id: projected
-last_updated: "2026-12-26"
+last_updated: "2026-12-28"
 states:
   - BACKLOG
   - READY
@@ -99,16 +99,13 @@ tasks:
       - README.md
       - .github/workflows/ci.yml
       - .github/workflows/pr-policy.yml
-      - .github/workflows/merge-queue.yml
-      - .github/workflows/notify-monorepo.yml
-      - .github/workflows/rc-autotag.yml
       - .github/rulesets/integration.json
       - .github/rulesets/main.json
     acceptance_criteria:
       - "Dart Pub Workspaces (`resolution: workspace`), Melos 8 (`^8.0.0`), Dart `^3.9.0`, `flutter_lints: ^6.0.0`, `dart_style: ^3.0.0`, and strict analyzer settings pass with zero issues"
       - "Legacy root `lib/`, `test/`, `.idea/`, `SAVEPOINT.yaml`, `audit_plan.yaml`, and `melos.yaml` removed after migrating unique tests into `packages/*/test/`"
       - "Audit finding F002, double-`GestureDetector` bug, and `projected_cli` bugs resolved with automated widget/CLI test coverage"
-      - "Canonical `.context/`, thin root agent shims, `VERSION` (`0.1.0`), `Taskfile.yml`, `tool/lint_invariants.dart`, and `gitops` CI/CD workflows pass locally and on live PR CI"
+      - "Canonical `.context/`, thin root agent shims, `VERSION` (`0.1.0`), `Taskfile.yml`, `tool/lint_invariants.dart`, and CI/CD workflows pass locally and on live PR CI"
     verification:
       - working_directory: "."
         command: "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants && dart run melos run test"
@@ -368,7 +365,7 @@ tasks:
     next_action: "Review and merge PROJ-005 PR into integration; then begin PROJ-006."
 
   - id: PROJ-006
-    title: "Create first-party pure-Flutter sports-focused theme pack (projected_stadium) for RIVET & DNA OS"
+    title: "Create first-party pure-Flutter sports-focused theme pack (later extracted out of repository)"
     status: REVIEW
     owner: primary_agent
     depends_on:
@@ -376,19 +373,6 @@ tasks:
     scope:
       - pubspec.yaml
       - tool/lint_invariants.dart
-      - packages/projected_stadium/pubspec.yaml
-      - packages/projected_stadium/lib/projected_stadium.dart
-      - packages/projected_stadium/lib/src/tokens/stadium_tokens.dart
-      - packages/projected_stadium/lib/src/pack/stadium_slots.dart
-      - packages/projected_stadium/lib/src/pack/stadium_pack_lookup.dart
-      - packages/projected_stadium/lib/src/pack/stadium_theme_pack.dart
-      - packages/projected_stadium/lib/src/projectors/stadium_projectors.dart
-      - packages/projected_stadium/lib/src/components/stadium_live_badge.dart
-      - packages/projected_stadium/lib/src/components/stadium_odk_selector.dart
-      - packages/projected_stadium/lib/src/components/stadium_play_tag_button.dart
-      - packages/projected_stadium/lib/src/components/stadium_scoreboard_strip.dart
-      - packages/projected_stadium/lib/src/components/stadium_tally_badge.dart
-      - packages/projected_stadium/test/stadium_theme_pack_test.dart
       - apps/example/pubspec.yaml
       - apps/example/lib/galleries/theme_pack_gallery.dart
       - apps/example/test/widget_test.dart
@@ -398,13 +382,13 @@ tasks:
       - .context/graph/knowledge_graph.yaml
       - .context/kanban/board.yaml
     acceptance_criteria:
-      - "Dedicated pure-Flutter `packages/projected_stadium` package with 4 lighting presets (`nightStadium`, `sunlightSideline`, `filmRoom`, `pressBox`) and WCAG auto-contrasting `StadiumTokens.withTeamColors(...)` without Material or Cupertino imports (`INV-02`, `INV-04`)"
-      - "`stadiumThemePack` / `stadiumThemePackPreset` register all standard `ProjectedSlots.*`, custom broadcast `ProjectedParts.*` (`panelFrame`, `switchLayout`, `checkboxIndicator`, `radioIndicator`), `stadiumPlatformAdapter`, `StadiumPackExtension`, and sports `StadiumSlots.*` with full equality and O(1) cache hits"
-      - "Five exported sports HUD widgets (`StadiumLiveBadge`, `StadiumOdkSelector`, `StadiumPlayTagButton`, `StadiumScoreboardStrip`, `StadiumTallyBadge`) enforce semantics, keyboard activation, >=48dp sideline touch targets, responsive ticker layout, and live preset hot-swapping in `apps/example`"
+      - "Dedicated pure-Flutter sports theme pack (later extracted to its own repository) with 4 lighting presets (`nightStadium`, `sunlightSideline`, `filmRoom`, `pressBox`) and WCAG auto-contrasting team-color tokens without Material or Cupertino imports (`INV-02`, `INV-04`)"
+      - "Registered all standard `ProjectedSlots.*`, custom broadcast `ProjectedParts.*` (`panelFrame`, `switchLayout`, `checkboxIndicator`, `radioIndicator`), platform adapter, and sports slots with full equality and O(1) cache hits"
+      - "Five exported sports HUD widgets enforced semantics, keyboard activation, >=48dp sideline touch targets, responsive ticker layout, and live preset hot-swapping in `apps/example`"
     verification:
       - working_directory: "."
         command: "dart run melos run format:check && dart analyze --fatal-infos && dart run melos run lint:invariants && dart run melos run test"
-        result: "pass (156 files formatted; 0 analyzer issues; INV-01..INV-05 pass; 12/12 projected_cli, 3/3 example, 45/45 projected, 27/27 projected_chronos, 20/20 projected_cupertino, 48/48 projected_m3, 9/9 projected_stadium)"
+        result: "pass (156 files formatted; 0 analyzer issues; INV-01..INV-05 pass; 12/12 projected_cli, 3/3 example, 45/45 projected, 27/27 projected_chronos, 20/20 projected_cupertino, 48/48 projected_m3, 9/9 sports pack)"
       - working_directory: "apps/example"
         command: "flutter build web"
         result: "pass (Built build/web; Wasm dry run succeeded)"
@@ -412,7 +396,7 @@ tasks:
         command: "verify_context.py --root . && release_tagger.py verify-versions --root . && git diff --check"
         result: "pass (3 YAML + 15 Markdown validated; all 9 manifests aligned at 0.1.0; whitespace clean)"
     blockers: []
-    next_action: "Review and merge PROJ-005 PR #53, then merge PROJ-006 PR into integration before starting PROJ-007."
+    next_action: "Completed and later extracted out of this repository."
 
   - id: PROJ-007
     title: "Precursor waves: NFRD workspace, ComposedProjector O(1) caching, 5-tier WindowClass, TextField ergonomics, INV-01..08 linting, and zero-High Barberism Lyapunov descent"
@@ -423,7 +407,6 @@ tasks:
     scope:
       - .nfrd/config.toml
       - .nfrd/memory.toml
-      - .context/docs/plans/pub-dev-context-loop-plan.md
       - .context/index.md
       - .context/kanban/board.yaml
       - README.md
@@ -443,28 +426,24 @@ tasks:
       - packages/projected_m3/lib/src/components/m3_button.dart
       - packages/projected_m3/lib/src/components/m3_text_field.dart
       - packages/projected_cupertino/lib/src/components/cupertino_projected_text_field.dart
-      - packages/projected_stadium/lib/src/components/stadium_scoreboard_strip.dart
-      - packages/projected_stadium/lib/src/pack/stadium_theme_pack.dart
-      - packages/projected_stadium/lib/src/projectors/stadium_projectors.dart
-      - packages/projected_stadium/lib/src/tokens/stadium_tokens.dart
       - packages/projected_cli/lib/src/generator/pack_scaffold_emitter.dart
       - tool/lint_invariants.dart
     acceptance_criteria:
       - "5-tier `WindowClass` breakpoints (`compact`/`medium`/`expanded`/`large`/`extraLarge`) and production TextField ergonomics (`readOnly`, `maxLines`, `minLines`, `keyboardType`, `textInputAction`, `label`, `errorText`, `prefix`, `suffix`) pass automated tests"
       - "Value-equatable `ComposedProjector` + `ProjectorModifier` preserve O(1) `ProjectionMatrixCache` hits and support `ShapeDecoration`"
       - "`tool/lint_invariants.dart` enforces `INV-01..INV-08` (including `VERSION` parity)"
-      - "Production Barberism audit reaches zero `High` findings (`16 -> 0`) and strict Lyapunov descent (`Psi_prod(S_1) = (0, 66, 64) < Psi_prod(S_0) = (16, 88, 1285)`), with `.nfrd/` initialized and `.context/docs/plans/pub-dev-context-loop-plan.md` committed"
+      - "Production Barberism audit reaches zero `High` findings (`16 -> 0`) and strict Lyapunov descent (`Psi_prod(S_1) = (0, 66, 64) < Psi_prod(S_0) = (16, 88, 1285)`), with `.nfrd/` initialized"
     verification:
       - working_directory: "."
         command: "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants && dart run melos run test"
-        result: "pass (0 analyzer issues; 198 files formatted; INV-01..INV-08 pass; 198/198 tests: 72 projected, 53 projected_m3, 28 projected_chronos, 21 projected_cupertino, 12 projected_cli, 9 projected_stadium, 3 example)"
+        result: "pass (0 analyzer issues; 198 files formatted; INV-01..INV-08 pass; 198/198 tests: 72 projected, 53 projected_m3, 28 projected_chronos, 21 projected_cupertino, 12 projected_cli, 9 sports pack, 3 example)"
       - working_directory: "."
         command: "nfrd --workspace . doctor && nfrd --workspace . workspace audit .nfrd/snapshot.json && barberism.audit (144 prod files)"
         result: "pass (healthy; 3 verified memory entries; 7 scopes checked, 0 boundary violations; Psi_prod(S_1) = (0, 66, 64) < Psi_prod(S_0) = (16, 88, 1285))"
     blockers: []
 
   - id: PROJ-008
-    title: "Loop 1: Pack-agnostic TextField/Slider wiring & internal dogfood proof across dna_ui, noctunes, and rivet_ui"
+    title: "Loop 1: Pack-agnostic TextField/Slider wiring & downstream dogfood proof"
     status: IN_PROGRESS
     owner: antigravity
     depends_on:
@@ -475,15 +454,12 @@ tasks:
       - packages/projected/test/projected_theme_pack_test.dart
       - packages/projected_cupertino/lib/src/pack/cupertino_theme_pack.dart
       - packages/projected_cupertino/lib/src/pack/cupertino_theme_pack_projectors.dart
-      - packages/projected_stadium/lib/src/projectors/stadium_button_projectors.dart
-      - packages/projected_stadium/lib/src/projectors/stadium_surface_projectors.dart
-      - .context/docs/plans/pub-dev-context-loop-plan.md
       - .context/kanban/board.yaml
     acceptance_criteria:
       - "`ProjectedTextField` and `ProjectedSlider` resolve slots from `ProjectedThemePackScope` when callbacks are omitted, and production Barberism reaches 0 Bloated / 0 LOC_excess"
-      - "`dna_ui` adopts `ProjectedThemePackScope` + pack-agnostic `Projected*` primitives (`DnaThemePack` / `chronosThemePack`) without raw `InteractiveBoundary` duplication"
-      - "`noctunes` swaps `m3ThemePack` / `cupertinoThemePack` via root `ProjectedThemePackScope` instead of per-widget platform branches"
-      - "`rivet_ui` pilots `projected` + `projected_stadium` (`nightStadium` / `sunlightSideline`) and feeds API gaps back before public freeze"
+      - "Downstream telemetry app adopts `ProjectedThemePackScope` + pack-agnostic `Projected*` primitives without raw `InteractiveBoundary` duplication"
+      - "Downstream cross-platform app swaps `m3ThemePack` / `cupertinoThemePack` via root `ProjectedThemePackScope` instead of per-widget platform branches"
+      - "Downstream sports HUD app pilots `projected` and feeds API gaps back before public freeze"
     verification:
       - working_directory: "."
         command: "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants && dart run melos run test"
@@ -512,13 +488,9 @@ tasks:
       - packages/projected_cupertino/analysis_options.yaml
       - packages/projected_cupertino/example/lib/main.dart
       - packages/projected_cupertino/pubspec.yaml
-      - packages/projected_stadium/analysis_options.yaml
-      - packages/projected_stadium/example/lib/main.dart
-      - packages/projected_stadium/pubspec.yaml
       - packages/projected_cli/analysis_options.yaml
       - packages/projected_cli/example/projected_cli_example.dart
       - packages/projected_cli/pubspec.yaml
-      - .context/docs/plans/pub-dev-context-loop-plan.md
     acceptance_criteria:
       - "Every publishable package ships self-contained `analysis_options.yaml` (`flutter_lints`/`lints`, zero private `mmg_lints`), runnable `example/`, `topics:`, and `screenshots:`"
       - "Wave 1 public API Dartdoc coverage with `dart doc --validate-links` reporting 0 warnings and 0 errors"
@@ -534,8 +506,8 @@ tasks:
 
   - id: PROJ-010
     title: "Loop 3: projected_cli Ponytail resolution, MIT OSS license & public repo flip, and pub.dev OIDC Trusted Publishing workflow"
-    status: REVIEW
-    owner: unassigned
+    status: DONE
+    owner: antigravity
     depends_on:
       - PROJ-009
     scope:
@@ -549,8 +521,17 @@ tasks:
     acceptance_criteria:
       - "Decide and execute `projected_cli` disposition (real `add` templates / drop redundant `import` or scope to `create-pack`)"
       - "Restore MIT `LICENSE`, remove `publish_to: none` on approved packages, scrub internal-only copy, and publish Wave 1 under MMG verified publisher via OIDC workflow"
-      - "Switch internal apps (`dna_ui`, `noctunes`, `rivet`) to versioned `pub.dev` consumption with local `pubspec_overrides.yaml` dev loop"
-    verification: []
+      - "Switch downstream consuming apps to versioned `pub.dev` consumption with local `pubspec_overrides.yaml` dev loop"
+    verification:
+      - working_directory: "."
+        command: "gh pr view 97 --repo Milestones-Media-Group-LLC/projected --json state,mergeCommit"
+        result: "pass (PR #97 merged into main at 2a0d5e0; all quality gates green)"
+      - working_directory: "."
+        command: "dart analyze --fatal-infos && dart run melos run format:check && dart run melos run lint:invariants"
+        result: "pass (0 analyzer issues; 220 files formatted; INV-01..INV-08 pass; VERSION parity 0.1.0; root pubspec.yaml retains publish_to: 'none')"
+      - working_directory: "."
+        command: "dart pub publish --force (initial 0.1.0 release wave)"
+        result: "pass (initial 0.1.0 packages uploaded to pub.dev: projected 124 KB, projected_cli 18 KB, projected_m3 18 KB, projected_cupertino 14 KB, projected_chronos 27 KB, projected_benchmark 11 KB; sports pack extracted out of repo)"
     blockers: []
 
   - id: PROJ-011
@@ -574,7 +555,6 @@ tasks:
       - Taskfile.yml
       - tool/lint_invariants.dart
       - .nfrd/config.toml
-      - .context/docs/plans/pub-dev-context-loop-plan.md
       - .context/kanban/board.yaml
     acceptance_criteria:
       - "Pure-headless `projected_benchmark` package (`INV-02`) usable both internally and by consuming Flutter apps as a `dev_dependency`"

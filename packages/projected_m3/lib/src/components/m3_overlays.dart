@@ -5,12 +5,21 @@ import 'package:projected/projected.dart';
 import '../adapters/m3_adapter.dart';
 import '../projectors/m3_overlay_projectors.dart';
 
+/// Material 3 modal dialog container styled via [projectM3Dialog].
 class M3Dialog extends StatelessWidget {
+  /// Optional header widget shown above [content].
   final Widget? title;
+
+  /// Primary body content displayed inside the dialog.
   final Widget content;
+
+  /// Action buttons rendered along the bottom of the dialog.
   final List<Widget> actions;
+
+  /// Maximum logical width constraint for the dialog surface.
   final double maxWidth;
 
+  /// Creates a Material 3 projected dialog.
   const M3Dialog({
     super.key,
     this.title,
@@ -43,13 +52,24 @@ class M3Dialog extends StatelessWidget {
   }
 }
 
+/// Material 3 side sheet container styled via [projectM3SideSheet].
 class M3SideSheet extends StatelessWidget {
+  /// Optional header widget displayed above [child].
   final Widget? title;
+
+  /// Scrollable body content displayed inside the sheet.
   final Widget child;
+
+  /// Optional footer widget pinned beneath [child].
   final Widget? footer;
+
+  /// Target logical width for the side sheet panel.
   final double width;
+
+  /// Screen edge from which the side sheet slides into view.
   final ProjectedSheetSide side;
 
+  /// Creates a Material 3 projected side sheet.
   const M3SideSheet({
     super.key,
     this.title,
@@ -86,11 +106,18 @@ class M3SideSheet extends StatelessWidget {
   }
 }
 
+/// Material 3 bottom sheet container styled via [projectM3BottomSheet].
 class M3BottomSheet extends StatelessWidget {
+  /// Optional header widget displayed above [child].
   final Widget? title;
+
+  /// Primary body content displayed inside the bottom sheet.
   final Widget child;
+
+  /// Whether a drag handle pill is rendered at the top of the sheet.
   final bool showDragHandle;
 
+  /// Creates a Material 3 projected bottom sheet.
   const M3BottomSheet({
     super.key,
     this.title,
@@ -132,6 +159,7 @@ class M3BottomSheet extends StatelessWidget {
   }
 }
 
+/// Displays a modal dialog using [showProjectedModal].
 Future<T?> showM3Dialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -144,6 +172,7 @@ Future<T?> showM3Dialog<T>({
   );
 }
 
+/// Displays a side sheet anchored to [side] using [showProjectedSheet].
 Future<T?> showM3SideSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -158,6 +187,7 @@ Future<T?> showM3SideSheet<T>({
   );
 }
 
+/// Displays a bottom sheet using [showProjectedSheet].
 Future<T?> showM3BottomSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,

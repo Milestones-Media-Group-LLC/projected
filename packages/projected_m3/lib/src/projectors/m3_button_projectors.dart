@@ -8,6 +8,7 @@ Color _blend(Color base, Color overlay, double opacity) {
   return Color.alphaBlend(overlay.withAlpha((255 * opacity).round()), base);
 }
 
+/// Projects a filled Material 3 button surface for [colors] and [phase].
 SurfaceProjection projectM3Filled(
   M3ColorScheme colors,
   InteractionPhase phase,
@@ -46,6 +47,7 @@ SurfaceProjection projectM3Filled(
   );
 }
 
+/// Projects a tonal Material 3 button surface for [colors] and [phase].
 SurfaceProjection projectM3Tonal(M3ColorScheme colors, InteractionPhase phase) {
   final baseColor = colors.secondaryContainer;
   final contentColor = colors.onSecondaryContainer;
@@ -81,6 +83,7 @@ SurfaceProjection projectM3Tonal(M3ColorScheme colors, InteractionPhase phase) {
   );
 }
 
+/// Projects an outlined Material 3 button surface for [colors] and [phase].
 SurfaceProjection projectM3Outlined(
   M3ColorScheme colors,
   InteractionPhase phase,
@@ -128,6 +131,7 @@ SurfaceProjection projectM3Outlined(
   );
 }
 
+/// Projects an elevated Material 3 button surface for [colors] and [phase].
 SurfaceProjection projectM3Elevated(
   M3ColorScheme colors,
   InteractionPhase phase,
@@ -166,6 +170,7 @@ SurfaceProjection projectM3Elevated(
   );
 }
 
+/// Projects a text Material 3 button surface for [colors] and [phase].
 SurfaceProjection projectM3Text(M3ColorScheme colors, InteractionPhase phase) {
   const baseColor = Color(0x00000000);
   final contentColor = colors.primary;

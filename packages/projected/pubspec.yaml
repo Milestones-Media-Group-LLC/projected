@@ -3,6 +3,7 @@ description: Core headless deterministic state-projection engine for Flutter des
 version: 0.1.0
 repository: https://github.com/Milestones-Media-Group-LLC/projected
 issue_tracker: https://github.com/Milestones-Media-Group-LLC/projected/issues
+homepage: https://milestones.media/technology
 topics:
   - ui
   - design-system

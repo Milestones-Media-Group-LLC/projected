@@ -11,6 +11,11 @@ import '../tokens/cupertino_tokens.dart';
 
 part 'cupertino_theme_pack_projectors.dart';
 
+/// Creates a typed [ProjectedThemePack] pre-populated with Cupertino slots and
+/// part builders derived from [tokens].
+///
+/// Customize [id], [displayName], [motion], [platformAdapter], [extensions],
+/// or [fallback] to integrate with an application theme hierarchy.
 TypedProjectedThemePack<CupertinoTokens> cupertinoThemePack(
   CupertinoTokens tokens, {
   String id = 'projected.cupertino',

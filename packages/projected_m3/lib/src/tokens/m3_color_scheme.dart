@@ -1,19 +1,42 @@
 import 'package:flutter/widgets.dart';
 
+/// Immutable Material 3 color token set consumed by `projected_m3` projectors.
 @immutable
 class M3ColorScheme {
+  /// Primary brand color for high-emphasis controls and indicators.
   final Color primary;
+
+  /// Foreground color drawn on top of [primary] surfaces.
   final Color onPrimary;
+
+  /// Container fill color for tonal controls and selected segments.
   final Color secondaryContainer;
+
+  /// Foreground color drawn on top of [secondaryContainer] surfaces.
   final Color onSecondaryContainer;
+
+  /// Border and stroke color for outlined controls and tracks.
   final Color outline;
+
+  /// Default base surface color for elevated controls, dialogs, and inputs.
   final Color surface;
+
+  /// Foreground color drawn on top of [surface] backgrounds.
   final Color onSurface;
+
+  /// Highest-emphasis neutral container fill for tracks, sheets, and cards.
   final Color surfaceContainerHighest;
+
+  /// Lower-emphasis foreground color for secondary icons and labels.
   final Color onSurfaceVariant;
+
+  /// Soft container fill derived from [primary] for selected states.
   final Color primaryContainer;
+
+  /// Foreground color drawn on top of [primaryContainer] surfaces.
   final Color onPrimaryContainer;
 
+  /// Creates an immutable Material 3 color token scheme.
   const M3ColorScheme({
     required this.primary,
     required this.onPrimary,

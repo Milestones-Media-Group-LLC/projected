@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 
 import '../tokens/cupertino_tokens.dart';
 
+/// Projects a selected Cupertino radio surface for [tokens] and [phase].
 SurfaceProjection projectCupertinoRadioSelected(
   CupertinoTokens tokens,
   InteractionPhase phase,
@@ -21,6 +22,7 @@ SurfaceProjection projectCupertinoRadioSelected(
   );
 }
 
+/// Projects an unselected Cupertino radio surface for [tokens] and [phase].
 SurfaceProjection projectCupertinoRadioUnselected(
   CupertinoTokens tokens,
   InteractionPhase phase,

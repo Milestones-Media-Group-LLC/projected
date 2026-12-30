@@ -6,11 +6,18 @@ import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_projectors.dart';
 import '../adapters/cupertino_adapter.dart';
 
+/// Generic Cupertino surface container driven by [projector].
 class CupertinoProjectedSurface extends StatelessWidget {
+  /// Content displayed inside the projected surface.
   final Widget child;
+
+  /// Optional override forcing a specific [InteractionPhase].
   final InteractionPhase? explicitState;
+
+  /// Projector used to derive the surface decoration and text style.
   final Projector<CupertinoTokens, InteractionPhase> projector;
 
+  /// Creates a Cupertino projected surface.
   const CupertinoProjectedSurface({
     super.key,
     required this.child,

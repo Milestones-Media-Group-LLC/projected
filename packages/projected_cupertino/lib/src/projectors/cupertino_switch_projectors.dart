@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 
 import '../tokens/cupertino_tokens.dart';
 
+/// Projects a selected Cupertino switch track for [tokens] and [phase].
 SurfaceProjection projectCupertinoSwitchTrackSelected(
   CupertinoTokens tokens,
   InteractionPhase phase,
@@ -22,6 +23,7 @@ SurfaceProjection projectCupertinoSwitchTrackSelected(
   );
 }
 
+/// Projects an unselected Cupertino switch track for [tokens] and [phase].
 SurfaceProjection projectCupertinoSwitchTrackUnselected(
   CupertinoTokens tokens,
   InteractionPhase phase,
@@ -43,6 +45,7 @@ SurfaceProjection projectCupertinoSwitchTrackUnselected(
   );
 }
 
+/// Projects the thumb of a Cupertino switch for [tokens] and [phase].
 SurfaceProjection projectCupertinoSwitchThumb(
   CupertinoTokens tokens,
   InteractionPhase phase,

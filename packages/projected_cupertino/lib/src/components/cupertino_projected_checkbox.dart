@@ -5,11 +5,18 @@ import '../adapters/cupertino_adapter.dart';
 import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_checkbox_projectors.dart';
 
+/// Cupertino checkbox built on [ProjectedCheckboxPrimitive].
 class CupertinoProjectedCheckbox extends StatelessWidget {
+  /// Whether the checkbox is currently selected.
   final bool value;
+
+  /// Callback invoked with the toggled value; `null` disables the checkbox.
   final ValueChanged<bool>? onChanged;
+
+  /// Optional accessibility label describing the checkbox option.
   final String? semanticLabel;
 
+  /// Creates a Cupertino projected checkbox.
   const CupertinoProjectedCheckbox({
     super.key,
     required this.value,

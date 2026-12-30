@@ -6,11 +6,18 @@ import '../adapters/m3_adapter.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../projectors/m3_switch_projectors.dart';
 
+/// Material 3 toggle switch built on [ProjectedSwitchPrimitive].
 class M3Switch extends StatelessWidget {
+  /// Whether the switch is turned on.
   final bool value;
+
+  /// Callback invoked with the new state; `null` disables the switch.
   final ValueChanged<bool>? onChanged;
+
+  /// Optional accessibility label describing the toggle.
   final String? semanticLabel;
 
+  /// Creates a Material 3 projected switch.
   const M3Switch({
     super.key,
     required this.value,

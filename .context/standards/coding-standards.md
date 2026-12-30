@@ -2,7 +2,7 @@
 
 ## Dart & Flutter Toolchain
 
-- **SDK Floor:** Dart `^3.9.0`, Flutter `>=3.41.0` (CI pinned on Flutter `3.50.x` in `gitops/ci-flutter`).
+- **SDK Floor:** Dart `^3.14.0`, Flutter `>=3.50.0` (CI runs stable channel on `ubuntu-latest`).
 - **Workspace Resolution:** Every member package declares `resolution: workspace` and inherits shared Melos 8 scripts from root [`pubspec.yaml`](../../pubspec.yaml).
 - **Strict Analyzer Language Flags:** Root [`analysis_options.yaml`](../../analysis_options.yaml) and [`packages/projected_cli/analysis_options.yaml`](../../packages/projected_cli/analysis_options.yaml) enforce:
   - `strict-casts: true`

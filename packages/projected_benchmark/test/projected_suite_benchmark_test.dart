@@ -8,7 +8,6 @@ import 'package:projected_benchmark/projected_benchmark.dart';
 import 'package:projected_chronos/projected_chronos.dart';
 import 'package:projected_cupertino/projected_cupertino.dart';
 import 'package:projected_m3/projected_m3.dart';
-import 'package:projected_stadium/projected_stadium.dart';
 
 void main() {
   testWidgets('full projected engine, theme-pack, and UI/X benchmark suite', (
@@ -29,7 +28,6 @@ void main() {
           onBackground: Color(0xFF000000),
         ),
       ),
-      stadiumThemePackPreset(StadiumPreset.nightStadium),
     ];
 
     const BenchmarkConfig microConfig = BenchmarkConfig(

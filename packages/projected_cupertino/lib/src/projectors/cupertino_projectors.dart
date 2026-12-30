@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 
 import '../tokens/cupertino_tokens.dart';
 
+/// Projects a filled Cupertino button surface for [tokens] and [phase].
 SurfaceProjection projectCupertinoButton(
   CupertinoTokens tokens,
   InteractionPhase phase,
@@ -40,6 +41,7 @@ SurfaceProjection projectCupertinoButton(
   );
 }
 
+/// Projects a translucent Cupertino glass surface for [tokens] and [phase].
 SurfaceProjection projectCupertinoGlass(
   CupertinoTokens tokens,
   InteractionPhase phase,
