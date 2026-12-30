@@ -160,12 +160,17 @@ void _checkSeparatedUiAndVersions(Directory root, List<String> violations) {
     return;
   }
   final String expected = versionFile.readAsStringSync().trim();
-  final List<File> manifests = <File>[
-    File('${root.path}/pubspec.yaml'),
-    ..._findPubspecs(Directory('${root.path}/packages')),
-    ..._findPubspecs(Directory('${root.path}/apps')),
-  ];
+  final List<File> manifests = _findPubspecs(
+    Directory('${root.path}/packages'),
+  );
   for (final File manifest in manifests) {
+    final String content = manifest.readAsStringSync();
+    if (RegExp(
+      r'''^publish_to:\s*["']?none''',
+      multiLine: true,
+    ).hasMatch(content)) {
+      continue;
+    }
     final String? found = _readPubspecVersion(manifest);
     if (found != expected) {
       final String rel = manifest.path.replaceFirst('${root.path}/', '');

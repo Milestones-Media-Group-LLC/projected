@@ -219,9 +219,12 @@ nodes:
       - VERSION
       - CHANGELOG.md
       - tool/lint_invariants.dart
+      - tool/sync_version.dart
+      - tool/check_publishable.sh
       - .github/workflows/ci.yml
       - .github/workflows/pr-policy.yml
-      - .github/workflows/publish-pubdev.yml
+      - .github/workflows/release.yml
+      - .github/workflows/publish.yml
       - .github/rulesets/integration.json
       - .github/rulesets/main.json
     related: [projected_core, projected_m3, projected_cupertino, projected_chronos, projected_benchmark, projected_cli, context_governance]

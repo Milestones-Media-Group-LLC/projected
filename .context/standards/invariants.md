@@ -28,4 +28,4 @@ Automated static enforcement for `INV-01..INV-08` lives in [`tool/lint_invariant
 
 8. **`INV-08` — Two-Trunk Modified Git Flow & Version Alignment:**
    - Feature/fix/chore branches target `integration` (rebase-only linear history). Production promotions target `main` from same-repo `integration`, `{user}/promote/{slug}`, or `{user}/hotfix/{slug}`. Never backmerge `main -> integration`.
-   - Root [`VERSION`](../../VERSION) and all workspace `pubspec.yaml` `version:` fields remain aligned (`release_tagger.py verify-versions`).
+   - Root [`VERSION`](../../VERSION) and all publishable workspace `pubspec.yaml` `version:` fields stay lockstep-aligned via Melos (`dart run tool/sync_version.dart --check`).

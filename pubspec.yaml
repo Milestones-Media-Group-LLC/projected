@@ -20,6 +20,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   melos: ^8.10.2
+  yaml: ^3.1.2
   mmg_lints:
     git:
       url: https://github.com/Milestones-Media-Group-LLC/facetd.git
@@ -27,7 +28,34 @@ dev_dependencies:
       path: packages/mmg_lints
 
 melos:
+  command:
+    version:
+      # Lockstep Conventional Commits versioning for all 6 publishable
+      # projected* packages with a single workspace tag (vX.Y.Z).
+      mode: fixed
+      workspaceTag: true
+      branch: main
+      fetchTags: true
+      updateChangelog: true
+      workspaceChangelog: true
+      linkToCommits: true
+      includeCommitId: true
+      includeScopes: true
+      releaseUrl: true
+      changelogCommitBodies:
+        include: true
+        onlyBreaking: true
+      changelogFormat:
+        includeDate: true
+        groupByType: true
+      hooks:
+        preCommit: dart run tool/sync_version.dart --stage
+    publish:
+      fetchTags: true
   scripts:
+    publish:check:
+      run: bash tool/check_publishable.sh
+      description: Run dart pub publish --dry-run for every publishable package under packages/.
     analyze:
       run: dart analyze --fatal-infos
       description: Run static analysis with --fatal-infos across the workspace.

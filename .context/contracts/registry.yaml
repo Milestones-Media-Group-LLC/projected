@@ -233,7 +233,10 @@ contracts:
       - Taskfile.yml
       - .github/workflows/ci.yml
       - .github/workflows/pr-policy.yml
-      - .github/workflows/publish-pubdev.yml
+      - .github/workflows/release.yml
+      - .github/workflows/publish.yml
+      - tool/sync_version.dart
+      - tool/check_publishable.sh
     consumers:
       - .github/rulesets/integration.json
       - .github/rulesets/main.json
