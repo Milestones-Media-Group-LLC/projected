@@ -15,7 +15,8 @@
    - `web` (`Example Web Build`): Builds `apps/example` for Flutter Web on `ubuntu-latest`.
    - `gate` (`All Quality Gates Passed`): Fail-closed quality gate aggregator requiring both `check` and `web` to succeed.
 2. **PR Policy ([`pr-policy.yml`](../../.github/workflows/pr-policy.yml)):** Uses SHA-pinned [`Milestones-Media-Group-LLC/gitops-public`](https://github.com/Milestones-Media-Group-LLC/gitops-public) `brick-pr-policy.yml` on `ubuntu-latest` to validate PR branch promotion rules and require maintainer review for external PRs (`Validate PR Promotion Source`).
-3. **pub.dev Publishing ([`publish-pubdev.yml`](../../.github/workflows/publish-pubdev.yml)):** Manual `workflow_dispatch` workflow using OIDC Trusted Publishing (`id-token: write`). Defaults to `dry_run: true` and gates live publishes behind `confirm_publish: PUBLISH`, OSI license checks, and zero `publish_to: none` guards on the selected wave.
+3. **Melos Lockstep Release ([`release.yml`](../../.github/workflows/release.yml)):** Manual `workflow_dispatch` from `main` running `dart run melos version` (`mode: fixed`, `workspaceTag: true`, `branch: main`) with `tool/sync_version.dart --stage` to bump versions, update changelogs, create the `vX.Y.Z` tag, push, and create a GitHub Release.
+4. **pub.dev Publishing ([`publish.yml`](../../.github/workflows/publish.yml)):** Triggered by `vX.Y.Z` / `vX.Y.Z-*` release tags (or manual `dry_run: true`). Verifies lockstep tag parity (`tool/sync_version.dart --check --expect`) and `dart run melos run publish:check`, then publishes via GitHub OIDC (`environment: pub.dev`, `id-token: write`) using `dart run melos publish --no-dry-run --yes --no-git-tag-version`.
 
 ## Branch Rulesets (`.github/rulesets/`)
 
