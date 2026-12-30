@@ -1,7 +1,7 @@
 name: example
 description: Interactive gallery showcasing Material 3, Cupertino, and Chronos state projections.
 publish_to: 'none'
-version: 0.1.0
+version: 0.1.1
 resolution: workspace
 
 environment:

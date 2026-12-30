@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Added `homepage` metadata for `pub.dev` discovery.
+
 ## 0.1.0
 
 - Adds `projected benchmark`: scaffolds (`--init`), runs `flutter test --tags benchmark` with optional best-of-N aggregation (`--runs`), saves JSON baselines (`--save`), and gates p50/p95/ns-per-op regressions (`--compare`, `--max-regression`).
