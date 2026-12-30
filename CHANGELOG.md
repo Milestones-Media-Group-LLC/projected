@@ -2,6 +2,14 @@
 
 All notable changes to `projected` are documented in this file.
 
+## [0.1.1] - 2026-12-29
+
+### Changed
+- Added `homepage` metadata across `projected`, `projected_chronos`, `projected_cli`, `projected_cupertino`, and `projected_m3` for `pub.dev` scoring.
+- Completed public API Dartdoc coverage in `projected_cupertino` and `projected_m3` targeting 160/160 `pana` scores.
+- Cleaned up public repository documentation, `.context/` metadata, and SHA-pinned GitHub Actions workflows.
+- Extracted the sports-focused theme pack into its own repository and tidied benchmark dev dependencies.
+
 ## [0.1.0] - 2026-12-06
 
 ### Modernized

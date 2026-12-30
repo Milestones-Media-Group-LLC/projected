@@ -1,6 +1,6 @@
 name: projected_workspace
 description: Deterministic state projections for Flutter design systems.
-version: 0.1.0
+version: 0.1.1
 publish_to: 'none'
 repository: https://github.com/Milestones-Media-Group-LLC/projected
 

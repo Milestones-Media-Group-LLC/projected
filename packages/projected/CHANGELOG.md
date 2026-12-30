@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Added `homepage` metadata for `pub.dev` discovery.
+- Updated repository documentation and open-source workflow hardening.
+
 ## 0.1.0
 
 - Initial release of the headless `projected` state-projection engine.

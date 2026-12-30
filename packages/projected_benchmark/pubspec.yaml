@@ -1,6 +1,6 @@
 name: projected_benchmark
 description: Reusable benchmarking harness and UI/X performance testbed for projected theme packs and Flutter apps.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/Milestones-Media-Group-LLC/projected
 issue_tracker: https://github.com/Milestones-Media-Group-LLC/projected/issues
 topics:
