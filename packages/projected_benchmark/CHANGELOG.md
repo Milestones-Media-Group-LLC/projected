@@ -1,3 +1,9 @@
+# Changelog
+
+## 0.1.1
+
+- Cleaned up benchmark dev dependencies and tests after sports pack extraction.
+
 ## 0.1.0
 
 - Initial release of `projected_benchmark`:

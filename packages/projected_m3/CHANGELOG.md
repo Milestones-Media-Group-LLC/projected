@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Added `homepage` metadata for `pub.dev` discovery.
+- Added comprehensive Dartdoc coverage across public tokens, adapters, cache, projectors, components, and overlays for 160/160 `pana` scoring.
+
 ## 0.1.0
 
 - Initial release of the `projected_m3` Material 3 projection suite.
