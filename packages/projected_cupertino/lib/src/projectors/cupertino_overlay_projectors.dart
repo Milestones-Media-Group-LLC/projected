@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 
 import '../tokens/cupertino_tokens.dart';
 
+/// Projects a Cupertino modal dialog surface for [tokens] and [phase].
 SurfaceProjection projectCupertinoDialog(
   CupertinoTokens tokens,
   InteractionPhase phase,
@@ -38,6 +39,8 @@ SurfaceProjection projectCupertinoDialog(
   );
 }
 
+/// Projects a Cupertino sheet surface anchored to [side] for [tokens] and
+/// [phase].
 SurfaceProjection projectCupertinoSheet(
   CupertinoTokens tokens,
   InteractionPhase phase, {

@@ -6,13 +6,22 @@ import '../adapters/m3_adapter.dart';
 import '../projectors/m3_button_group_projectors.dart';
 import '../tokens/m3_color_scheme.dart';
 
+/// Data describing a single segment inside an [M3ButtonGroup].
 @immutable
 class M3ButtonGroupItem<T> {
+  /// Unique selection value associated with this segment.
   final T value;
+
+  /// Label widget displayed for this segment.
   final Widget label;
+
+  /// Optional leading icon widget displayed beside [label].
   final Widget? icon;
+
+  /// Whether this individual segment responds to user interaction.
   final bool enabled;
 
+  /// Creates an immutable segment item for [M3ButtonGroup].
   const M3ButtonGroupItem({
     required this.value,
     required this.label,
@@ -24,12 +33,23 @@ class M3ButtonGroupItem<T> {
 /// Material 3 connected segmented button group built on [InteractiveBoundary]
 /// and [ProjectedSurface].
 class M3ButtonGroup<T> extends StatelessWidget {
+  /// Ordered segment definitions rendered inside the button group.
   final List<M3ButtonGroupItem<T>> items;
+
+  /// Currently selected segment values.
   final Set<T> selected;
+
+  /// Callback invoked with the updated selection set; `null` disables all
+  /// segments.
   final ValueChanged<Set<T>>? onSelectionChanged;
+
+  /// Whether multiple segments may be selected simultaneously.
   final bool multiSelectionEnabled;
+
+  /// Whether deselecting the final selected segment is permitted.
   final bool emptySelectionAllowed;
 
+  /// Creates a Material 3 projected button group.
   const M3ButtonGroup({
     super.key,
     required this.items,

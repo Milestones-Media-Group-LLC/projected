@@ -10,6 +10,11 @@ import '../projectors/m3_text_field_projectors.dart';
 import '../tokens/m3_color_scheme.dart';
 import '../tokens/m3_elevation.dart';
 
+/// Creates a typed [ProjectedThemePack] pre-populated with Material 3 slots and
+/// part builders derived from [tokens].
+///
+/// Customize [id], [displayName], [motion], [platformAdapter], [extensions],
+/// or [fallback] to integrate with an application theme hierarchy.
 TypedProjectedThemePack<M3ColorScheme> m3ThemePack(
   M3ColorScheme tokens, {
   String id = 'projected.m3',

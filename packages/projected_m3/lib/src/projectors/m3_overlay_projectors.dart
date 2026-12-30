@@ -4,6 +4,7 @@ import 'package:projected/projected.dart';
 import '../tokens/m3_color_scheme.dart';
 import '../tokens/m3_elevation.dart';
 
+/// Projects a Material 3 dialog surface for [colors] and [phase].
 SurfaceProjection projectM3Dialog(
   M3ColorScheme colors,
   InteractionPhase phase,
@@ -24,6 +25,8 @@ SurfaceProjection projectM3Dialog(
   );
 }
 
+/// Projects a Material 3 side sheet surface anchored to [side] for [colors]
+/// and [phase].
 SurfaceProjection projectM3SideSheet(
   M3ColorScheme colors,
   InteractionPhase phase, {
@@ -49,6 +52,7 @@ SurfaceProjection projectM3SideSheet(
   );
 }
 
+/// Projects a Material 3 bottom sheet surface for [colors] and [phase].
 SurfaceProjection projectM3BottomSheet(
   M3ColorScheme colors,
   InteractionPhase phase,

@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 
 import '../tokens/cupertino_tokens.dart';
 
+/// Projects a Cupertino text field surface for [tokens] and [state].
 SurfaceProjection projectCupertinoTextField(
   CupertinoTokens tokens,
   InteractionPhase state,

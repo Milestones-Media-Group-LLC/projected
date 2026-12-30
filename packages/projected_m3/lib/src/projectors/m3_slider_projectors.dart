@@ -7,6 +7,7 @@ Color _blend(Color base, Color overlay, double alpha) {
   return Color.alphaBlend(overlay.withAlpha((255 * alpha).round()), base);
 }
 
+/// Projects the active track of a Material 3 slider for [colors] and [phase].
 SurfaceProjection projectM3SliderActiveTrack(
   M3ColorScheme colors,
   InteractionPhase phase,
@@ -31,6 +32,7 @@ SurfaceProjection projectM3SliderActiveTrack(
   );
 }
 
+/// Projects the inactive track of a Material 3 slider for [colors] and [phase].
 SurfaceProjection projectM3SliderInactiveTrack(
   M3ColorScheme colors,
   InteractionPhase phase,
@@ -55,6 +57,7 @@ SurfaceProjection projectM3SliderInactiveTrack(
   );
 }
 
+/// Projects the thumb of a Material 3 slider for [colors] and [phase].
 SurfaceProjection projectM3SliderThumb(
   M3ColorScheme colors,
   InteractionPhase phase,

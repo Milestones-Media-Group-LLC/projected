@@ -7,6 +7,10 @@ Color _blend(Color base, Color overlay, double alpha) {
   return Color.alphaBlend(overlay.withAlpha((255 * alpha).round()), base);
 }
 
+/// Projects a Material 3 segmented button group item for [colors] and [phase].
+///
+/// Set [selected] to render the active container tone and pass [borderRadius]
+/// matching the item's position inside the group.
 SurfaceProjection projectM3ButtonGroupItem(
   M3ColorScheme colors,
   InteractionPhase phase, {

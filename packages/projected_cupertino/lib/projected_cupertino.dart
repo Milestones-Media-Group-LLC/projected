@@ -1,3 +1,7 @@
+/// Apple HIG Cupertino state-projected tokens, projectors, and Flutter
+/// components built on `projected`.
+library;
+
 export 'src/tokens/cupertino_tokens.dart';
 export 'src/cache/cupertino_projection_matrix.dart';
 export 'src/projectors/cupertino_projectors.dart';

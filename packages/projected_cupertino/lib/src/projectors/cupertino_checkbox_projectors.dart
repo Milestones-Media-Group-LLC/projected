@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 
 import '../tokens/cupertino_tokens.dart';
 
+/// Projects a selected Cupertino checkbox surface for [tokens] and [state].
 SurfaceProjection projectCupertinoCheckboxSelected(
   CupertinoTokens tokens,
   InteractionPhase state,
@@ -24,6 +25,7 @@ SurfaceProjection projectCupertinoCheckboxSelected(
   );
 }
 
+/// Projects an unselected Cupertino checkbox surface for [tokens] and [state].
 SurfaceProjection projectCupertinoCheckboxUnselected(
   CupertinoTokens tokens,
   InteractionPhase state,

@@ -5,12 +5,21 @@ import '../adapters/cupertino_adapter.dart';
 import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_radio_projectors.dart';
 
+/// Cupertino radio button built on [ProjectedRadioPrimitive].
 class CupertinoProjectedRadio<T> extends StatelessWidget {
+  /// Option value represented by this radio button.
   final T value;
+
+  /// Currently selected value in the enclosing radio group.
   final T? groupValue;
+
+  /// Callback invoked when selected; `null` disables the radio button.
   final ValueChanged<T?>? onChanged;
+
+  /// Optional accessibility label describing this option.
   final String? semanticLabel;
 
+  /// Creates a Cupertino projected radio button.
   const CupertinoProjectedRadio({
     super.key,
     required this.value,

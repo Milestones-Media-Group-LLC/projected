@@ -3,6 +3,7 @@ import 'package:projected/projected.dart';
 
 import '../tokens/cupertino_tokens.dart';
 
+/// Projects the active track of a Cupertino slider for [tokens] and [phase].
 SurfaceProjection projectCupertinoSliderActiveTrack(
   CupertinoTokens tokens,
   InteractionPhase phase,
@@ -25,6 +26,7 @@ SurfaceProjection projectCupertinoSliderActiveTrack(
   );
 }
 
+/// Projects the inactive track of a Cupertino slider for [tokens] and [phase].
 SurfaceProjection projectCupertinoSliderInactiveTrack(
   CupertinoTokens tokens,
   InteractionPhase phase,
@@ -49,6 +51,7 @@ SurfaceProjection projectCupertinoSliderInactiveTrack(
   );
 }
 
+/// Projects the thumb of a Cupertino slider for [tokens] and [phase].
 SurfaceProjection projectCupertinoSliderThumb(
   CupertinoTokens tokens,
   InteractionPhase phase,

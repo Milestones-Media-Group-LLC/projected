@@ -6,11 +6,21 @@ import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_projectors.dart';
 import '../adapters/cupertino_adapter.dart';
 
+/// Cupertino button driven by a projected [SurfaceProjection].
 class CupertinoProjectedButton extends StatelessWidget {
+  /// Primary content displayed inside the button.
   final Widget child;
+
+  /// Callback invoked when the button is tapped; `null` disables it.
   final VoidCallback? onPressed;
+
+  /// Optional override forcing a specific [InteractionPhase].
   final InteractionPhase? explicitState;
+
+  /// Projector used to compute button appearance for each phase.
   final Projector<CupertinoTokens, InteractionPhase> projector;
+
+  /// Optional accessibility label announcing the button action.
   final String? semanticLabel;
 
   const CupertinoProjectedButton._({
@@ -22,6 +32,7 @@ class CupertinoProjectedButton extends StatelessWidget {
     this.semanticLabel,
   });
 
+  /// Creates a filled primary Cupertino button using [projectCupertinoButton].
   factory CupertinoProjectedButton.filled({
     Key? key,
     required Widget child,
@@ -39,6 +50,7 @@ class CupertinoProjectedButton extends StatelessWidget {
     );
   }
 
+  /// Creates a tinted translucent Cupertino button using [projectCupertinoGlass].
   factory CupertinoProjectedButton.tinted({
     Key? key,
     required Widget child,

@@ -1,3 +1,7 @@
+/// Material 3 state-projected tokens, projectors, and Flutter components
+/// built on `projected`.
+library;
+
 export 'src/tokens/m3_color_scheme.dart';
 export 'src/tokens/m3_elevation.dart';
 export 'src/projectors/m3_button_projectors.dart';

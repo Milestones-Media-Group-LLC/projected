@@ -7,14 +7,26 @@ import '../projectors/m3_button_projectors.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../adapters/m3_adapter.dart';
 
+/// Material 3 button driven by a projected [SurfaceProjection].
 class M3Button extends StatelessWidget {
+  /// Primary label widget displayed inside the button.
   final Widget child;
+
+  /// Optional leading icon widget displayed before [child].
   final Widget? icon;
+
+  /// Callback invoked when the button is tapped; `null` disables it.
   final VoidCallback? onPressed;
+
   final Projector<M3ColorScheme, InteractionPhase> _baseProjector;
+
+  /// Optional override forcing a specific [InteractionPhase].
   final InteractionPhase? explicitState;
+
+  /// Optional accessibility label announcing the button action.
   final String? semanticLabel;
 
+  /// Creates a filled Material 3 button using [projectM3Filled].
   const M3Button.filled({
     super.key,
     required this.child,
@@ -24,6 +36,7 @@ class M3Button extends StatelessWidget {
     this.semanticLabel,
   }) : _baseProjector = projectM3Filled;
 
+  /// Creates a tonal Material 3 button using [projectM3Tonal].
   const M3Button.tonal({
     super.key,
     required this.child,
@@ -33,6 +46,7 @@ class M3Button extends StatelessWidget {
     this.semanticLabel,
   }) : _baseProjector = projectM3Tonal;
 
+  /// Creates an outlined Material 3 button using [projectM3Outlined].
   const M3Button.outlined({
     super.key,
     required this.child,
@@ -42,6 +56,7 @@ class M3Button extends StatelessWidget {
     this.semanticLabel,
   }) : _baseProjector = projectM3Outlined;
 
+  /// Creates an elevated Material 3 button using [projectM3Elevated].
   const M3Button.elevated({
     super.key,
     required this.child,
@@ -51,6 +66,7 @@ class M3Button extends StatelessWidget {
     this.semanticLabel,
   }) : _baseProjector = projectM3Elevated;
 
+  /// Creates a text Material 3 button using [projectM3Text].
   const M3Button.text({
     super.key,
     required this.child,
