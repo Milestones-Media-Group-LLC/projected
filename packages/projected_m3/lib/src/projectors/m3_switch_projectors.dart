@@ -7,6 +7,7 @@ Color _blend(Color base, Color overlay, double opacity) {
   return Color.alphaBlend(overlay.withAlpha((255 * opacity).round()), base);
 }
 
+/// Projects an unselected Material 3 switch track for [colors] and [phase].
 SurfaceProjection projectM3SwitchTrackUnselected(
   M3ColorScheme colors,
   InteractionPhase phase,
@@ -41,6 +42,7 @@ SurfaceProjection projectM3SwitchTrackUnselected(
   );
 }
 
+/// Projects a selected Material 3 switch track for [colors] and [phase].
 SurfaceProjection projectM3SwitchTrackSelected(
   M3ColorScheme colors,
   InteractionPhase phase,
@@ -68,6 +70,7 @@ SurfaceProjection projectM3SwitchTrackSelected(
   );
 }
 
+/// Projects an unselected Material 3 switch thumb for [colors] and [phase].
 SurfaceProjection projectM3SwitchThumbUnselected(
   M3ColorScheme colors,
   InteractionPhase phase,
@@ -103,6 +106,7 @@ SurfaceProjection projectM3SwitchThumbUnselected(
   );
 }
 
+/// Projects a selected Material 3 switch thumb for [colors] and [phase].
 SurfaceProjection projectM3SwitchThumbSelected(
   M3ColorScheme colors,
   InteractionPhase phase,

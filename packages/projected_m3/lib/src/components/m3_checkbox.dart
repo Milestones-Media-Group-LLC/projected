@@ -6,11 +6,18 @@ import '../adapters/m3_adapter.dart';
 import '../cache/m3_projection_matrix.dart';
 import '../projectors/m3_checkbox_projectors.dart';
 
+/// Material 3 checkbox built on [ProjectedCheckboxPrimitive].
 class M3Checkbox extends StatelessWidget {
+  /// Whether the checkbox is currently selected.
   final bool value;
+
+  /// Callback invoked with the toggled value; `null` disables the checkbox.
   final ValueChanged<bool>? onChanged;
+
+  /// Optional accessibility label describing the checkbox option.
   final String? semanticLabel;
 
+  /// Creates a Material 3 projected checkbox.
   const M3Checkbox({
     super.key,
     required this.value,

@@ -7,6 +7,7 @@ Color _blend(Color base, Color overlay, double opacity) {
   return Color.alphaBlend(overlay.withAlpha((255 * opacity).round()), base);
 }
 
+/// Projects a filled Material 3 text field surface for [colors] and [phase].
 SurfaceProjection projectM3FilledTextField(
   M3ColorScheme colors,
   InteractionPhase phase,
@@ -63,6 +64,7 @@ SurfaceProjection projectM3FilledTextField(
   );
 }
 
+/// Projects an outlined Material 3 text field surface for [colors] and [phase].
 SurfaceProjection projectM3OutlinedTextField(
   M3ColorScheme colors,
   InteractionPhase phase,

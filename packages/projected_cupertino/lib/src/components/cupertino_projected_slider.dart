@@ -5,13 +5,24 @@ import '../adapters/cupertino_adapter.dart';
 import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_slider_projectors.dart';
 
+/// Cupertino slider built on [ProjectedSlider] with 44pt touch height.
 class CupertinoProjectedSlider extends StatelessWidget {
+  /// Current value of the slider between [min] and [max].
   final double value;
+
+  /// Callback invoked during dragging; `null` disables the slider.
   final ValueChanged<double>? onChanged;
+
+  /// Minimum selectable slider value.
   final double min;
+
+  /// Maximum selectable slider value.
   final double max;
+
+  /// Optional accessibility label describing the slider control.
   final String? semanticLabel;
 
+  /// Creates a Cupertino projected slider.
   const CupertinoProjectedSlider({
     super.key,
     required this.value,

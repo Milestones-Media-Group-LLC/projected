@@ -4,12 +4,21 @@ import 'package:projected/projected.dart';
 import '../adapters/cupertino_adapter.dart';
 import '../projectors/cupertino_overlay_projectors.dart';
 
+/// Cupertino modal dialog container styled via [projectCupertinoDialog].
 class CupertinoProjectedDialog extends StatelessWidget {
+  /// Optional header widget shown above [content].
   final Widget? title;
+
+  /// Primary body content of the dialog.
   final Widget content;
+
+  /// Action buttons rendered along the bottom of the dialog.
   final List<Widget> actions;
+
+  /// Maximum logical width constraint for the dialog surface.
   final double maxWidth;
 
+  /// Creates a Cupertino projected dialog.
   const CupertinoProjectedDialog({
     super.key,
     this.title,
@@ -43,13 +52,24 @@ class CupertinoProjectedDialog extends StatelessWidget {
   }
 }
 
+/// Cupertino sheet container styled via [projectCupertinoSheet].
 class CupertinoProjectedSheet extends StatelessWidget {
+  /// Optional header widget displayed above [child].
   final Widget? title;
+
+  /// Main content rendered inside the sheet.
   final Widget child;
+
+  /// Optional footer widget pinned below [child].
   final Widget? footer;
+
+  /// Screen edge from which the sheet slides into view.
   final ProjectedSheetSide side;
+
+  /// Target width for left- or right-anchored sheets.
   final double width;
 
+  /// Creates a Cupertino projected sheet.
   const CupertinoProjectedSheet({
     super.key,
     this.title,
@@ -100,6 +120,7 @@ class CupertinoProjectedSheet extends StatelessWidget {
   }
 }
 
+/// Displays a modal dialog inheriting the ambient [CupertinoTheme].
 Future<T?> showCupertinoProjectedDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -114,6 +135,7 @@ Future<T?> showCupertinoProjectedDialog<T>({
   );
 }
 
+/// Displays a sheet anchored to [side] inheriting the ambient [CupertinoTheme].
 Future<T?> showCupertinoProjectedSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,

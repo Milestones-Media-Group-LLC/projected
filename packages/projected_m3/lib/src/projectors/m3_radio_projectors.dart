@@ -7,6 +7,7 @@ Color _blend(Color base, Color overlay, double opacity) {
   return Color.alphaBlend(overlay.withAlpha((255 * opacity).round()), base);
 }
 
+/// Projects an unselected Material 3 radio surface for [colors] and [phase].
 SurfaceProjection projectM3RadioUnselected(
   M3ColorScheme colors,
   InteractionPhase phase,
@@ -43,6 +44,7 @@ SurfaceProjection projectM3RadioUnselected(
   );
 }
 
+/// Projects a selected Material 3 radio surface for [colors] and [phase].
 SurfaceProjection projectM3RadioSelected(
   M3ColorScheme colors,
   InteractionPhase phase,

@@ -5,11 +5,18 @@ import '../adapters/cupertino_adapter.dart';
 import '../cache/cupertino_projection_matrix.dart';
 import '../projectors/cupertino_switch_projectors.dart';
 
+/// Cupertino toggle switch built on [ProjectedSwitchPrimitive].
 class CupertinoProjectedSwitch extends StatelessWidget {
+  /// Whether the switch is turned on.
   final bool value;
+
+  /// Callback invoked with the new state; `null` disables the switch.
   final ValueChanged<bool>? onChanged;
+
+  /// Optional accessibility label describing the toggle.
   final String? semanticLabel;
 
+  /// Creates a Cupertino projected switch.
   const CupertinoProjectedSwitch({
     super.key,
     required this.value,

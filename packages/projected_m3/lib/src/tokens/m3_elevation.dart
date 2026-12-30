@@ -1,5 +1,9 @@
 import 'package:flutter/widgets.dart';
 
+/// Converts a Material [elevation] level into layered [BoxShadow] values tinted
+/// with [shadowColor].
+///
+/// Returns an empty list when [elevation] is less than or equal to zero.
 List<BoxShadow> toBoxShadows(double elevation, Color shadowColor) {
   if (elevation <= 0) return const [];
 
